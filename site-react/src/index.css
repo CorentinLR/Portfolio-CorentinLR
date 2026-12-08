@@ -1971,222 +1971,174 @@ a {
     border: 1px solid #e2e8f0;
 }
 
+/* ============================================================
+   ÉLÉMENTS UI ADDITIONNELS & PAGE TOUTES LES RÉALISATIONS
+   ============================================================ */
 
-/* ========================
-   9. RESPONSIVENESS & BREAKPOINTS
-   ======================== */
+/* Barre de progression ultra-fine tout en haut */
+.scroll-top-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, #60a5fa 100%);
+    z-index: 1055;
+    transition: width 0.12s ease-out;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgba(59, 130, 246, 0.4);
+}
 
-/* Large Tablets & Small Desktops */
-@media (max-width: 1200px) {
-    .titre_caroussel {
-        font-size: 4rem;
+.scroll-top-progress-bar.hidden-intro {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Backdrop assombrissant du menu sections */
+.scroll-progress-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1024;
+    animation: fadeInBackdrop 0.2s ease;
+}
+
+@keyframes fadeInBackdrop {
+    from {
+        opacity: 0;
     }
-
-    #titre_parcours,
-    #titre_savoir_faire,
-    #titre_projets,
-    #titre_experiences,
-    #contact_h1 {
-        font-size: 3.5rem;
+    to {
+        opacity: 1;
     }
 }
 
-/* Tablets (iPad) */
-@media (max-width: 992px) {
-    .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
+.badge-mobile-icon {
+    display: none;
+}
 
-    .bento-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-    }
+.side-menu-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
 
-    .titre_caroussel {
-        font-size: 3.5rem;
-    }
+.side-menu-close-btn:hover {
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.08);
+}
 
-    .bio-photo {
-        width: 300px;
-        height: 300px;
-    }
+/* Bouton Découvrir flottant dans le Hero */
+.hero-skip-pill {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    animation: heroSkipBounce 2.5s infinite;
+}
 
-    .contact-card-block {
-        padding: 40px 20px;
+.hero-skip-pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: translateX(-50%) scale(1.05);
+}
+
+@keyframes heroSkipBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-6px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-3px);
     }
 }
 
-/* Mobile Devices */
-@media (max-width: 768px) {
-
-    /* Navigation Adjustments */
-    #logo_clr {
-        top: 20px;
-        left: 20px;
-    }
-
-    #logo_clr a,
-    .logo-img {
-        height: 60px;
-    }
-
-    #menu_burger {
-        top: 20px;
-        right: 20px;
-    }
-
-    #menu_burger button {
-        width: 50px;
-        height: 50px;
-    }
-
-    #menu_burger button i {
-        font-size: 1.2rem;
-    }
-
-    .btn-close {
-        top: 20px;
-        right: 20px;
-        width: 50px;
-        height: 50px;
-    }
-
-    /* Typography & Sections */
-    #titre_parcours,
-    #titre_savoir_faire,
-    #titre_projets,
-    #titre_experiences,
-    #contact_h1 {
-        font-size: 2.5rem;
-        margin-bottom: 40px;
-    }
-
-    .titre_caroussel {
-        font-size: 2.5rem;
-    }
-
-    .contenu_caroussel {
-        font-size: 1.1rem;
-        letter-spacing: 2px;
-    }
-
-    #hero-texts .text-section {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    .intro-title {
-        font-size: 2.5rem;
-        margin-bottom: 30px;
-    }
-
-    /* Grid Resets */
-    .project-grid,
-    .bento-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* Bio Section Mobile */
-    .bio-photo-wrapper {
-        margin-bottom: 35px;
-    }
-
-    .bio-photo {
-        width: 250px;
-        height: 250px;
-        margin-bottom: 0;
-    }
-
-    .bio-emoji-item .emoji-glyph {
-        font-size: calc(var(--size, 2.2rem) * 0.75);
-    }
-
-    .bio-photo-wrapper:hover .bio-emoji-item,
-    .bio-photo-wrapper.active .bio-emoji-item {
-        transform: translate(calc(-50% + var(--tx-mobile)), calc(-50% + var(--ty-mobile))) scale(1) rotate(var(--rot, 0deg));
-    }
-
-    .bio-paragraph {
-        font-size: 1rem;
-    }
-
-    /* Timeline (Parcours) Mobile Fix */
-    .timeline::after {
-        left: 31px;
-    }
-
-    .container_timeline {
-        width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
-        left: 0 !important;
-    }
-
-    .container_timeline::after {
-        left: 19px !important;
-        right: auto !important;
-    }
-
-    .right::after {
-        left: 19px !important;
-    }
-
-    /* Experience cards */
-    .experience-card {
-        padding: 20px;
-    }
-
-    .experience-title {
-        font-size: 1.2rem;
-    }
-
-    /* Contact Block */
-    .contact-email-btn {
-        padding: 12px 25px;
-        font-size: 1.1rem;
-        width: 100%;
-        justify-content: center;
-    }
-
-    #reseaux_sociaux {
-        flex-wrap: wrap;
-    }
-
-    .social-btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .cv-btn {
-        padding: 15px;
-    }
-
-    .btn-scroll-down,
-    .btn-scroll-up {
-        bottom: 20px;
-        right: 20px;
-        width: 50px;
-        height: 50px;
-    }
+.hint-mobile {
+    display: none;
 }
 
-/* Very Small Screens */
-@media (max-width: 480px) {
-    .titre_caroussel {
-        font-size: 2rem;
-    }
-
-    .intro-title {
-        font-size: 2rem;
-    }
-
-    #titre_experiences {
-        font-size: 2.2rem;
-    }
+/* Page Toutes les Réalisations (/projets) */
+.all-projects-container {
+    margin-top: 110px;
+    min-height: 100vh;
+    padding-bottom: 60px;
 }
 
-/* Footer / Contact Styles (Assuming they were lost) */
+.all-projects-title {
+    margin-top: 15px;
+}
+
+.all-projects-subtitle {
+    font-size: 1.25rem;
+}
+
+.all-projects-filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.all-projects-filter-btn {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.3px;
+}
+
+.all-projects-filter-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.15);
+}
+
+.all-projects-filter-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Footer / Contact Styles */
 #contact h1 {
     margin-bottom: 20px;
 }
