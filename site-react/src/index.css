@@ -2733,7 +2733,7 @@ a {
 
     #logo_clr a,
     .logo-img {
-        height: 38px;
+        height: 56px;
         width: auto;
     }
 
@@ -3556,14 +3556,14 @@ a {
 
     .mobile-menu-toggle {
         position: fixed;
-        top: 12px;
+        top: 14px;
         right: 16px;
         z-index: 1102;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
+        width: 52px;
+        height: 52px;
         padding: 0;
         color: var(--accent);
         background: rgba(255, 255, 255, 0.96);
