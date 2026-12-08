@@ -189,13 +189,6 @@ function ScrollProgress() {
 
     return (
         <>
-            {/* Fine barre de progression tout en haut */}
-            <div
-                className={`scroll-top-progress-bar ${isIntroActive ? 'hidden-intro' : ''}`}
-                style={{ width: `${progress}%` }}
-                aria-hidden="true"
-            />
-
             {/* Backdrop semi-transparent pour fermer le menu au clic extérieur */}
             {isMenuOpen && (
                 <div

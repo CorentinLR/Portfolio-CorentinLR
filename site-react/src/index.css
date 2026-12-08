@@ -1974,25 +1974,6 @@ a {
 /* ============================================================
    ÉLÉMENTS UI ADDITIONNELS & PAGE TOUTES LES RÉALISATIONS
    ============================================================ */
-
-/* Barre de progression ultra-fine tout en haut */
-.scroll-top-progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent) 0%, #60a5fa 100%);
-    z-index: 1055;
-    transition: width 0.12s ease-out;
-    pointer-events: none;
-    box-shadow: 0 1px 4px rgba(59, 130, 246, 0.4);
-}
-
-.scroll-top-progress-bar.hidden-intro {
-    opacity: 0;
-    visibility: hidden;
-}
-
 /* Backdrop assombrissant du menu sections */
 .scroll-progress-backdrop {
     position: fixed;
