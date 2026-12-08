@@ -80,6 +80,7 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
     };
 
     return (
+        <>
         <div
             id="hero-scrolly"
             ref={heroRef}
@@ -149,7 +150,8 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
 
             </div>
 
-            {/* Bouton passer au contenu / explorer (mobile friendly) */}
+        </div>
+        {isHeroVisible && (
             <button
                 type="button"
                 className="hero-skip-pill"
@@ -159,8 +161,8 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
                 <span>Découvrir</span>
                 <i className="fa-solid fa-chevron-down"></i>
             </button>
-
-        </div>
+        )}
+        </>
     );
 };
 

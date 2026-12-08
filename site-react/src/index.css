@@ -2018,7 +2018,7 @@ a {
 
 /* Bouton Découvrir flottant dans le Hero */
 .hero-skip-pill {
-    position: absolute;
+    position: fixed;
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
