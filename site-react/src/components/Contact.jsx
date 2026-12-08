@@ -75,7 +75,7 @@ function Contact() {
                 </div>
 
                 <div className="contact-footer">
-                    <a href="https://drive.google.com/file/d/1GArw7--xSFdr-I7m4fUVSI7iL61BOvqT/view?usp=sharing" target="_blank" rel="noreferrer" className="cv-btn">
+                    <a href={import.meta.env.BASE_URL + "CV_CorentinLeRoux.pdf"} target="_blank" rel="noopener noreferrer" className="cv-btn">
                         <div className="cv-icon"><i className="fa-solid fa-file-pdf"></i></div>
                         <div className="cv-text">
                             <h4>Télécharger mon CV complet</h4>
