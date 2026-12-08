@@ -38,9 +38,9 @@ function Navigation({ isHeroVisible: propIsHeroVisible }) {
                 }}
             >
                 {/* Image Blanche (Visible par défaut) */}
-                <img src={import.meta.env.BASE_URL + "image/logo_CLR2_blanc.png"} className="logo-img white" alt="Logo" />
+                <img src={import.meta.env.BASE_URL + "image/logo_CLR2_blanc.webp"} className="logo-img white" alt="Logo" decoding="async" />
                 {/* Image Bleue (Visible quand .logo-blue est actif) */}
-                <img src={import.meta.env.BASE_URL + "image/logo_CLR2_blanc.png"} className="logo-img blue" alt="Logo" />
+                <img src={import.meta.env.BASE_URL + "image/logo_CLR2_blanc.webp"} className="logo-img blue" alt="Logo" decoding="async" />
             </Link>
         </div>
     );

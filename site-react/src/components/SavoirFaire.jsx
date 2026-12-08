@@ -48,7 +48,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card" id="card_affinity_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Design Vectoriel</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/affinity designer logo.png"} alt="Affinity Designer" />
+                        <img src={import.meta.env.BASE_URL + "image/affinity designer logo.webp"} alt="Affinity Designer" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>Affinity Designer</h3>
@@ -65,7 +65,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card" id="card_vscode_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Développement Web</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/visual_studio_code.png"} alt="VS Code" />
+                        <img src={import.meta.env.BASE_URL + "image/visual_studio_code.webp"} alt="VS Code" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>VS Code</h3>
@@ -82,7 +82,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card" id="card_davinci_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Post-Production</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/DaVinci_Resolve_Studio.png"} alt="DaVinci" />
+                        <img src={import.meta.env.BASE_URL + "image/DaVinci_Resolve_Studio.webp"} alt="DaVinci" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>DaVinci Resolve</h3>
@@ -99,7 +99,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card" id="card_photo_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Image & Retouche</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/logo_affinity_photo.png"} alt="Affinity Photo" />
+                        <img src={import.meta.env.BASE_URL + "image/logo_affinity_photo.webp"} alt="Affinity Photo" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>Affinity Photo</h3>
@@ -115,7 +115,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card wide" id="card_camera_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Prise de Vue</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/appareil_photo.png"} alt="Photo" />
+                        <img src={import.meta.env.BASE_URL + "image/appareil_photo.webp"} alt="Photo" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>Photographie</h3>
@@ -132,7 +132,7 @@ function SavoirFaire() {
                 <motion.div className="bento-card wide" id="card_video_grid" variants={itemVariants}>
                     <span className="bento-cat-tag">Audiovisuel</span>
                     <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/caméra-Photoroom.png"} alt="Vidéo" />
+                        <img src={import.meta.env.BASE_URL + "image/caméra-Photoroom.webp"} alt="Vidéo" loading="lazy" decoding="async" />
                     </div>
                     <div className="text-wrapper">
                         <h3>Tournage Vidéo</h3>

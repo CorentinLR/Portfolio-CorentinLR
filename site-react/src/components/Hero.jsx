@@ -87,13 +87,13 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
         >
             <div id="hero-backgrounds">
                 <div className="hero-bg active" data-index="0">
-                    <img src={import.meta.env.BASE_URL + "image/bannière_carousel-modified.png"} alt="Réalisations" />
+                    <img src={import.meta.env.BASE_URL + "image/bannière_carousel-modified.webp"} alt="Réalisations" fetchPriority="high" decoding="async" />
                 </div>
                 <div className="hero-bg" data-index="1">
-                    <img src={import.meta.env.BASE_URL + "image/montage_background_caroussel.webp"} alt="Compétences" />
+                    <img src={import.meta.env.BASE_URL + "image/montage_background_caroussel.webp"} alt="Compétences" loading="lazy" decoding="async" />
                 </div>
                 <div className="hero-bg" data-index="2">
-                    <img src={import.meta.env.BASE_URL + "image/iut.jpeg"} alt="Parcours" />
+                    <img src={import.meta.env.BASE_URL + "image/iut.webp"} alt="Parcours" loading="lazy" decoding="async" />
                 </div>
             </div>
 

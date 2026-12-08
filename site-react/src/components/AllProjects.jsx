@@ -10,7 +10,7 @@ const allProjects = [
         title: "Site Web Pokemon",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
-        image: import.meta.env.BASE_URL + "image/site_pokemon_accueil-modified.png",
+        image: import.meta.env.BASE_URL + "image/site_pokemon_accueil-modified.webp",
         link: import.meta.env.BASE_URL + "projects/pokemon/index.html",
         description: "Création d'un Pokédex interactif complet consommant l'API PokeAPI pour afficher statistiques, types et images. Inclus une gestion de collection et une interface dynamique en JS.",
         tags: ["HTML", "CSS", "JS", "API"]
@@ -20,8 +20,8 @@ const allProjects = [
         title: "Affiche de Film",
         category: "GRAPHISME",
         type: "graphisme",
-        image: import.meta.env.BASE_URL + "image/affiche-modified.png",
-        link: import.meta.env.BASE_URL + "image/affiche.png",
+        image: import.meta.env.BASE_URL + "image/affiche-modified.webp",
+        link: import.meta.env.BASE_URL + "image/affiche.webp",
         description: "Conception d'une affiche de cinéma réaliste respectant les codes de l'industrie (billing block, hiérarchie visuelle). Travail de composition complexe et d'étalonnage sous Affinity Photo.",
         tags: ["Affinity Photo", "Retouche", "Composition"]
     },
@@ -30,8 +30,8 @@ const allProjects = [
         title: "Affiche Festival",
         category: "GRAPHISME",
         type: "graphisme",
-        image: import.meta.env.BASE_URL + "image/Affiche_SAE103_mod_thumb.jpg",
-        link: import.meta.env.BASE_URL + "image/Affiche_SAE103.png",
+        image: import.meta.env.BASE_URL + "image/Affiche_SAE103_mod_thumb.webp",
+        link: import.meta.env.BASE_URL + "image/Affiche_SAE103.webp",
         description: "Création d'une affiche promotionnelle pour le festival MMI 'A l'West Fest'. Travail sur la typographie et la mise en page vectorielle sous Affinity Designer.",
         tags: ["Affinity Designer", "Design", "Affiche"]
     },
@@ -40,8 +40,8 @@ const allProjects = [
         title: "Logo Streetwear",
         category: "GRAPHISME",
         type: "graphisme",
-        image: import.meta.env.BASE_URL + "image/Hover_Streetwear_NSB-modified.png",
-        link: import.meta.env.BASE_URL + "image/Hover_Streetwear_NSB.png",
+        image: import.meta.env.BASE_URL + "image/Hover_Streetwear_NSB-modified.webp",
+        link: import.meta.env.BASE_URL + "image/Hover_Streetwear_NSB.webp",
         description: "Création d'une identité visuelle complète pour une marque de streetwear (Höver). Recherche de logotype et déclinaisons graphiques sous Illustrator.",
         tags: ["Branding", "Logo", "Illustrator"]
     },
@@ -50,7 +50,7 @@ const allProjects = [
         title: "Audit A l'West Fest",
         category: "COMMUNICATION",
         type: "communication",
-        image: import.meta.env.BASE_URL + "image/AWF_Background-modified.png",
+        image: import.meta.env.BASE_URL + "image/AWF_Background-modified.webp",
         link: import.meta.env.BASE_URL + "image/pdf/Doc_ALWestFest.pdf",
         teaserLink: "https://youtu.be/0emCXXQGf1o",
         description: "Dossier d'audit de communication et stratégie marketing pour le festival MMI de l'IUT de Lannion. Inclus des recommandations réseaux sociaux, e-mailing et un teaser vidéo.",
@@ -72,8 +72,8 @@ const allProjects = [
         title: "Be Green",
         category: "GESTION DE PROJET",
         type: "gestion",
-        image: import.meta.env.BASE_URL + "image/affiche_ODD15-modified.png",
-        link: import.meta.env.BASE_URL + "image/affiche_ODD15.png",
+        image: import.meta.env.BASE_URL + "image/affiche_ODD15-modified.webp",
+        link: import.meta.env.BASE_URL + "image/affiche_ODD15.webp",
         primaryLabel: "Voir l'affiche",
         extraLinks: [
             { label: "Cahier des charges", url: import.meta.env.BASE_URL + "image/pdf/Cahier_des_charges.pdf", icon: "fa-file-invoice" },
@@ -89,7 +89,7 @@ const allProjects = [
         title: "Mini-Projet Bulma",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
-        image: import.meta.env.BASE_URL + "image/mini_projet_bulma-modified.png",
+        image: import.meta.env.BASE_URL + "image/mini_projet_bulma-modified.webp",
         link: import.meta.env.BASE_URL + "projects/bulma/index.html",
         description: "Intégration d'une interface inspirée de Spotify utilisant le framework CSS Bulma. Mise en pratique des composants responsive (cards, hero, navbar).",
         tags: ["HTML", "Bulma", "Intégration"]
@@ -99,7 +99,7 @@ const allProjects = [
         title: "Mini-Projet JS",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
-        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 183226-modified.png",
+        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 183226-modified.webp",
         link: import.meta.env.BASE_URL + "projects/js/index.html",
         description: "Développement d'une application de cartographie interactive listant les arbres remarquables des Côtes-d'Armor via l'API Leaflet. Gestion dynamique des données et du DOM.",
         tags: ["JavaScript", "Logique", "DOM"]
@@ -109,7 +109,7 @@ const allProjects = [
         title: "La Dernière Présence",
         category: "AUDIOVISUEL",
         type: "av",
-        image: import.meta.env.BASE_URL + "image/la_derniere_presence-modified.png",
+        image: import.meta.env.BASE_URL + "image/la_derniere_presence-modified.webp",
         link: "https://youtu.be/kK0-WsOrHQs",
         description: "Court métrage étudiant réalisé de A à Z : scénarisation, tournage au Sony A7 III, montage et colorimétrie sous DaVinci Resolve. Narration visuelle atmosphérique sans dialogue.",
         tags: ["Réalisation", "DaVinci", "Court Métrage"]
@@ -119,7 +119,7 @@ const allProjects = [
         title: "Article Sport 2050",
         category: "ÉCRITURE",
         type: "ecriture",
-        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 1835498-modified.png",
+        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 1835498-modified.webp",
         link: import.meta.env.BASE_URL + "image/pdf/article_sport_2050.pdf",
         primaryLabel: "Voir l'article",
         description: "Rédaction d'un article de prospective imaginant l'évolution de l'IUT d'ici 2050. Travail de recherche, d'écriture journalistique et de mise en page documentaire.",
@@ -130,7 +130,7 @@ const allProjects = [
         title: "Blender (Diorama 3D)",
         category: "CRÉATION 3D",
         type: "3d",
-        image: import.meta.env.BASE_URL + "image/diorama_3D-modified.png",
+        image: import.meta.env.BASE_URL + "image/diorama_3D-modified.webp",
         link: import.meta.env.BASE_URL + "image/video/animation_blender3D.mp4",
         primaryLabel: "Voir l'animation",
         description: "Modélisation et rendu d'un diorama 3D sous Blender. Création d'un univers miniature avec travail sur les textures, l'éclairage et la composition spatiale.",
@@ -141,7 +141,7 @@ const allProjects = [
         title: "Interviews",
         category: "AUDIOVISUEL",
         type: "av",
-        image: import.meta.env.BASE_URL + "image/interviews-modified.png",
+        image: import.meta.env.BASE_URL + "image/interviews-modified.webp",
         link: "https://youtu.be/DNacGt-3G5U",
         description: "Réalisation d'une série d'interviews audiovisuelles pour un concept de bar à thèmes. Travail sur la prise de son, l'éclairage studio et le montage dynamique.",
         tags: ["Interview", "Montage", "Prise de son"]
@@ -151,7 +151,7 @@ const allProjects = [
         title: "Application de pêche à pied",
         category: "UX/UI",
         type: "uxui",
-        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 185630-modified.png",
+        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 185630-modified.webp",
         link: import.meta.env.BASE_URL + "image/pdf/Application pêche à pied.pdf",
         primaryLabel: "Voir le dossier",
         description: "Conception de l'expérience utilisateur pour une application de pêche à pied. Réalisation de personas, parcours utilisateur (UJM) et prototypage haute fidélité.",
@@ -162,8 +162,8 @@ const allProjects = [
         title: "Poster Datalogie",
         category: "GRAPHISME",
         type: "graphisme",
-        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 185727-modified.png",
-        link: import.meta.env.BASE_URL + "image/Poster_Satellite.jpg",
+        image: import.meta.env.BASE_URL + "image/Capture d'écran 2026-03-19 185727-modified.webp",
+        link: import.meta.env.BASE_URL + "image/Poster_Satellite.webp",
         primaryLabel: "Voir le poster",
         description: "Création d'un poster scientifique et esthétique basé sur des données satellites. Analyse de données brutes et retranscription graphique sémantique.",
         tags: ["Data Design", "Affiche", "Sémantique"]
@@ -276,6 +276,7 @@ function AllProjects() {
                                 src={project.image}
                                 alt={project.title}
                                 loading="lazy"
+                                decoding="async"
                                 style={{
                                     position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
                                     objectFit: 'cover', zIndex: 0

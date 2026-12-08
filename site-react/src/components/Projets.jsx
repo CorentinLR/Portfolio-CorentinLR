@@ -20,7 +20,7 @@ function Projets() {
         {
             id: 'card_film',
             modalId: '#modalFilm',
-            img: "image/la_derniere_presence-modified.png",
+            img: "image/la_derniere_presence-modified.webp",
             alt: "Court-métrage La Dernière Présence",
             category: "AUDIOVISUEL",
             catFilter: "AUDIOVISUEL",
@@ -31,7 +31,7 @@ function Projets() {
         {
             id: 'card_begreen',
             modalId: '#modalBeGreen',
-            img: "image/affiche_ODD15-modified.png",
+            img: "image/affiche_ODD15-modified.webp",
             alt: "Campagne Be Green",
             category: "GESTION DE PROJET",
             catFilter: "GESTION",
@@ -106,6 +106,7 @@ function Projets() {
                                 src={import.meta.env.BASE_URL + proj.img}
                                 alt={proj.alt}
                                 loading="lazy"
+                                decoding="async"
                                 className="project-card-img"
                             />
                             <div className="project-overlay">
@@ -241,7 +242,7 @@ function Projets() {
                                     </div>
 
                                     <div className="text-center d-flex flex-wrap justify-content-center gap-2">
-                                        <a href={import.meta.env.BASE_URL + "image/affiche_ODD15.png"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
+                                        <a href={import.meta.env.BASE_URL + "image/affiche_ODD15.webp"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
                                             Voir l'affiche <i className="fa-solid fa-image ms-2"></i>
                                         </a>
                                         <a href={import.meta.env.BASE_URL + "image/pdf/Cahier_des_charges.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">

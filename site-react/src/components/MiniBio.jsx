@@ -144,10 +144,12 @@ function MiniBio() {
                         title="Survolez pour voir mes compétences !"
                     >
                         <img
-                            src={import.meta.env.BASE_URL + "image/mini-bio-corentin.jpg"}
+                            src={import.meta.env.BASE_URL + "image/mini-bio-corentin.webp"}
                             className="img-fluid bio-photo"
                             alt="Corentin Le Roux"
                             id="photo_mini_bio"
+                            loading="lazy"
+                            decoding="async"
                         />
 
                         {/* Éléments émojis jaillissants sans fond ni contour */}
