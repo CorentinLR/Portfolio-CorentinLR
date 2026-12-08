@@ -3528,6 +3528,11 @@ a {
         height: 100svh;
     }
 
+    #hero-texts {
+        margin-top: -100vh;
+        margin-top: -100svh;
+    }
+
     #hero-texts .text-section {
         position: relative;
         display: block;
@@ -3575,6 +3580,14 @@ a {
         background: var(--accent);
     }
 
+    .mobile-menu-toggle i {
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-menu-toggle.is-open i {
+        transform: rotate(90deg);
+    }
+
     .mobile-menu-backdrop {
         position: fixed;
         inset: 0;
@@ -3584,7 +3597,7 @@ a {
         background: rgba(15, 23, 42, 0.52);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
-        animation: mobileMenuFadeIn 0.18s ease-out;
+        animation: mobileMenuFadeIn 0.3s ease-out both;
     }
 
     .mobile-menu-panel {
@@ -3595,7 +3608,7 @@ a {
         padding: max(78px, calc(env(safe-area-inset-top) + 70px)) 22px max(24px, env(safe-area-inset-bottom));
         background: #f8fbff;
         box-shadow: -12px 0 40px rgba(15, 23, 42, 0.16);
-        animation: mobileMenuSlideIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation: mobileMenuSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .mobile-menu-heading {
@@ -3741,7 +3754,7 @@ a {
 }
 
 @keyframes mobileMenuSlideIn {
-    from { transform: translateX(24px); opacity: 0.75; }
+    from { transform: translateX(36px); opacity: 0.7; }
     to { transform: translateX(0); opacity: 1; }
 }
 
