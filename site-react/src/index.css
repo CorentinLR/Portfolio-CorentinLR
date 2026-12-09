@@ -3784,3 +3784,112 @@ a {
         animation: none;
     }
 }
+/* ===================================================
+   CONFORT MOBILE (uniquement ≤ 768px : la version ordinateur n'est pas touchée)
+   =================================================== */
+@media (max-width: 768px) {
+    /* Supprime le flash bleu au toucher sur Android/iOS */
+    a,
+    button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Zones tactiles d'au moins 44px de haut (recommandation Apple/Google) */
+    .project-filter-btn,
+    .all-projects-filter-btn,
+    .hero-reappear-pill,
+    .contact-copy-btn {
+        min-height: 44px;
+    }
+
+    .hero-skip-pill {
+        min-height: 44px;
+        padding: 10px 22px;
+        /* Reste au-dessus de la barre système de l'iPhone */
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .btn-scroll-up {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Liens du hero (PROJETS - COURT MÉTRAGE...) plus faciles à toucher */
+    .contenu_caroussel .link-word {
+        display: inline-block;
+        padding: 10px 4px;
+    }
+
+    /* Les ancres ne passent plus sous le logo / bouton menu fixes */
+    [id] {
+        scroll-margin-top: 16px;
+    }
+}
+
+/* Écrans tactiles : pas d'effet « survol » qui reste bloqué après un toucher */
+@media (max-width: 768px) and (hover: none) {
+    .link-word:hover {
+        font-weight: 300;
+        border-bottom-color: transparent;
+        text-shadow: none;
+    }
+
+    .link-word:active {
+        color: var(--accent) !important;
+    }
+}
+
+/* ===================================================
+   MINI-BIO MOBILE : bouton centré + émojis collés autour de la photo
+   =================================================== */
+@media (max-width: 768px) {
+    /* Bouton « Revoir l'introduction » centré en haut de la section */
+    #mini_bio .hero-reappear-pill {
+        display: flex;
+        width: fit-content;
+        margin: 0 auto 14px;
+    }
+
+    /* Rayon du cercle d'émojis = rayon de la photo (190px / 2) + marge */
+    .bio-photo-wrapper {
+        --emoji-ring: 117px;
+    }
+
+    .bio-photo-wrapper.active .bio-emoji-item {
+        transform:
+            translate(
+                calc(-50% + var(--cos) * (var(--emoji-ring) + var(--jitter))),
+                calc(-50% + var(--sin) * (var(--emoji-ring) + var(--jitter)))
+            )
+            scale(1) rotate(var(--rot, 0deg));
+    }
+
+    /* Zone de toucher adaptée au cercle plus serré */
+    .bio-photo-wrapper.active::before {
+        inset: -45px;
+    }
+}
+
+@media (max-width: 420px) {
+    /* Photo de 165px : rayon 82px + marge */
+    .bio-photo-wrapper {
+        --emoji-ring: 104px;
+    }
+}
+
+/* ===================================================
+   HERO MOBILE : le titre ne saute plus en haut au survol
+   (le transform sur le lien changeait le repère du titre en position absolue)
+   =================================================== */
+@media (max-width: 768px) {
+    #hero-texts .hero-link-title:hover {
+        transform: none;
+    }
+
+    #hero-texts .titre_caroussel {
+        transition: transform 0.3s ease;
+    }
+
+    #hero-texts .hero-link-title:hover .titre_caroussel {
+        transform: scale(1.02);
+    }
+}

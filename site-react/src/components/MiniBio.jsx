@@ -135,8 +135,8 @@ function MiniBio() {
                 <div className="col-md-5 d-flex justify-content-center align-items-center mb-4 mb-md-0">
                     <div
                         className={`bio-photo-wrapper ${isHovered ? 'active' : ''}`}
-                        onMouseEnter={handleMouseEnter}
-                        onMouseLeave={handleMouseLeave}
+                        onPointerEnter={(e) => e.pointerType === 'mouse' && handleMouseEnter()}
+                        onPointerLeave={(e) => e.pointerType === 'mouse' && handleMouseLeave()}
                         onClick={() => {
                             if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
                             setIsHovered(prev => !prev);
@@ -158,20 +158,24 @@ function MiniBio() {
                                 const rad = (item.angle * Math.PI) / 180;
                                 const tx = Math.round(Math.cos(rad) * item.distance);
                                 const ty = Math.round(Math.sin(rad) * item.distance);
-                                const txMobile = Math.round(Math.cos(rad) * (item.distance * 0.48));
-                                const tyMobile = Math.round(Math.sin(rad) * (item.distance * 0.48));
+                                // Mobile : direction (cos/sin) + petit décalage pour garder un effet « nuage »,
+                                // le rayon réel est fixé en CSS selon la taille de la photo
+                                const cos = Math.cos(rad).toFixed(3);
+                                const sin = Math.sin(rad).toFixed(3);
+                                const jitter = Math.round(((item.distance - 205) / 40) * 10);
 
                                 return (
                                     <div
                                         key={item.id}
                                         className={`bio-emoji-item emoji-${item.id}`}
-                                        onMouseEnter={handleMouseEnter}
-                                        onMouseLeave={handleMouseLeave}
+                                        onPointerEnter={(e) => e.pointerType === 'mouse' && handleMouseEnter()}
+                                        onPointerLeave={(e) => e.pointerType === 'mouse' && handleMouseLeave()}
                                         style={{
                                             '--tx': `${tx}px`,
                                             '--ty': `${ty}px`,
-                                            '--tx-mobile': `${txMobile}px`,
-                                            '--ty-mobile': `${tyMobile}px`,
+                                            '--cos': cos,
+                                            '--sin': sin,
+                                            '--jitter': `${jitter}px`,
                                             '--rot': `${item.rot}deg`,
                                             '--size': item.size,
                                             '--delay': item.delay,

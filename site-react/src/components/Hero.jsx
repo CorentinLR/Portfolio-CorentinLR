@@ -1,7 +1,21 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const Hero = ({ isHeroVisible = true, onHideHero }) => {
     const heroRef = useRef(null);
+    // Masque le bouton « Découvrir » dès que le hero sort de l'écran
+    // (ex. défilement rapide au doigt sur mobile qui fait défiler la page directement)
+    const [isHeroOnScreen, setIsHeroOnScreen] = useState(true);
+
+    useEffect(() => {
+        const heroSection = heroRef.current;
+        if (!heroSection) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsHeroOnScreen(entry.intersectionRatio > 0.25),
+            { threshold: [0, 0.25, 0.5, 1] }
+        );
+        observer.observe(heroSection);
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         // === SCROLLYTELLING LOGIC INTEGRATED HERE ===
@@ -151,7 +165,7 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
             </div>
 
         </div>
-        {isHeroVisible && (
+        {isHeroVisible && isHeroOnScreen && (
             <button
                 type="button"
                 className="hero-skip-pill"
