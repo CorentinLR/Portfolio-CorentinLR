@@ -1,0 +1,722 @@
+/* ============================================================
+   PARCOURS (roadmap) · EXPÉRIENCES (cartes visuelles) · FORMULAIRE DE CONTACT
+   ============================================================ */
+
+/* ---------- PARCOURS : ROADMAP ---------- */
+.roadmap {
+    --node: 64px;
+    list-style: none;
+    margin: 50px auto 0;
+    padding: 0;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    position: relative;
+}
+
+/* Ligne qui relie les étapes */
+.roadmap::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--node) / 2);
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 3px;
+    background: linear-gradient(90deg, var(--border-light), var(--accent));
+    border-radius: 3px;
+    z-index: 0;
+}
+
+.roadmap-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.roadmap-node {
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 3px solid var(--border-light);
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(20, 48, 104, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.roadmap-step.is-current .roadmap-node {
+    background: var(--accent);
+    border-color: #bfdbfe;
+    color: #fff;
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.12), 0 10px 25px rgba(59, 130, 246, 0.35);
+}
+
+.roadmap-card {
+    width: 100%;
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.roadmap-step.is-current .roadmap-card {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 14px 40px rgba(59, 130, 246, 0.14);
+}
+
+.roadmap-step:hover .roadmap-card {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(20, 48, 104, 0.1);
+}
+
+.roadmap-step:hover .roadmap-node {
+    transform: scale(1.08);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.roadmap-step.is-current:hover .roadmap-node {
+    color: #fff;
+}
+
+.roadmap-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.roadmap-period {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.roadmap-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: #f1f5f9;
+    color: var(--text-muted);
+}
+
+.roadmap-status.live {
+    background: rgba(16, 185, 129, 0.1);
+    color: #047857;
+}
+
+.roadmap-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: roadmapPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes roadmapPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+    50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+
+.roadmap-title {
+    font-size: 1.6rem;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.roadmap-subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 4px 0 10px;
+    line-height: 1.35;
+}
+
+.roadmap-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 14px;
+}
+
+.roadmap-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.roadmap-progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #e8effa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.roadmap-progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #60a5fa, var(--accent));
+}
+
+.roadmap-progress-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.roadmap-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.roadmap-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: #f4f8ff;
+    border: 1px solid var(--border-light);
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+
+.roadmap-tags li i {
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+/* ---------- EXPÉRIENCES : CARTES VISUELLES ---------- */
+.xp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 50px auto 0;
+}
+
+.xp-card {
+    --xp-color: var(--accent);
+    --xp-soft: rgba(59, 130, 246, 0.1);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.xp-card.xp-job {
+    --xp-color: #0ea5a4;
+    --xp-soft: rgba(14, 165, 164, 0.1);
+}
+
+.xp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(20, 48, 104, 0.12);
+}
+
+.xp-visual {
+    height: 110px;
+    display: grid;
+    place-items: center;
+    font-size: 2.8rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 20% 120%, rgba(255, 255, 255, 0.25) 0 30%, transparent 31%),
+        radial-gradient(circle at 90% -20%, rgba(255, 255, 255, 0.18) 0 25%, transparent 26%),
+        linear-gradient(135deg, var(--xp-color), var(--text-main));
+}
+
+.xp-visual i {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.xp-card:hover .xp-visual i {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.xp-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.xp-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.xp-year {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
+.xp-type {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    color: var(--xp-color);
+    background: var(--xp-soft);
+}
+
+.xp-company {
+    font-size: 1.45rem;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.xp-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 2px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+}
+
+.xp-role {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 18px;
+    line-height: 1.35;
+}
+
+.xp-skills {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px dashed var(--border-light);
+    padding-top: 16px;
+}
+
+.xp-skills li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.xp-skill-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--xp-soft);
+    color: var(--xp-color);
+    font-size: 1rem;
+}
+
+.xp-skill-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.2;
+}
+
+/* ---------- FORMULAIRE DE CONTACT ---------- */
+.cform {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cform-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+    float: none;
+    width: auto;
+    padding: 0;
+}
+
+.cform-subjects {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.cform-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cform-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--border-light);
+    background: #f8fbff;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.cform-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cform-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cform-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+.cform-chip:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.cform-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.cform-input-wrap {
+    position: relative;
+}
+
+.cform-input-wrap i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.cform input:not([type="radio"]),
+.cform textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem; /* 16px minimum : évite le zoom automatique sur iPhone */
+    color: var(--text-main);
+    background: #f8fbff;
+    border: 1.5px solid var(--border-light);
+    border-radius: 14px;
+    padding: 13px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cform-input-wrap input {
+    padding-left: 42px !important;
+}
+
+.cform textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.5;
+}
+
+.cform input::placeholder,
+.cform textarea::placeholder {
+    color: #9fb2d0;
+}
+
+.cform input:focus,
+.cform textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.cform-input-wrap:focus-within i {
+    color: var(--accent);
+}
+
+.cform .cform-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+}
+
+.cform-error {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.cform-error a {
+    color: #b91c1c !important;
+    font-weight: 700;
+    text-decoration: underline !important;
+}
+
+.cform-submit {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 14px 38px;
+    border: none;
+    border-radius: 50px;
+    background: var(--text-main);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(20, 48, 104, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.cform-submit:hover:not(:disabled) {
+    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(59, 130, 246, 0.35);
+}
+
+.cform-submit:disabled {
+    opacity: 0.75;
+    cursor: progress;
+}
+
+.cform-success {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    border-radius: var(--radius);
+    background: rgba(16, 185, 129, 0.07);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.cform-success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    color: #fff;
+    background: #10b981;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+}
+
+.cform-success h3 {
+    margin-bottom: 6px;
+}
+
+.cform-success p {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.cform-link-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    min-height: 44px;
+}
+
+/* ---------- TABLETTE ---------- */
+@media (max-width: 992px) {
+    .xp-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+    /* Roadmap verticale : la ligne passe à gauche, les icônes la suivent */
+    .roadmap {
+        --node: 48px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .roadmap::before {
+        top: calc(var(--node) / 2);
+        bottom: calc(var(--node) / 2);
+        left: calc(var(--node) / 2 - 1.5px);
+        right: auto;
+        width: 3px;
+        height: auto;
+        background: linear-gradient(180deg, var(--border-light), var(--accent));
+    }
+
+    .roadmap-step {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .roadmap-node {
+        flex-shrink: 0;
+        font-size: 1.1rem;
+        margin-bottom: 0;
+    }
+
+    .roadmap-card {
+        text-align: left;
+        padding: 16px 16px 14px;
+    }
+
+    .roadmap-meta,
+    .roadmap-tags {
+        justify-content: flex-start;
+    }
+
+    .roadmap-meta {
+        margin-bottom: 8px;
+    }
+
+    .roadmap-title {
+        font-size: 1.35rem;
+    }
+
+    .xp-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 30px;
+    }
+
+    /* Carte horizontale compacte : icône à gauche */
+    .xp-card {
+        flex-direction: row;
+    }
+
+    .xp-visual {
+        width: 84px;
+        height: auto;
+        flex-shrink: 0;
+        font-size: 1.9rem;
+    }
+
+    .xp-body {
+        padding: 16px 16px 16px;
+        min-width: 0;
+    }
+
+    .xp-company {
+        font-size: 1.25rem;
+    }
+
+    .xp-role {
+        margin-bottom: 14px;
+    }
+
+    .xp-skills {
+        padding-top: 12px;
+        gap: 4px;
+    }
+
+    .xp-skill-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .xp-skill-label {
+        font-size: 0.68rem;
+    }
+
+    .cform-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cform-chip {
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 0.82rem;
+    }
+
+    .cform-submit {
+        align-self: stretch;
+    }
+}

@@ -1,26 +1,70 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-function Contact() {
-    const [copied, setCopied] = useState(false);
+// Les messages sont envoyés par FormSubmit (service gratuit, sans serveur) vers cette adresse.
+// Au tout premier envoi, FormSubmit envoie un mail de confirmation : il faut cliquer une fois sur le lien.
+const CONTACT_EMAIL = 'corentinlr10@gmail.com';
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
-    const handleCopyEmail = (e) => {
+const SUBJECTS = [
+    { id: 'stage', label: 'Stage', icon: 'fa-briefcase' },
+    { id: 'alternance', label: 'Alternance', icon: 'fa-graduation-cap' },
+    { id: 'projet', label: 'Projet créatif', icon: 'fa-wand-magic-sparkles' },
+    { id: 'autre', label: 'Autre', icon: 'fa-comment-dots' },
+];
+
+const EMPTY_FORM = { name: '', email: '', message: '', subject: 'stage', website: '' };
+
+function Contact() {
+    const [form, setForm] = useState(EMPTY_FORM);
+    const [status, setStatus] = useState('idle'); // idle | sending | success | error
+
+    const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        navigator.clipboard.writeText('corentinlr10@gmail.com');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2200);
+        if (status === 'sending') return;
+        // Champ piège invisible : rempli uniquement par les robots
+        if (form.website) {
+            setStatus('success');
+            return;
+        }
+
+        setStatus('sending');
+        const subjectLabel = SUBJECTS.find((s) => s.id === form.subject)?.label ?? 'Contact';
+
+        try {
+            const res = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    Nom: form.name,
+                    Email: form.email,
+                    Sujet: subjectLabel,
+                    Message: form.message,
+                    _replyto: form.email,
+                    _subject: `Portfolio — ${subjectLabel} — ${form.name}`,
+                    _template: 'table',
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send failed');
+            setStatus('success');
+            setForm(EMPTY_FORM);
+        } catch {
+            setStatus('error');
+        }
     };
 
     return (
         <div className="container-fluid mt-5 mb-5 space-y-20">
-            {/* Contact Card Block */}
             <motion.div
                 className="contact-card-block"
                 id="contact"
                 initial={{ opacity: 0, scale: 0.95, y: 40 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.2 }}
             >
                 <div className="section-header contact-card-header">
                     <div className="section-tag">
@@ -30,7 +74,7 @@ function Contact() {
                     </div>
                     <h1 className="section-main-title" id="contact_h1">ME CONTACTER</h1>
                     <p className="section-description">
-                        Une opportunité de stage, d'alternance ou un projet créatif à concrétiser ? Mes canaux de contact sont ouverts !
+                        Une opportunité de stage, d'alternance ou un projet créatif à concrétiser ? Écrivez-moi directement ici !
                     </p>
                 </div>
 
@@ -40,23 +84,123 @@ function Contact() {
                 </div>
 
                 <div className="contact-content">
-                    <div className="contact-email-group">
-                        <a href="mailto:corentinlr10@gmail.com" className="contact-email-btn" title="M'envoyer un e-mail">
-                            <i className="fa-solid fa-envelope"></i>
-                            <span>corentinlr10@gmail.com</span>
-                        </a>
-
-                        <button
-                            type="button"
-                            className={`contact-copy-btn ${copied ? 'copied' : ''}`}
-                            onClick={handleCopyEmail}
-                            title="Copier l'adresse e-mail"
-                            aria-label="Copier l'adresse email"
+                    {status === 'success' ? (
+                        <motion.div
+                            className="cform-success"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            role="status"
                         >
-                            <i className={`fa-solid ${copied ? 'fa-check' : 'fa-copy'}`}></i>
-                            <span>{copied ? 'Copié !' : 'Copier'}</span>
-                        </button>
-                    </div>
+                            <div className="cform-success-icon"><i className="fa-solid fa-paper-plane"></i></div>
+                            <h3>Message envoyé !</h3>
+                            <p>Merci, je vous réponds au plus vite.</p>
+                            <button type="button" className="cform-link-btn" onClick={() => setStatus('idle')}>
+                                Envoyer un autre message
+                            </button>
+                        </motion.div>
+                    ) : (
+                        <form className="cform" onSubmit={handleSubmit}>
+                            <fieldset className="cform-subjects">
+                                <legend className="cform-label">Vous me contactez pour…</legend>
+                                <div className="cform-chips">
+                                    {SUBJECTS.map((s) => (
+                                        <label key={s.id} className={`cform-chip ${form.subject === s.id ? 'active' : ''}`}>
+                                            <input
+                                                type="radio"
+                                                name="subject"
+                                                value={s.id}
+                                                checked={form.subject === s.id}
+                                                onChange={update('subject')}
+                                            />
+                                            <i className={`fa-solid ${s.icon}`}></i>
+                                            <span>{s.label}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                            </fieldset>
+
+                            <div className="cform-row">
+                                <div className="cform-field">
+                                    <label className="cform-label" htmlFor="cform-name">Nom</label>
+                                    <div className="cform-input-wrap">
+                                        <i className="fa-solid fa-user"></i>
+                                        <input
+                                            id="cform-name"
+                                            type="text"
+                                            required
+                                            autoComplete="name"
+                                            placeholder="Votre nom"
+                                            value={form.name}
+                                            onChange={update('name')}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="cform-field">
+                                    <label className="cform-label" htmlFor="cform-email">E-mail</label>
+                                    <div className="cform-input-wrap">
+                                        <i className="fa-solid fa-at"></i>
+                                        <input
+                                            id="cform-email"
+                                            type="email"
+                                            required
+                                            autoComplete="email"
+                                            inputMode="email"
+                                            placeholder="vous@exemple.fr"
+                                            value={form.email}
+                                            onChange={update('email')}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="cform-field">
+                                <label className="cform-label" htmlFor="cform-message">Message</label>
+                                <textarea
+                                    id="cform-message"
+                                    required
+                                    rows={5}
+                                    minLength={10}
+                                    placeholder="Bonjour Corentin, …"
+                                    value={form.message}
+                                    onChange={update('message')}
+                                />
+                            </div>
+
+                            {/* Piège à robots, invisible pour les visiteurs */}
+                            <input
+                                type="text"
+                                name="website"
+                                className="cform-honeypot"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                value={form.website}
+                                onChange={update('website')}
+                            />
+
+                            {status === 'error' && (
+                                <p className="cform-error" role="alert">
+                                    <i className="fa-solid fa-triangle-exclamation"></i>
+                                    Oups, l'envoi a échoué. Réessayez ou écrivez-moi à{' '}
+                                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                                </p>
+                            )}
+
+                            <button type="submit" className="cform-submit" disabled={status === 'sending'}>
+                                {status === 'sending' ? (
+                                    <>
+                                        <i className="fa-solid fa-circle-notch fa-spin"></i>
+                                        <span>Envoi…</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span>Envoyer le message</span>
+                                        <i className="fa-solid fa-paper-plane"></i>
+                                    </>
+                                )}
+                            </button>
+                        </form>
+                    )}
 
                     <div className="contact-divider">
                         <span>OU RETROUVEZ-MOI SUR</span>
