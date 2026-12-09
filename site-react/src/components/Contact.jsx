@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 // Au tout premier envoi, FormSubmit envoie un mail de confirmation : il faut cliquer une fois sur le lien.
 const CONTACT_EMAIL = 'corentinlr10@gmail.com';
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const SEND_TIMEOUT_MS = 45000;
 
 const SUBJECTS = [
     { id: 'stage', label: 'Stage', icon: 'fa-briefcase' },
@@ -17,7 +18,8 @@ const EMPTY_FORM = { name: '', email: '', message: '', subject: 'stage', website
 
 function Contact() {
     const [form, setForm] = useState(EMPTY_FORM);
-    const [status, setStatus] = useState('idle'); // idle | sending | success | error
+    const [status, setStatus] = useState('idle'); // idle | sending | success | activation | error
+    const [errorKind, setErrorKind] = useState('failed'); // failed | timeout
 
     const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
@@ -33,26 +35,45 @@ function Contact() {
         setStatus('sending');
         const subjectLabel = SUBJECTS.find((s) => s.id === form.subject)?.label ?? 'Contact';
 
+        // FormData = requête « simple » : pas de requête CORS préalable, donc un seul aller-retour
+        // vers FormSubmit (qui peut être lent) au lieu de deux.
+        const body = new FormData();
+        body.append('Nom', form.name);
+        body.append('Email', form.email);
+        body.append('Sujet', subjectLabel);
+        body.append('Message', form.message);
+        body.append('_replyto', form.email);
+        body.append('_subject', `Portfolio — ${subjectLabel} — ${form.name}`);
+        body.append('_template', 'table');
+
+        // Ne jamais laisser le bouton tourner indéfiniment
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+
         try {
             const res = await fetch(FORM_ENDPOINT, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({
-                    Nom: form.name,
-                    Email: form.email,
-                    Sujet: subjectLabel,
-                    Message: form.message,
-                    _replyto: form.email,
-                    _subject: `Portfolio — ${subjectLabel} — ${form.name}`,
-                    _template: 'table',
-                }),
+                headers: { Accept: 'application/json' },
+                body,
+                signal: controller.signal,
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send failed');
+            const failed = !res.ok || data.success === 'false' || data.success === false;
+
+            // Premier envoi : FormSubmit envoie un lien d'activation à l'adresse de réception
+            if (failed && /activat/i.test(data.message || '')) {
+                setStatus('activation');
+                return;
+            }
+            if (failed) throw new Error(data.message || 'send failed');
+
             setStatus('success');
             setForm(EMPTY_FORM);
-        } catch {
+        } catch (err) {
+            setErrorKind(err?.name === 'AbortError' ? 'timeout' : 'failed');
             setStatus('error');
+        } finally {
+            clearTimeout(timer);
         }
     };
 
@@ -84,7 +105,24 @@ function Contact() {
                 </div>
 
                 <div className="contact-content">
-                    {status === 'success' ? (
+                    {status === 'activation' ? (
+                        <motion.div
+                            className="cform-success cform-activation"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            role="status"
+                        >
+                            <div className="cform-success-icon"><i className="fa-solid fa-envelope-circle-check"></i></div>
+                            <h3>Formulaire à activer</h3>
+                            <p>
+                                Un mail d'activation a été envoyé à l'adresse de réception.
+                                Une fois le lien cliqué, les messages arriveront normalement.
+                            </p>
+                            <button type="button" className="cform-link-btn" onClick={() => setStatus('idle')}>
+                                Revenir au formulaire
+                            </button>
+                        </motion.div>
+                    ) : status === 'success' ? (
                         <motion.div
                             className="cform-success"
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -181,8 +219,17 @@ function Contact() {
                             {status === 'error' && (
                                 <p className="cform-error" role="alert">
                                     <i className="fa-solid fa-triangle-exclamation"></i>
-                                    Oups, l'envoi a échoué. Réessayez ou écrivez-moi à{' '}
+                                    {errorKind === 'timeout'
+                                        ? "Le service d'envoi met trop de temps à répondre."
+                                        : "Oups, l'envoi a échoué."}{' '}
+                                    Réessayez ou écrivez-moi à{' '}
                                     <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                                </p>
+                            )}
+
+                            {status === 'sending' && (
+                                <p className="cform-hint" role="status">
+                                    L'envoi peut prendre quelques secondes…
                                 </p>
                             )}
 
