@@ -567,80 +567,345 @@
     }
 }
 
-/* ---------- FORMULAIRE DE CONTACT ---------- */
-.cform {
-    max-width: 620px;
-    margin: 0 auto;
+/* ---------- CONTACT : LISTE DES MOYENS DE CONTACT + CARTE FORMULAIRE ---------- */
+.contact-section {
+    padding-bottom: 0 !important;
+}
+
+.contact-marquee {
+    transform: rotate(1.2deg);
+}
+
+.reach {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 56px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 64px auto 0;
     text-align: left;
+}
+
+/* Colonne gauche */
+.reach-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #15803d;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.reach-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: reachPulse 2s ease-out infinite;
+}
+
+@keyframes reachPulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+    100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+
+.reach-pitch {
+    margin: 22px 0 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+    line-height: 1;
+    color: var(--text-main);
+}
+
+.reach-pitch span {
+    color: var(--accent);
+}
+
+.reach-sub {
+    margin: 0 0 30px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.reach-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1.5px solid var(--text-main);
+}
+
+.reach-list li {
+    border-bottom: 1.5px solid var(--text-main);
+}
+
+.reach-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 6px;
+    color: var(--text-main) !important;
+    text-decoration: none !important;
+    overflow: hidden;
+}
+
+/* Remplissage bleu au survol, comme les projets */
+.reach-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+}
+
+.reach-row > * {
+    position: relative;
+}
+
+.reach-row:hover::before,
+.reach-row:focus-visible::before {
+    transform: scaleY(1);
+}
+
+.reach-num {
+    min-width: 22px;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.reach-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.reach-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.reach-label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.45rem;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.reach-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.reach-go {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--text-main);
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-light);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.reach-go svg {
+    display: block;
+}
+
+.reach-row:hover .reach-num,
+.reach-row:focus-visible .reach-num {
+    color: var(--accent);
+}
+
+.reach-row:hover .reach-icon,
+.reach-row:focus-visible .reach-icon {
+    color: #fff;
+    background: var(--accent);
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.reach-row:hover .reach-go,
+.reach-row:focus-visible .reach-go {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Colonne droite : carte formulaire */
+.reach-card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 34px 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(20, 48, 104, 0.1);
+}
+
+.reach-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 34px;
+    right: 34px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--accent), #60a5fa);
+}
+
+.reach-card-num {
+    position: absolute;
+    top: -18px;
+    right: 18px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 9rem;
+    line-height: 1;
+    color: var(--text-main);
+    opacity: 0.05;
+    pointer-events: none;
+    user-select: none;
+}
+
+.cform {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
+.cform-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.cform-title {
+    margin: 4px 0 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--text-main);
+}
+
 .cform-label {
     display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
     margin-bottom: 8px;
-    float: none;
-    width: auto;
-    padding: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-main);
 }
 
 .cform-subjects {
-    border: 0;
     margin: 0;
     padding: 0;
+    border: 0;
     min-width: 0;
 }
 
-.cform-chips {
+/* Sujets dans une pilule avec repère glissant, comme le menu du haut */
+.cform-pill {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 18px;
+    background: var(--bg-body);
+    border: 1px solid var(--border-light);
 }
 
-.cform-chip {
+.cform-opt {
     position: relative;
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: 50px;
-    border: 1px solid var(--border-light);
-    background: #f8fbff;
-    color: var(--text-muted);
-    font-size: 0.85rem;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    font-size: 0.84rem;
     font-weight: 600;
+    color: var(--text-main);
     cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
 }
 
-.cform-chip input {
+.cform-opt input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
-.cform-chip:hover {
-    border-color: var(--accent);
+.cform-opt > i,
+.cform-opt > span:not(.cform-indicator) {
+    position: relative;
+    z-index: 1;
+}
+
+.cform-opt i {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+}
+
+.cform-opt:hover {
     color: var(--accent);
 }
 
-.cform-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
+.cform-opt.is-active,
+.cform-opt.is-active i {
     color: #fff;
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
 }
 
-.cform-chip:has(input:focus-visible) {
+.cform-opt:has(input:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+}
+
+.cform-indicator {
+    position: absolute;
+    inset: 0;
+    border-radius: 13px;
+    background: var(--accent);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 }
 
 .cform-row {
@@ -649,159 +914,266 @@
     gap: 16px;
 }
 
-.cform-input-wrap {
-    position: relative;
+.cform-field {
+    min-width: 0;
 }
 
-.cform-input-wrap i {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    pointer-events: none;
-    transition: color 0.2s ease;
-}
-
-.cform input:not([type="radio"]),
-.cform textarea {
+.cform-input {
     width: 100%;
-    font: inherit;
-    font-size: 1rem; /* 16px minimum : évite le zoom automatique sur iPhone */
-    color: var(--text-main);
-    background: #f8fbff;
-    border: 1.5px solid var(--border-light);
-    border-radius: 14px;
     padding: 13px 16px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-light);
+    background: var(--bg-body);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.cform-input-wrap input {
-    padding-left: 42px !important;
-}
-
-.cform textarea {
-    resize: vertical;
+textarea.cform-input {
     min-height: 130px;
-    line-height: 1.5;
+    resize: vertical;
 }
 
-.cform input::placeholder,
-.cform textarea::placeholder {
-    color: #9fb2d0;
+.cform-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
 }
 
-.cform input:focus,
-.cform textarea:focus {
+.cform-input:focus {
     outline: none;
-    background: #fff;
     border-color: var(--accent);
+    background: #fff;
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
 }
 
-.cform-input-wrap:focus-within i {
-    color: var(--accent);
-}
-
 .cform .cform-honeypot {
-    position: absolute !important;
-    left: -9999px !important;
-    width: 1px !important;
-    height: 1px !important;
-    opacity: 0 !important;
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .cform-error {
-    margin: 0;
-    font-size: 0.88rem;
-    color: #b91c1c;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    border-radius: 12px;
-    padding: 10px 14px;
     display: flex;
-    gap: 8px;
-    align-items: baseline;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
 .cform-error a {
-    color: #b91c1c !important;
+    color: inherit;
     font-weight: 700;
-    text-decoration: underline !important;
 }
 
+.cform-hint {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* Bouton d'envoi : même forme que « Me contacter » en haut */
 .cform-submit {
-    align-self: center;
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 52px;
-    padding: 14px 38px;
-    border: none;
-    border-radius: 50px;
-    background: var(--text-main);
-    color: #fff;
+    gap: 14px;
+    padding: 7px 7px 7px 24px;
+    border: 0;
+    border-radius: 999px;
     font-family: var(--font-body);
+    font-size: 0.95rem;
     font-weight: 700;
-    font-size: 1.05rem;
+    color: #fff;
+    background: var(--text-main);
+    box-shadow: 0 10px 24px rgba(20, 48, 104, 0.2);
     cursor: pointer;
-    box-shadow: 0 10px 20px rgba(20, 48, 104, 0.3);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cform-submit-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--text-main);
+    background: #fff;
+}
+
+.cform-submit-icon svg {
+    display: block;
 }
 
 .cform-submit:hover:not(:disabled) {
     background: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px rgba(59, 130, 246, 0.35);
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+.cform-submit:hover:not(:disabled) .cform-submit-icon {
+    color: var(--accent);
 }
 
 .cform-submit:disabled {
     opacity: 0.75;
-    cursor: progress;
+    cursor: wait;
 }
 
+/* Écrans « envoyé » / « à activer » */
 .cform-success {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 32px 24px;
-    border-radius: var(--radius);
-    background: rgba(16, 185, 129, 0.07);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 10px;
+    text-align: center;
 }
 
 .cform-success-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 18px;
+    border-radius: 22px;
     display: grid;
     place-items: center;
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     color: #fff;
-    background: #10b981;
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    background: var(--accent);
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.35);
+    transform: rotate(-6deg);
 }
 
 .cform-success h3 {
-    margin-bottom: 6px;
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 2rem;
+    color: var(--text-main);
 }
 
 .cform-success p {
+    max-width: 360px;
+    margin: 0 0 20px;
     color: var(--text-muted);
-    margin-bottom: 14px;
 }
 
 .cform-link-btn {
-    background: none;
-    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border-light);
+    background: var(--bg-card);
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.cform-link-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Pied de page */
+.contact-end {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 70px;
+    padding: 22px 0 26px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.contact-end-sep {
     color: var(--accent);
     font-weight: 700;
-    cursor: pointer;
-    text-decoration: underline;
-    min-height: 44px;
+}
+
+@media (max-width: 992px) {
+    .reach {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 768px) {
+    .reach {
+        margin-top: 40px;
+    }
+
+    .reach-row {
+        gap: 12px;
+        padding: 15px 2px;
+    }
+
+    .reach-num {
+        display: none;
+    }
+
+    .reach-label {
+        font-size: 1.25rem;
+    }
+
+    /* Pas d'état « survolé » qui reste collé après un toucher */
+    .reach-row:hover::before {
+        transform: scaleY(0);
+    }
+
+    .reach-card {
+        padding: 26px 18px 22px;
+        border-radius: 20px;
+    }
+
+    .reach-card::after {
+        left: 18px;
+        right: 18px;
+    }
+
+    .reach-card-num {
+        font-size: 7rem;
+    }
+
+    .cform-title {
+        font-size: 1.7rem;
+    }
+
+    .cform-opt {
+        flex: 1 1 calc(50% - 2px);
+        padding: 9px 8px;
+        font-size: 0.8rem;
+    }
+
+    .cform-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cform-submit {
+        align-self: stretch;
+        justify-content: space-between;
+    }
+
+    .contact-end {
+        flex-wrap: wrap;
+        margin-top: 50px;
+        font-size: 0.7rem;
+    }
 }
 
 /* ---------- TABLETTE ---------- */

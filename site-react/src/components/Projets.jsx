@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import Marquee from './Marquee';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -183,16 +184,7 @@ function Projets() {
                 </div>
 
                 {/* Bandeau défilant des disciplines */}
-                <div className="works-marquee" aria-hidden="true">
-                    <div className="works-marquee-track">
-                        {[...MARQUEE, ...MARQUEE].map((word, i) => (
-                            <span key={i}>
-                                {word}
-                                <i className="fa-solid fa-star-of-life"></i>
-                            </span>
-                        ))}
-                    </div>
-                </div>
+                <Marquee words={MARQUEE} />
 
                 <div className="works">
                     <ol className={`works-list ${enabled ? 'has-preview' : ''}`} ref={listRef}>
