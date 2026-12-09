@@ -85,6 +85,7 @@ const Hero = ({ isHeroVisible = true, onHideHero }) => {
     const scrollToSection = (e, id) => {
         e.preventDefault();
         if (onHideHero) onHideHero();
+        window.dispatchEvent(new CustomEvent('showAllSkills'));
         setTimeout(() => {
             const element = document.getElementById(id);
             if (element) {

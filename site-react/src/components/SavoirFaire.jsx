@@ -1,28 +1,107 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const IMG = import.meta.env.BASE_URL + 'image/';
+
+const DOMAINS = [
+    { id: 'all', label: 'Tout', icon: 'fa-border-all' },
+    { id: 'design', label: 'Design', icon: 'fa-pen-nib' },
+    { id: 'web', label: 'Web', icon: 'fa-code' },
+    { id: 'video', label: 'Audiovisuel', icon: 'fa-clapperboard' },
+];
+
+// L'id de chaque carte est conservé : les liens du hero (AFFINITY, DAVINCI, VSCODE) pointent dessus
+const SKILLS = [
+    {
+        id: 'card_affinity_grid',
+        domain: 'design',
+        name: 'Affinity Designer',
+        category: 'Design vectoriel',
+        logo: 'affinity designer logo.webp',
+        color: '#1b72be',
+        tags: [
+            { icon: 'fa-shapes', label: 'Logos' },
+            { icon: 'fa-image', label: 'Affiches' },
+            { icon: 'fa-swatchbook', label: 'Charte' },
+        ],
+    },
+    {
+        id: 'card_photo_grid',
+        domain: 'design',
+        name: 'Affinity Photo',
+        category: 'Retouche & compositing',
+        logo: 'logo_affinity_photo.webp',
+        color: '#7e4dd2',
+        tags: [
+            { icon: 'fa-scissors', label: 'Détourage' },
+            { icon: 'fa-palette', label: 'Couleur' },
+            { icon: 'fa-wand-magic-sparkles', label: 'Retouche' },
+        ],
+    },
+    {
+        id: 'card_vscode_grid',
+        domain: 'web',
+        name: 'VS Code',
+        category: 'Développement web',
+        logo: 'visual_studio_code.webp',
+        color: '#0a7acc',
+        tags: [
+            { icon: 'fa-brands fa-html5', label: 'HTML / CSS' },
+            { icon: 'fa-brands fa-js', label: 'JavaScript' },
+            { icon: 'fa-brands fa-react', label: 'React' },
+        ],
+    },
+    {
+        id: 'card_davinci_grid',
+        domain: 'video',
+        name: 'DaVinci Resolve',
+        category: 'Montage & étalonnage',
+        logo: 'DaVinci_Resolve_Studio.webp',
+        color: '#e0632a',
+        tags: [
+            { icon: 'fa-scissors', label: 'Montage' },
+            { icon: 'fa-droplet', label: 'Étalonnage' },
+            { icon: 'fa-wave-square', label: 'Son' },
+        ],
+    },
+    {
+        id: 'card_camera_grid',
+        domain: 'video',
+        name: 'Photographie',
+        category: 'Prise de vue',
+        logo: 'appareil_photo.webp',
+        color: '#334e7a',
+        tags: [
+            { icon: 'fa-crop-simple', label: 'Cadrage' },
+            { icon: 'fa-sun', label: 'Lumière' },
+            { icon: 'fa-camera', label: 'Studio' },
+        ],
+    },
+    {
+        id: 'card_video_grid',
+        domain: 'video',
+        name: 'Tournage vidéo',
+        category: 'Captation & mise en scène',
+        logo: 'caméra-Photoroom.webp',
+        color: '#d63a5a',
+        tags: [
+            { icon: 'fa-film', label: 'Plans' },
+            { icon: 'fa-microphone', label: 'Prise de son' },
+            { icon: 'fa-book-open', label: 'Scénario' },
+        ],
+    },
+];
 
 function SavoirFaire() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
+    const [domain, setDomain] = useState('all');
 
-    const itemVariants = {
-        hidden: { opacity: 0, scale: 0.8 },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            transition: {
-                type: "spring",
-                stiffness: 100
-            }
-        }
-    };
+    // Les liens du hero vers une carte précise réaffichent tous les outils
+    useEffect(() => {
+        const showAll = () => setDomain('all');
+        window.addEventListener('showAllSkills', showAll);
+        return () => window.removeEventListener('showAllSkills', showAll);
+    }, []);
+    const visible = SKILLS.filter((s) => domain === 'all' || s.domain === domain);
 
     return (
         <div className="container-fluid" id="savoir_faire">
@@ -34,117 +113,74 @@ function SavoirFaire() {
                 </div>
                 <h1 className="section-main-title" id="titre_savoir_faire">COMPÉTENCES</h1>
                 <p className="section-description">
-                    Les logiciels et outils créatifs que je maîtrise au quotidien pour concevoir, réaliser et développer des projets multimédias complets.
+                    Mes outils du quotidien pour concevoir, monter et développer.
                 </p>
             </div>
 
-            <motion.div
-                className="bento-grid"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-            >
-                <motion.div className="bento-card" id="card_affinity_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Design Vectoriel</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/affinity designer logo.webp"} alt="Affinity Designer" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>Affinity Designer</h3>
-                        <p className="bento-subtitle">Création graphique & vectorielle</p>
-                        <div className="bento-skill-pills">
-                            <span>Logos</span>
-                            <span>Affiches</span>
-                            <span>Charte graphique</span>
-                            <span>PAO</span>
-                        </div>
-                    </div>
-                </motion.div>
+            <div className="skills-tabs" role="tablist" aria-label="Filtrer les compétences par domaine">
+                {DOMAINS.map((d) => {
+                    const count = d.id === 'all' ? SKILLS.length : SKILLS.filter((s) => s.domain === d.id).length;
+                    const active = domain === d.id;
+                    return (
+                        <button
+                            key={d.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            className={`skills-tab ${active ? 'active' : ''}`}
+                            onClick={() => setDomain(d.id)}
+                        >
+                            {active && (
+                                <motion.span
+                                    layoutId="skills-tab-bg"
+                                    className="skills-tab-bg"
+                                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                                />
+                            )}
+                            <i className={`fa-solid ${d.icon}`}></i>
+                            <span>{d.label}</span>
+                            <span className="skills-tab-count">{count}</span>
+                        </button>
+                    );
+                })}
+            </div>
 
-                <motion.div className="bento-card" id="card_vscode_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Développement Web</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/visual_studio_code.webp"} alt="VS Code" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>VS Code</h3>
-                        <p className="bento-subtitle">Code front-end & interactif</p>
-                        <div className="bento-skill-pills">
-                            <span>HTML5 / CSS3</span>
-                            <span>JavaScript</span>
-                            <span>React</span>
-                            <span>Responsive</span>
-                        </div>
-                    </div>
-                </motion.div>
+            <motion.div layout className="skills-grid">
+                <AnimatePresence mode="popLayout">
+                    {visible.map((s, index) => (
+                        <motion.article
+                            key={s.id}
+                            id={s.id}
+                            layout
+                            className="skill-card"
+                            style={{ '--sk': s.color }}
+                            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.9 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.4, delay: index * 0.06 }}
+                        >
+                            <div className="skill-visual">
+                                <div className="skill-logo">
+                                    <img src={IMG + s.logo} alt="" loading="lazy" decoding="async" />
+                                </div>
+                            </div>
 
-                <motion.div className="bento-card" id="card_davinci_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Post-Production</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/DaVinci_Resolve_Studio.webp"} alt="DaVinci" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>DaVinci Resolve</h3>
-                        <p className="bento-subtitle">Montage vidéo & étalonnage</p>
-                        <div className="bento-skill-pills">
-                            <span>Montage Cut</span>
-                            <span>Colorimétrie</span>
-                            <span>Sound Design</span>
-                            <span>Export Master</span>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div className="bento-card" id="card_photo_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Image & Retouche</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/logo_affinity_photo.webp"} alt="Affinity Photo" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>Affinity Photo</h3>
-                        <p className="bento-subtitle">Traitement photo & compositing</p>
-                        <div className="bento-skill-pills">
-                            <span>Détourage</span>
-                            <span>Correction couleur</span>
-                            <span>Retouche HD</span>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div className="bento-card wide" id="card_camera_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Prise de Vue</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/appareil_photo.webp"} alt="Photo" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>Photographie</h3>
-                        <p className="bento-subtitle">Cadrage, lumière & composition</p>
-                        <div className="bento-skill-pills">
-                            <span>Boîtier Reflex</span>
-                            <span>Gestion exposition</span>
-                            <span>Photo studio</span>
-                            <span>Reportage</span>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div className="bento-card wide" id="card_video_grid" variants={itemVariants}>
-                    <span className="bento-cat-tag">Audiovisuel</span>
-                    <div className="icon-wrapper">
-                        <img src={import.meta.env.BASE_URL + "image/caméra-Photoroom.webp"} alt="Vidéo" loading="lazy" decoding="async" />
-                    </div>
-                    <div className="text-wrapper">
-                        <h3>Tournage Vidéo</h3>
-                        <p className="bento-subtitle">Captation & mise en scène</p>
-                        <div className="bento-skill-pills">
-                            <span>Plans cinématiques</span>
-                            <span>Prise de son</span>
-                            <span>Scénarisation</span>
-                            <span>Court-métrage</span>
-                        </div>
-                    </div>
-                </motion.div>
+                            <div className="skill-body">
+                                <span className="skill-category">{s.category}</span>
+                                <h3 className="skill-name">{s.name}</h3>
+                                <ul className="skill-tags">
+                                    {s.tags.map((t) => (
+                                        <li key={t.label}>
+                                            <i className={t.icon.includes('fa-brands') ? t.icon : `fa-solid ${t.icon}`}></i>
+                                            {t.label}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </motion.article>
+                    ))}
+                </AnimatePresence>
             </motion.div>
         </div>
     );
