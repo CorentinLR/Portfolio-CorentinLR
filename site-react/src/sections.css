@@ -1675,3 +1675,268 @@
 .topbar-cta-icon svg {
     display: block;
 }
+
+/* ---------- INTRO : LOGO + ANNEAU DE CHARGEMENT + ZOOM À TRAVERS LE LOGO ---------- */
+/* Couleurs reprises de l'ancienne intro : fond bleu très clair, bleu vif, bleu marine */
+.intro-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Le fond est dessiné par le SVG .intro-loader-bg (pour pouvoir le percer avec le logo) */
+    color: var(--text-main);
+}
+
+.intro-loader-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Halo bleu doux qui respire derrière le logo */
+.intro-loader-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 65%);
+    animation: introGlow 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes introGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.7; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+.intro-loader-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.intro-loader-ring {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+    animation: introPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes introPop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.intro-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    overflow: visible;
+}
+
+.intro-ring-track {
+    fill: none;
+    stroke: rgba(20, 48, 104, 0.1);
+    stroke-width: 3;
+}
+
+.intro-ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.45));
+}
+
+/* Point lumineux au bout de l'anneau */
+.intro-ring-tip {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.intro-ring-tip span {
+    position: absolute;
+    top: 18px; /* 110 - rayon 92 */
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 0 12px rgba(59, 130, 246, 0.8);
+}
+
+/* Logo vectoriel en bleu */
+.intro-loader-logo {
+    width: 116px;
+    height: 116px;
+    fill: var(--accent);
+    animation: introLogo 2.4s ease-in-out infinite;
+}
+
+@keyframes introLogo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+.intro-loader-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: introText 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes introText {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-loader-kicker {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    margin-right: -0.4em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.intro-loader-name {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* Bas de l'écran : « Chargement » et compteur */
+.intro-loader-footer {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    color: rgba(20, 48, 104, 0.55);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+}
+
+.intro-loader-count {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 0.85;
+    letter-spacing: 0;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.intro-loader-count small {
+    font-size: 0.4em;
+    color: var(--accent);
+    margin-left: 4px;
+}
+
+/* 100 % : l'anneau, le texte et le compteur s'effacent, le logo se fige au centre */
+.intro-ring-track,
+.intro-ring-fill,
+.intro-ring-tip,
+.intro-loader-text,
+.intro-loader-footer,
+.intro-loader-glow {
+    transition: opacity 0.35s ease;
+}
+
+.intro-loader.is-full .intro-ring-track,
+.intro-loader.is-full .intro-ring-fill,
+.intro-loader.is-full .intro-ring-tip,
+.intro-loader.is-full .intro-loader-text,
+.intro-loader.is-full .intro-loader-footer,
+.intro-loader.is-full .intro-loader-glow,
+.intro-loader.is-exit .intro-ring-track,
+.intro-loader.is-exit .intro-ring-fill,
+.intro-loader.is-exit .intro-ring-tip,
+.intro-loader.is-exit .intro-loader-text,
+.intro-loader.is-exit .intro-loader-footer,
+.intro-loader.is-exit .intro-loader-glow {
+    opacity: 0;
+}
+
+/* On coupe les animations d'entrée / de respiration, sinon elles bloquent le fondu */
+.intro-loader.is-full .intro-loader-text,
+.intro-loader.is-exit .intro-loader-text,
+.intro-loader.is-full .intro-loader-glow,
+.intro-loader.is-exit .intro-loader-glow {
+    animation: none;
+}
+
+/* Sortie : le logo devient une fenêtre découpée dans le fond (on voit le site au travers),
+   puis il grossit jusqu'à ce qu'on passe à travers. Le zoom est calculé en JS, image par image. */
+.intro-loader.is-exit {
+    pointer-events: none;
+}
+
+/* Le logo dessiné laisse sa place à la découpe de même forme */
+.intro-loader.is-exit .intro-loader-logo {
+    opacity: 0;
+    transition: none;
+}
+
+@media (max-width: 768px) {
+    .intro-loader-ring {
+        width: 180px;
+        height: 180px;
+    }
+
+    .intro-ring-tip span {
+        top: 14.7px; /* rayon proportionnel à 180px */
+    }
+
+    .intro-loader-logo {
+        width: 92px;
+    }
+
+    .intro-loader-glow {
+        width: 340px;
+        height: 340px;
+    }
+
+    .intro-loader-kicker {
+        font-size: 0.75rem;
+    }
+
+    .intro-loader-name {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+
+    .intro-loader-footer {
+        left: 20px;
+        right: 20px;
+        bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-loader-glow,
+    .intro-loader-logo,
+    .intro-loader-ring,
+    .intro-loader-text {
+        animation: none;
+    }
+
+}

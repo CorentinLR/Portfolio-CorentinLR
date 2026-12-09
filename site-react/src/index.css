@@ -767,83 +767,8 @@ a {
 }
 
 /* ========================
-   5. ÉCRAN D'ACCUEIL (Intro)
+   5. ÉCRAN D'ACCUEIL (Intro) : voir sections.css (.intro-loader)
    ======================== */
-#intro-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 99999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-color: #f0f6ff;
-    background-image: radial-gradient(circle at 50% 50%, #eef2ff 0%, #dbeafe 100%);
-    clip-path: circle(150% at 50% 50%);
-    transition: clip-path 1.2s ease-in-out;
-}
-
-.fade-out {
-    clip-path: circle(0% at 50% 50%) !important;
-}
-
-.intro-title {
-    font-size: 6rem;
-    color: var(--accent);
-    margin-bottom: 50px;
-}
-
-.intro-subtitle {
-    color: var(--text-main);
-    font-size: 1.5rem;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-}
-
-#typing-title::after {
-    content: '|';
-    animation: blink 1s infinite;
-    color: var(--accent);
-    margin-left: 5px;
-}
-
-@keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-}
-
-#enter-site-btn {
-    background: transparent;
-    color: var(--text-main);
-    border: 2px solid var(--text-main);
-    padding: 15px 50px;
-    font-size: 1.2rem;
-    border-radius: 50px;
-    cursor: pointer;
-    font-family: var(--font-heading);
-    transition: all 0.3s ease;
-}
-
-#enter-site-btn:hover {
-    background: var(--text-main);
-    color: white;
-}
-
-.content-disappear {
-    opacity: 0;
-    transform: scale(0.8);
-    transition: all 0.5s ease;
-}
 
 /* ========================
    6. MINI-BIO
@@ -2394,28 +2319,6 @@ a {
     }
 
     /* --- Écran d'intro --- */
-    .intro-content {
-        padding: 0 16px;
-        max-width: 100%;
-    }
-
-    .intro-subtitle {
-        font-size: 0.95rem;
-        letter-spacing: 3px;
-        margin-bottom: 12px;
-    }
-
-    .intro-title {
-        font-size: clamp(1.9rem, 7.5vw, 2.5rem);
-        margin-bottom: 28px;
-        line-height: 1.15;
-    }
-
-    #enter-site-btn {
-        padding: 12px 32px;
-        font-size: 0.95rem;
-        letter-spacing: 1px;
-    }
 
     /* --- Hero Scrollytelling --- */
     #hero-texts .text-section {
@@ -2828,10 +2731,6 @@ a {
         font-size: 1.65rem;
     }
 
-    .intro-title {
-        font-size: 1.8rem;
-    }
-
     .section-header .section-main-title,
     .section-header #titre_mini_bio,
     .section-header #titre_projets,
@@ -3100,10 +2999,6 @@ a {
 
     .titre_caroussel {
         font-size: clamp(1.85rem, 8vw, 2.4rem);
-    }
-
-    .intro-title {
-        font-size: clamp(2rem, 9vw, 2.7rem);
     }
 }
 
