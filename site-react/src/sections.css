@@ -1,175 +1,226 @@
 /* ============================================================
-   PARCOURS (roadmap) · EXPÉRIENCES (cartes visuelles) · FORMULAIRE DE CONTACT
+   PARCOURS (frise) · EXPÉRIENCES · CONTACT · COMPÉTENCES · RÉALISATIONS
    ============================================================ */
 
-/* ---------- PARCOURS : ROADMAP ---------- */
-.roadmap {
-    --node: 64px;
-    list-style: none;
-    margin: 50px auto 0;
-    padding: 0;
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+/* ---------- PARCOURS : FRISE CENTRALE ALTERNÉE ---------- */
+.journey {
+    --spine-x: 50%;
     position: relative;
+    max-width: 1100px;
+    margin: 60px auto 0;
+    padding: 20px 0;
 }
 
-/* Ligne qui relie les étapes */
-.roadmap::before {
-    content: '';
+/* Ligne centrale : fine trace + remplissage qui suit le défilement */
+.journey-spine {
     position: absolute;
-    top: calc(var(--node) / 2);
-    left: calc(100% / 6);
-    right: calc(100% / 6);
-    height: 3px;
-    background: linear-gradient(90deg, var(--border-light), var(--accent));
-    border-radius: 3px;
-    z-index: 0;
+    top: 0;
+    bottom: 0;
+    left: var(--spine-x);
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--border-light);
+    border-radius: 2px;
 }
 
-.roadmap-step {
+.journey-spine-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: top;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent) 70%, rgba(59, 130, 246, 0) 100%);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+}
+
+.journey-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 70px;
+}
+
+.journey-item {
     position: relative;
-    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 220px;
 }
 
-.roadmap-node {
-    width: var(--node);
-    height: var(--node);
+.journey-item.is-left {
+    justify-content: flex-start;
+}
+
+.journey-item.is-right {
+    justify-content: flex-end;
+}
+
+/* Point lumineux sur la ligne */
+.journey-dot {
+    position: absolute;
+    top: 50%;
+    left: var(--spine-x);
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background: var(--bg-card);
-    border: 3px solid var(--border-light);
-    color: var(--text-muted);
-    display: grid;
-    place-items: center;
-    font-size: 1.5rem;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 20px rgba(20, 48, 104, 0.08);
-    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.roadmap-step.is-current .roadmap-node {
+    transform: translate(-50%, -50%);
     background: var(--accent);
-    border-color: #bfdbfe;
-    color: #fff;
-    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.12), 0 10px 25px rgba(59, 130, 246, 0.35);
+    border: 3px solid var(--bg-body);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 0 18px rgba(59, 130, 246, 0.7);
+    z-index: 2;
 }
 
-.roadmap-card {
-    width: 100%;
-    flex: 1;
+.journey-item.is-current .journey-dot {
+    animation: journeyPulse 2s ease-in-out infinite;
+}
+
+@keyframes journeyPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 0 18px rgba(59, 130, 246, 0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.08), 0 0 26px rgba(59, 130, 246, 0.9); }
+}
+
+/* Grande année très discrète, du côté opposé à la carte */
+.journey-year {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(5rem, 13vw, 10.5rem);
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--text-main);
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+}
+
+.journey-item.is-left .journey-year {
+    left: calc(var(--spine-x) + 60px);
+}
+
+.journey-item.is-right .journey-year {
+    right: calc(100% - var(--spine-x) + 60px);
+}
+
+/* Carte */
+.journey-card {
+    position: relative;
+    width: calc(50% - 60px);
     background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
-    padding: 22px 22px 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.05);
+    padding: 24px 26px;
+    box-shadow: 0 14px 40px rgba(20, 48, 104, 0.07);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.roadmap-step.is-current .roadmap-card {
-    border-color: rgba(59, 130, 246, 0.45);
-    box-shadow: 0 14px 40px rgba(59, 130, 246, 0.14);
+.journey-item.is-left .journey-card {
+    text-align: right;
 }
 
-.roadmap-step:hover .roadmap-card {
+.journey-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(20, 48, 104, 0.1);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.14);
 }
 
-.roadmap-step:hover .roadmap-node {
-    transform: scale(1.08);
-    border-color: var(--accent);
+.journey-item.is-current .journey-card {
+    border-color: rgba(59, 130, 246, 0.45);
+    background:
+        radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.08), transparent 55%),
+        var(--bg-card);
+}
+
+.journey-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     color: var(--accent);
 }
 
-.roadmap-step.is-current:hover .roadmap-node {
-    color: #fff;
+.journey-item.is-left .journey-meta {
+    flex-direction: row-reverse;
 }
 
-.roadmap-meta {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+.journey-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
-.roadmap-period {
-    font-family: var(--font-heading);
+.journey-title {
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    line-height: 1.05;
+    margin: 0 0 6px;
+}
+
+.journey-role {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
     font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--text-main);
-    letter-spacing: 0.5px;
-}
-
-.roadmap-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.7rem;
-    font-weight: 700;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 3px 10px;
-    border-radius: 50px;
-    background: #f1f5f9;
+    color: var(--text-main);
+}
+
+.journey-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
     color: var(--text-muted);
 }
 
-.roadmap-status.live {
-    background: rgba(16, 185, 129, 0.1);
-    color: #047857;
+.journey-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
 }
 
-.roadmap-live-dot {
+.journey-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #047857;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.journey-live-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: #10b981;
-    animation: roadmapPulse 1.8s ease-in-out infinite;
+    animation: journeyLive 1.8s ease-in-out infinite;
 }
 
-@keyframes roadmapPulse {
+@keyframes journeyLive {
     0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
     50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
 }
 
-.roadmap-title {
-    font-size: 1.6rem;
-    margin: 0;
-    line-height: 1.1;
-}
-
-.roadmap-subtitle {
-    color: var(--text-muted);
-    font-size: 0.88rem;
-    margin: 4px 0 10px;
-    line-height: 1.35;
-}
-
-.roadmap-place {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 14px;
-}
-
-.roadmap-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.roadmap-progress-bar {
+.journey-progress-bar {
     flex: 1;
     height: 8px;
     background: #e8effa;
@@ -177,46 +228,72 @@
     overflow: hidden;
 }
 
-.roadmap-progress-bar span {
+.journey-progress-bar span {
     display: block;
     height: 100%;
     border-radius: 8px;
     background: linear-gradient(90deg, #60a5fa, var(--accent));
 }
 
-.roadmap-progress-label {
+.journey-progress-label {
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--text-main);
     white-space: nowrap;
 }
 
-.roadmap-tags {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-}
+/* Mobile : la ligne passe à gauche, toutes les cartes à droite, pas de grandes années */
+@media (max-width: 768px) {
+    .journey {
+        --spine-x: 14px;
+        margin-top: 30px;
+        padding: 6px 0;
+    }
 
-.roadmap-tags li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-main);
-    background: #f4f8ff;
-    border: 1px solid var(--border-light);
-    padding: 4px 10px;
-    border-radius: 50px;
-}
+    .journey-list {
+        gap: 22px;
+    }
 
-.roadmap-tags li i {
-    color: var(--accent);
-    font-size: 0.75rem;
+    .journey-item,
+    .journey-item.is-left,
+    .journey-item.is-right {
+        justify-content: flex-end;
+        min-height: 0;
+    }
+
+    .journey-year {
+        display: none;
+    }
+
+    .journey-dot {
+        top: 28px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .journey-card,
+    .journey-item.is-left .journey-card {
+        width: calc(100% - 38px);
+        text-align: left;
+        padding: 18px 18px;
+    }
+
+    .journey-item.is-left .journey-meta {
+        flex-direction: row;
+    }
+
+    .journey-meta {
+        font-size: 0.66rem;
+    }
+
+    .journey-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .journey-desc {
+        font-size: 0.88rem;
+    }
 }
 
 /* ---------- EXPÉRIENCES : CARTES VISUELLES ---------- */
@@ -611,52 +688,6 @@
 /* ---------- MOBILE ---------- */
 @media (max-width: 768px) {
     /* Roadmap verticale : la ligne passe à gauche, les icônes la suivent */
-    .roadmap {
-        --node: 48px;
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-top: 30px;
-    }
-
-    .roadmap::before {
-        top: calc(var(--node) / 2);
-        bottom: calc(var(--node) / 2);
-        left: calc(var(--node) / 2 - 1.5px);
-        right: auto;
-        width: 3px;
-        height: auto;
-        background: linear-gradient(180deg, var(--border-light), var(--accent));
-    }
-
-    .roadmap-step {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-    .roadmap-node {
-        flex-shrink: 0;
-        font-size: 1.1rem;
-        margin-bottom: 0;
-    }
-
-    .roadmap-card {
-        text-align: left;
-        padding: 16px 16px 14px;
-    }
-
-    .roadmap-meta,
-    .roadmap-tags {
-        justify-content: flex-start;
-    }
-
-    .roadmap-meta {
-        margin-bottom: 8px;
-    }
-
-    .roadmap-title {
-        font-size: 1.35rem;
-    }
 
     .xp-grid {
         grid-template-columns: 1fr;
@@ -1391,4 +1422,256 @@
         transform: none;
         box-shadow: 0 6px 16px rgba(20, 48, 104, 0.15);
     }
+}
+
+/* ---------- BARRE DE NAVIGATION DU HAUT (ordinateur) ---------- */
+.topbar {
+    position: fixed;
+    top: 22px;
+    left: 0;
+    right: 0;
+    z-index: 1045;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    animation: topbarIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes topbarIn {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.topbar-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.12), 0 1px 2px rgba(20, 48, 104, 0.06);
+}
+
+.topbar-link {
+    position: relative;
+    border: 0;
+    background: none;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.topbar-link:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.topbar-link.is-active {
+    color: var(--accent);
+}
+
+.topbar-link.is-active:hover {
+    background: none;
+}
+
+.topbar-link:focus-visible,
+.topbar-cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.topbar-label {
+    position: relative;
+    z-index: 1;
+}
+
+/* Pastille de la section active : glisse d'un lien à l'autre */
+.topbar-indicator {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* Bouton contact à droite */
+.topbar-cta {
+    pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--text-main);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(20, 48, 104, 0.25);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.topbar-cta-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    background: #fff;
+    color: var(--text-main);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.topbar-cta:hover,
+.topbar-cta.is-active {
+    background: var(--accent);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+}
+
+.topbar-cta.is-active .topbar-cta-icon {
+    color: var(--accent);
+}
+
+/* Logo aligné avec la barre (même hauteur de centre), sur l'intro comme après */
+@media (min-width: 769px) {
+    #logo_clr {
+        top: 16px;
+        left: 32px;
+    }
+
+    #logo_clr a,
+    #logo_clr .logo-img {
+        height: 64px;
+    }
+}
+
+/* Écrans moyens : le bouton contact se réduit à son icône */
+@media (max-width: 1100px) {
+    .topbar-cta {
+        right: 24px;
+        padding: 6px;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .topbar-link {
+        padding: 9px 13px;
+        font-size: 0.86rem;
+    }
+}
+
+/* Mobile : on garde le menu burger existant */
+@media (max-width: 768px) {
+    .topbar {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar {
+        animation: none;
+    }
+}
+
+/* Les sections s'arrêtent sous la barre quand on clique sur un lien */
+@media (min-width: 769px) {
+    #mini_bio,
+    #projets_experiences,
+    #savoir_faire,
+    #parcours,
+    #experiences,
+    #contact {
+        scroll-margin-top: 84px;
+    }
+}
+
+/* Flèche bien centrée dans son rond */
+.topbar-cta-icon i {
+    display: block;
+    line-height: 1;
+}
+
+/* « Revoir l'introduction » à côté du logo (ordinateur) */
+.topbar-replay {
+    position: fixed;
+    top: 30px;
+    left: 112px;
+    z-index: 1045;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    background: rgba(240, 246, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.25s ease, color 0.25s ease;
+}
+
+.topbar-replay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.topbar-replay:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+@media (min-width: 769px) {
+    /* L'ancien bouton dans la mini-bio est remplacé par celui à côté du logo */
+    #mini_bio .hero-reappear-pill {
+        display: none;
+    }
+}
+
+/* Écrans moyens : juste l'icône, pour ne pas toucher la pilule des liens */
+@media (max-width: 1240px) {
+    .topbar-replay {
+        width: 36px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .topbar-replay span {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar-replay {
+        display: none;
+    }
+}
+
+.topbar-cta-icon svg {
+    display: block;
 }

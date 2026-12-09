@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 // Progression du BUT MMI (septembre 2024 → juin 2027), calculée à partir de la date du jour
 const MMI_START = new Date(2024, 8, 1);
@@ -10,49 +10,71 @@ const mmiProgress = Math.min(
 );
 const mmiYear = Math.min(3, Math.max(1, Math.ceil(mmiProgress / (100 / 3))));
 
-// Ordre chronologique : de gauche à droite (ordinateur), de haut en bas (mobile)
+// Du plus récent au plus ancien, comme une frise qu'on remonte
 const STEPS = [
     {
-        period: "2023",
-        status: "Diplômé",
-        icon: "fa-microchip",
-        title: "Bac STI2D",
-        subtitle: "Option SIN",
-        place: "Lycée Chaptal · Saint-Brieuc",
-        tags: [
-            { icon: "fa-code", label: "Programmation" },
-            { icon: "fa-bolt", label: "Électronique" },
-        ],
-    },
-    {
-        period: "2024",
-        status: "1re année validée",
-        icon: "fa-network-wired",
-        title: "BUT R&T",
-        subtitle: "Réseaux & Télécoms",
-        place: "IUT de Lannion",
-        tags: [
-            { icon: "fa-server", label: "Réseaux IP" },
-            { icon: "fa-gears", label: "Systèmes" },
-        ],
-    },
-    {
-        period: "2024 — 2027",
-        status: "En cours",
+        year: '2027',
+        dates: 'Sept. 2024 → Juin 2027',
+        place: 'Lannion',
+        icon: 'fa-photo-film',
+        title: 'BUT MMI',
+        role: "Métiers du Multimédia et de l'Internet",
+        desc: 'Audiovisuel, design graphique et développement web au même endroit.',
         current: true,
-        icon: "fa-photo-film",
-        title: "BUT MMI",
-        subtitle: "Métiers du Multimédia et de l'Internet",
-        place: "IUT de Lannion",
-        tags: [
-            { icon: "fa-video", label: "Audiovisuel" },
-            { icon: "fa-pen-nib", label: "Graphisme" },
-            { icon: "fa-laptop-code", label: "Web" },
-        ],
+    },
+    {
+        year: '2024',
+        dates: 'Sept. 2023 → Juin 2024',
+        place: 'Lannion',
+        icon: 'fa-network-wired',
+        title: 'BUT R&T',
+        role: 'Réseaux & Télécoms — 1re année validée',
+        desc: 'Bases solides en réseaux et systèmes avant ma réorientation vers le multimédia.',
+    },
+    {
+        year: '2023',
+        dates: 'Juin 2023',
+        place: 'Saint-Brieuc',
+        icon: 'fa-microchip',
+        title: 'Bac STI2D',
+        role: 'Option SIN — Lycée Chaptal',
+        desc: 'Ma première vraie découverte de la programmation et du numérique.',
     },
 ];
 
 function Parcours() {
+    const timelineRef = useRef(null);
+
+    // La ligne centrale se remplit au fil du défilement : vide quand le haut de la frise
+    // arrive aux 3/4 de l'écran, pleine quand son bas atteint 60 % de l'écran.
+    // Mesuré à chaque défilement (le hero qui se replie décale toute la page).
+    const progress = useMotionValue(0);
+    const fill = useSpring(progress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+
+    useEffect(() => {
+        let raf = 0;
+        const measure = () => {
+            raf = 0;
+            const el = timelineRef.current;
+            if (!el) return;
+            const { top, height } = el.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const p = (vh * 0.75 - top) / (height + vh * 0.15);
+            progress.set(Math.min(1, Math.max(0, p)));
+        };
+        const onScroll = () => {
+            if (!raf) raf = requestAnimationFrame(measure);
+        };
+        measure();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [progress]);
+
     return (
         <div className="container-fluid mt-3" id="parcours">
             <div className="section-header">
@@ -63,67 +85,66 @@ function Parcours() {
                 </div>
                 <h1 className="section-main-title" id="titre_parcours">PARCOURS</h1>
                 <p className="section-description">
-                    De la technique au créatif : trois étapes, une même passion du numérique.
+                    De la technique au créatif, chaque étape m'a rapproché de l'image.
                 </p>
             </div>
 
-            <ol className="roadmap">
-                {STEPS.map((step, index) => (
-                    <motion.li
-                        key={step.title}
-                        className={`roadmap-step ${step.current ? 'is-current' : ''}`}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.5, delay: index * 0.15 }}
-                    >
-                        <div className="roadmap-node" aria-hidden="true">
-                            <i className={`fa-solid ${step.icon}`}></i>
-                        </div>
+            <div className="journey" ref={timelineRef}>
+                <div className="journey-spine" aria-hidden="true">
+                    <motion.div className="journey-spine-fill" style={{ scaleY: fill }} />
+                </div>
 
-                        <div className="roadmap-card">
-                            <div className="roadmap-meta">
-                                <span className="roadmap-period">{step.period}</span>
-                                <span className={`roadmap-status ${step.current ? 'live' : ''}`}>
-                                    {step.current && <span className="roadmap-live-dot"></span>}
-                                    {step.status}
-                                </span>
-                            </div>
+                <ol className="journey-list">
+                    {STEPS.map((step, index) => {
+                        const side = index % 2 === 0 ? 'left' : 'right';
+                        return (
+                            <li key={step.title} className={`journey-item is-${side} ${step.current ? 'is-current' : ''}`}>
+                                <span className="journey-year" aria-hidden="true">{step.year}</span>
+                                <span className="journey-dot" aria-hidden="true"></span>
 
-                            <h3 className="roadmap-title">{step.title}</h3>
-                            <p className="roadmap-subtitle">{step.subtitle}</p>
-
-                            <p className="roadmap-place">
-                                <i className="fa-solid fa-location-dot"></i>
-                                {step.place}
-                            </p>
-
-                            {step.current && (
-                                <div className="roadmap-progress" aria-label={`Année ${mmiYear} sur 3`}>
-                                    <div className="roadmap-progress-bar">
-                                        <motion.span
-                                            initial={{ width: 0 }}
-                                            whileInView={{ width: `${mmiProgress}%` }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
-                                        />
+                                <motion.article
+                                    className="journey-card"
+                                    initial={{ opacity: 0, x: side === 'left' ? -40 : 40 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, amount: 0.4 }}
+                                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                                >
+                                    <div className="journey-meta">
+                                        <span>
+                                            {step.dates} · {step.place}
+                                        </span>
+                                        <span className="journey-icon">
+                                            <i className={`fa-solid ${step.icon}`}></i>
+                                        </span>
                                     </div>
-                                    <span className="roadmap-progress-label">Année {mmiYear}/3</span>
-                                </div>
-                            )}
 
-                            <ul className="roadmap-tags">
-                                {step.tags.map((t) => (
-                                    <li key={t.label}>
-                                        <i className={`fa-solid ${t.icon}`}></i>
-                                        {t.label}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </motion.li>
-                ))}
-            </ol>
+                                    <h3 className="journey-title">{step.title}</h3>
+                                    <p className="journey-role">{step.role}</p>
+                                    <p className="journey-desc">{step.desc}</p>
+
+                                    {step.current && (
+                                        <div className="journey-progress" aria-label={`Année ${mmiYear} sur 3`}>
+                                            <span className="journey-live">
+                                                <span className="journey-live-dot"></span>
+                                                En cours
+                                            </span>
+                                            <div className="journey-progress-bar">
+                                                <motion.span
+                                                    initial={{ width: 0 }}
+                                                    whileInView={{ width: `${mmiProgress}%` }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
+                                                />
+                                            </div>
+                                            <span className="journey-progress-label">Année {mmiYear}/3</span>
+                                        </div>
+                                    )}
+                                </motion.article>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </div>
         </div>
     );
 }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 const sections = [
     { id: 'hero-scrolly', label: 'Accueil', icon: 'fa-house' },
@@ -9,6 +10,15 @@ const sections = [
     { id: 'parcours', label: 'Parcours', icon: 'fa-graduation-cap' },
     { id: 'experiences', label: 'Expériences', icon: 'fa-briefcase' },
     { id: 'contact', label: 'Contact', icon: 'fa-paper-plane' },
+];
+
+// Liens de la barre du haut (ordinateur), dans l'ordre de la page
+const desktopLinks = [
+    { id: 'mini_bio', label: 'À propos' },
+    { id: 'projets_experiences', label: 'Réalisations' },
+    { id: 'savoir_faire', label: 'Compétences' },
+    { id: 'parcours', label: 'Parcours' },
+    { id: 'experiences', label: 'Expériences' },
 ];
 
 function Navigation({ isHeroVisible: propIsHeroVisible }) {
@@ -44,7 +54,78 @@ function Navigation({ isHeroVisible: propIsHeroVisible }) {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // Section actuellement à l'écran, pour surligner le bon lien de la barre
+    const [activeId, setActiveId] = useState(null);
+
+    useEffect(() => {
+        if (!isHomePage) {
+            setActiveId(null);
+            return undefined;
+        }
+        let raf = 0;
+        const detect = () => {
+            raf = 0;
+            const hero = document.getElementById('hero-scrolly');
+            const heroShown = hero && !hero.classList.contains('hero-hidden') && hero.clientHeight > 0;
+            if (heroShown && window.scrollY < 120) {
+                setActiveId(null);
+                return;
+            }
+            const probe = window.innerHeight * 0.35;
+            const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+            let current = null;
+            for (const { id } of [...desktopLinks, { id: 'contact' }]) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= probe) current = id;
+            }
+            setActiveId(nearBottom ? 'contact' : current);
+        };
+        const onChange = () => {
+            if (!raf) raf = requestAnimationFrame(detect);
+        };
+        detect();
+        window.addEventListener('scroll', onChange, { passive: true });
+        window.addEventListener('resize', onChange);
+        window.addEventListener('hideHero', onChange);
+        window.addEventListener('showHero', onChange);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onChange);
+            window.removeEventListener('resize', onChange);
+            window.removeEventListener('hideHero', onChange);
+            window.removeEventListener('showHero', onChange);
+        };
+    }, [isHomePage]);
+
+    // Bouton « Revoir l'introduction » à côté du logo : visible tant qu'on n'a pas dépassé la mini-bio
+    const [isOnMiniBio, setIsOnMiniBio] = useState(false);
+
+    useEffect(() => {
+        if (!isHomePage) {
+            setIsOnMiniBio(false);
+            return undefined;
+        }
+        let raf = 0;
+        const check = () => {
+            raf = 0;
+            const bio = document.getElementById('mini_bio');
+            setIsOnMiniBio(!!bio && bio.getBoundingClientRect().bottom > 120);
+        };
+        const onChange = () => {
+            if (!raf) raf = requestAnimationFrame(check);
+        };
+        check();
+        window.addEventListener('scroll', onChange, { passive: true });
+        window.addEventListener('resize', onChange);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onChange);
+            window.removeEventListener('resize', onChange);
+        };
+    }, [isHomePage]);
+
     const effectiveHeroVisible = propIsHeroVisible !== undefined ? propIsHeroVisible : localIsHeroVisible;
+    const showReplayIntro = isHomePage && !effectiveHeroVisible && isOnMiniBio;
     const isBlueLogo = !isHomePage || !effectiveHeroVisible;
 
     useEffect(() => {
@@ -110,6 +191,59 @@ function Navigation({ isHeroVisible: propIsHeroVisible }) {
 
     return (
         <>
+            {/* Barre du haut (ordinateur) : liens dans une pilule centrale + bouton contact */}
+            <nav className={`topbar ${isBlueLogo ? 'is-light' : ''}`} aria-label="Navigation principale">
+                <ul className="topbar-pill">
+                    {desktopLinks.map((link) => {
+                        const isActive = activeId === link.id;
+                        return (
+                            <li key={link.id}>
+                                <button
+                                    type="button"
+                                    className={`topbar-link ${isActive ? 'is-active' : ''}`}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    onClick={() => handleSectionSelect(link.id)}
+                                >
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="topbar-indicator"
+                                            className="topbar-indicator"
+                                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                        />
+                                    )}
+                                    <span className="topbar-label">{link.label}</span>
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+
+                <button
+                    type="button"
+                    className={`topbar-cta ${activeId === 'contact' ? 'is-active' : ''}`}
+                    onClick={() => handleSectionSelect('contact')}
+                >
+                    Me contacter
+                    <span className="topbar-cta-icon" aria-hidden="true">
+                        {/* Flèche en SVG : centrée exactement (l'icône de police avait un décalage vertical) */}
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+                        </svg>
+                    </span>
+                </button>
+            </nav>
+
+            <button
+                type="button"
+                className={`topbar-replay ${showReplayIntro ? 'is-visible' : ''}`}
+                onClick={() => window.dispatchEvent(new CustomEvent('showHero'))}
+                tabIndex={showReplayIntro ? 0 : -1}
+                aria-hidden={!showReplayIntro}
+            >
+                <i className="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Revoir l'introduction</span>
+            </button>
+
             <div id="logo_clr" className={`${isBlueLogo ? 'logo-blue' : ''} ${isScrolled ? 'mobile-logo-hidden' : ''}`}>
                 <Link
                     to="/"
