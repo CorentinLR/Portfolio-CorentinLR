@@ -1,49 +1,171 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 
+const BASE = import.meta.env.BASE_URL;
+
+/*
+ * Sélection affichée sur l'accueil. Les ids card_film / card_arches sont visés par les liens du hero.
+ * preview : ce qui s'affiche en grand sous la souris
+ *   - { type: 'image', src, ratio }  → affiche, visuel… (ratio = largeur / hauteur)
+ *   - { type: 'site', src }          → page d'accueil du site, affichée en direct
+ * boost : éclaircit les visuels qui n'existent qu'en version assombrie
+ */
+const PROJECTS = [
+    {
+        id: 'card_film',
+        modalId: '#modalFilm',
+        thumb: 'image/la_derniere_presence-modified.webp',
+        preview: { type: 'image', src: 'image/la_derniere_presence-modified.webp', ratio: 862 / 484, boost: true },
+        title: 'La Dernière Présence',
+        category: 'Audiovisuel',
+        roles: ['Réalisation', 'Tournage', 'Montage'],
+    },
+    {
+        id: 'card_begreen',
+        modalId: '#modalBeGreen',
+        thumb: 'image/affiche_ODD15-modified.webp',
+        preview: { type: 'image', src: 'image/affiche_ODD15.webp', ratio: 1838 / 2600 },
+        title: 'Be Green',
+        category: 'Gestion de projet',
+        roles: ['Direction artistique', 'Agile'],
+    },
+    {
+        id: 'card_arches',
+        modalId: '#modalArches',
+        thumb: 'image/Arches-modified.webp',
+        preview: { type: 'image', src: 'image/Arches-modified.webp', ratio: 1, boost: true },
+        title: 'Arches Papers',
+        category: 'Communication',
+        roles: ['Audit', 'Stratégie de marque'],
+    },
+    {
+        id: 'card_festival',
+        href: 'image/Affiche_SAE103.webp',
+        thumb: 'image/Affiche_SAE103_mod_thumb.webp',
+        preview: { type: 'image', src: 'image/Affiche_SAE103.webp', ratio: 1838 / 2600 },
+        title: "A l'West Fest",
+        category: 'Graphisme',
+        roles: ['Affiche', 'Typographie'],
+    },
+    {
+        id: 'card_pokemon',
+        href: 'projects/pokemon/index.html',
+        thumb: 'image/site_pokemon_accueil-modified.webp',
+        preview: { type: 'site', src: 'projects/pokemon/index.html' },
+        title: 'Pokédex',
+        category: 'Développement web',
+        roles: ['JavaScript', 'API'],
+    },
+];
+
+const MARQUEE = ['Audiovisuel', 'Graphisme', 'Communication', 'Web', 'Direction artistique', 'Montage'];
+
+// Taille de l'aperçu flottant : les affiches sont hautes, les visuels paysage sont larges
+const previewSize = ({ type, ratio }) => {
+    if (type === 'site') return { w: 480, h: 300 };
+    if (ratio < 1) return { w: 300, h: Math.round(300 / ratio) };
+    if (ratio === 1) return { w: 340, h: 340 };
+    return { w: 460, h: Math.round(460 / ratio) };
+};
+
 function Projets() {
-    const [activeFilter, setActiveFilter] = useState('ALL');
+    const [active, setActive] = useState(-1);
+    const [enabled, setEnabled] = useState(false); // souris disponible
+    const [warm, setWarm] = useState(false); // visuels HD chargés quand la liste approche de l'écran
+    const [siteLoaded, setSiteLoaded] = useState(false); // l'aperçu du site n'est chargé qu'au premier survol
+    const listRef = useRef(null);
+    const floatRef = useRef(null);
 
-    const projectsList = [
-        {
-            id: 'card_arches',
-            modalId: '#modalArches',
-            img: "image/Arches-modified.webp",
-            alt: "Audit Arches Papers",
-            category: "COMMUNICATION",
-            catFilter: "COMMUNICATION",
-            role: "Analyse & Stratégie de marque",
-            title: "Audit Arches Papers",
-            icon: "fa-file-lines"
-        },
-        {
-            id: 'card_film',
-            modalId: '#modalFilm',
-            img: "image/la_derniere_presence-modified.webp",
-            alt: "Court-métrage La Dernière Présence",
-            category: "AUDIOVISUEL",
-            catFilter: "AUDIOVISUEL",
-            role: "Réalisation & Montage DaVinci",
-            title: "La Dernière Présence",
-            icon: "fa-play"
-        },
-        {
-            id: 'card_begreen',
-            modalId: '#modalBeGreen',
-            img: "image/affiche_ODD15-modified.webp",
-            alt: "Campagne Be Green",
-            category: "GESTION DE PROJET",
-            catFilter: "GESTION",
-            role: "Direction Artistique & Sensibilisation",
-            title: "Be Green",
-            icon: "fa-leaf"
-        }
-    ];
+    useEffect(() => {
+        const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const update = () => setEnabled(mq.matches);
+        update();
+        mq.addEventListener('change', update);
+        return () => mq.removeEventListener('change', update);
+    }, []);
 
-    const filteredProjects = activeFilter === 'ALL'
-        ? projectsList
-        : projectsList.filter(p => p.catFilter === activeFilter);
+    // Précharge les visuels HD quand la liste arrive près de l'écran (pas au chargement de la page)
+    useEffect(() => {
+        const list = listRef.current;
+        if (!enabled || !list || warm) return;
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setWarm(true);
+                    io.disconnect();
+                }
+            },
+            { rootMargin: '400px 0px' }
+        );
+        io.observe(list);
+        return () => io.disconnect();
+    }, [enabled, warm]);
+
+    // L'aperçu suit la souris avec un peu d'inertie et s'incline selon la vitesse
+    useEffect(() => {
+        const list = listRef.current;
+        const float = floatRef.current;
+        if (!enabled || !list || !float) return;
+
+        const target = { x: 0, y: 0 };
+        const pos = { x: 0, y: 0 };
+        let raf = 0;
+        let running = false;
+
+        const tick = () => {
+            const dx = target.x - pos.x;
+            pos.x += dx * 0.16;
+            pos.y += (target.y - pos.y) * 0.16;
+            const tilt = Math.max(-12, Math.min(12, dx * 0.08));
+
+            // L'aperçu se place À CÔTÉ de la souris (jamais dessous) pour qu'on la voie toujours :
+            // à droite par défaut, à gauche si on est trop près du bord droit de l'écran.
+            const w = float.offsetWidth;
+            const h = float.offsetHeight;
+            const gap = 28;
+            let x = pos.x + gap;
+            if (x + w > window.innerWidth - 12) x = pos.x - gap - w;
+            const y = Math.max(12, Math.min(window.innerHeight - h - 12, pos.y - h / 2));
+            float.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+            if (Math.abs(dx) > 0.3 || Math.abs(target.y - pos.y) > 0.3) {
+                raf = requestAnimationFrame(tick);
+            } else {
+                running = false;
+            }
+        };
+
+        const move = (e) => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+            if (!float.classList.contains('is-visible')) {
+                // Première apparition : on part directement de la souris
+                pos.x = target.x;
+                pos.y = target.y;
+            }
+            if (!running) {
+                running = true;
+                raf = requestAnimationFrame(tick);
+            }
+        };
+        const leave = () => setActive(-1);
+
+        list.addEventListener('pointermove', move);
+        list.addEventListener('pointerleave', leave);
+        return () => {
+            cancelAnimationFrame(raf);
+            list.removeEventListener('pointermove', move);
+            list.removeEventListener('pointerleave', leave);
+        };
+    }, [enabled]);
+
+    const activate = (i) => {
+        setActive(i);
+        if (PROJECTS[i].preview.type === 'site') setSiteLoaded(true);
+    };
+
+    const current = active >= 0 ? PROJECTS[active] : null;
+    const size = current ? previewSize(current.preview) : { w: 300, h: 300 };
 
     return (
         <>
@@ -56,73 +178,71 @@ function Projets() {
                     </div>
                     <h1 className="section-main-title" id="titre_projets">MES RÉALISATIONS</h1>
                     <p className="section-description">
-                        Une sélection de créations mêlant réalisation audiovisuelle, communication visuelle et gestion de projet multimédia.
+                        Une sélection de projets entre image, print et digital.
                     </p>
                 </div>
 
-                {/* Filtres par discipline */}
-                <div className="project-filter-bar">
-                    <button
-                        type="button"
-                        className={`project-filter-btn ${activeFilter === 'ALL' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('ALL')}
-                    >
-                        Tous les projets
-                    </button>
-                    <button
-                        type="button"
-                        className={`project-filter-btn ${activeFilter === 'AUDIOVISUEL' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('AUDIOVISUEL')}
-                    >
-                        Audiovisuel
-                    </button>
-                    <button
-                        type="button"
-                        className={`project-filter-btn ${activeFilter === 'COMMUNICATION' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('COMMUNICATION')}
-                    >
-                        Communication
-                    </button>
-                    <button
-                        type="button"
-                        className={`project-filter-btn ${activeFilter === 'GESTION' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('GESTION')}
-                    >
-                        Gestion de Projet
-                    </button>
+                {/* Bandeau défilant des disciplines */}
+                <div className="works-marquee" aria-hidden="true">
+                    <div className="works-marquee-track">
+                        {[...MARQUEE, ...MARQUEE].map((word, i) => (
+                            <span key={i}>
+                                {word}
+                                <i className="fa-solid fa-star-of-life"></i>
+                            </span>
+                        ))}
+                    </div>
                 </div>
 
-                <div className="project-grid">
-                    {filteredProjects.map((proj) => (
-                        <a
-                            key={proj.id}
-                            href="javascript:void(0)"
-                            id={proj.id}
-                            className="project-card"
-                            data-bs-toggle="modal"
-                            data-bs-target={proj.modalId}
-                        >
-                            <img
-                                src={import.meta.env.BASE_URL + proj.img}
-                                alt={proj.alt}
-                                loading="lazy"
-                                decoding="async"
-                                className="project-card-img"
-                            />
-                            <div className="project-overlay">
-                                <div className="project-info">
-                                    <div className="project-meta-row">
-                                        <span className="project-category">{proj.category}</span>
-                                        <span className="project-role-tag">{proj.role}</span>
-                                    </div>
-                                    <h3>{proj.title}</h3>
-                                </div>
-                                <div className="project-icon-badge">
-                                    <i className={`fa-solid ${proj.icon}`}></i>
-                                </div>
-                            </div>
-                        </a>
-                    ))}
+                <div className="works">
+                    <ol className={`works-list ${enabled ? 'has-preview' : ''}`} ref={listRef}>
+                        {PROJECTS.map((p, i) => {
+                            const linkProps = p.modalId
+                                ? { href: `#${p.id}`, 'data-bs-toggle': 'modal', 'data-bs-target': p.modalId }
+                                : { href: BASE + p.href, target: '_blank', rel: 'noopener noreferrer' };
+                            return (
+                                <li key={p.id}>
+                                    <a
+                                        id={p.id}
+                                        className={`works-row ${i === active ? 'is-active' : ''}`}
+                                        onMouseEnter={() => activate(i)}
+                                        onFocus={() => activate(i)}
+                                        onBlur={() => setActive(-1)}
+                                        onClick={(e) => p.modalId && e.preventDefault()}
+                                        {...linkProps}
+                                    >
+                                        <span className="works-num">{String(i + 1).padStart(2, '0')}</span>
+
+                                        <img
+                                            className="works-thumb"
+                                            src={BASE + p.thumb}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+
+                                        <span className="works-text">
+                                            <span className="works-title">
+                                                <i className="fa-solid fa-arrow-right works-arrow" aria-hidden="true"></i>
+                                                {p.title}
+                                            </span>
+                                            <span className="works-meta">
+                                                <span className="works-cat">{p.category}</span>
+                                                {p.roles.map((r) => (
+                                                    <span key={r}> · {r}</span>
+                                                ))}
+                                            </span>
+                                        </span>
+
+                                        <i
+                                            className={`fa-solid ${p.modalId ? 'fa-plus' : 'fa-arrow-up-right-from-square'} works-open`}
+                                            aria-hidden="true"
+                                        ></i>
+                                    </a>
+                                </li>
+                            );
+                        })}
+                    </ol>
                 </div>
 
                 <div className="see-more-container">
@@ -131,8 +251,53 @@ function Projets() {
                         <i className="fa-solid fa-arrow-right-long"></i>
                     </Link>
                 </div>
-
             </div>
+
+            {/* Aperçu flottant sous la souris (ordinateur uniquement) */}
+            {enabled && createPortal(
+                <div
+                    ref={floatRef}
+                    className={`works-float ${current ? 'is-visible' : ''}`}
+                    style={{ width: size.w, height: size.h }}
+                    aria-hidden="true"
+                >
+                    {PROJECTS.map((p, i) => {
+                        const on = i === active;
+                        if (p.preview.type === 'site') {
+                            return (
+                                <div key={p.id} className={`works-float-item works-float-site ${on ? 'is-active' : ''}`}>
+                                    <div className="works-float-bar">
+                                        <span></span><span></span><span></span>
+                                        <em>{p.title}</em>
+                                    </div>
+                                    {siteLoaded && (
+                                        <iframe
+                                            src={BASE + p.preview.src}
+                                            title={`Aperçu du site ${p.title}`}
+                                            tabIndex={-1}
+                                        />
+                                    )}
+                                </div>
+                            );
+                        }
+                        if (!warm && !on) return null;
+                        return (
+                            <img
+                                key={p.id}
+                                src={BASE + p.preview.src}
+                                alt=""
+                                decoding="async"
+                                className={`works-float-item ${on ? 'is-active' : ''} ${p.preview.boost ? 'is-boosted' : ''}`}
+                            />
+                        );
+                    })}
+                    <span className="works-float-label">
+                        {current?.modalId ? 'Voir le projet' : 'Ouvrir'}
+                        <i className="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>,
+                document.body
+            )}
 
             {createPortal(
                 <>
