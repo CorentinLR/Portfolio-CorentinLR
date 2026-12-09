@@ -117,7 +117,8 @@ function SavoirFaire() {
                 </p>
             </div>
 
-            <div className="skills-tabs" role="tablist" aria-label="Filtrer les compétences par domaine">
+            {/* Filtres dans une pilule, comme la barre de navigation */}
+            <div className="tools-tabs" role="tablist" aria-label="Filtrer les compétences par domaine">
                 {DOMAINS.map((d) => {
                     const count = d.id === 'all' ? SKILLS.length : SKILLS.filter((s) => s.domain === d.id).length;
                     const active = domain === d.id;
@@ -127,57 +128,67 @@ function SavoirFaire() {
                             type="button"
                             role="tab"
                             aria-selected={active}
-                            className={`skills-tab ${active ? 'active' : ''}`}
+                            className={`tools-tab ${active ? 'is-active' : ''}`}
                             onClick={() => setDomain(d.id)}
                         >
                             {active && (
                                 <motion.span
-                                    layoutId="skills-tab-bg"
-                                    className="skills-tab-bg"
-                                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                                    layoutId="tools-tab-indicator"
+                                    className="tools-tab-indicator"
+                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                                 />
                             )}
-                            <i className={`fa-solid ${d.icon}`}></i>
+                            <i className={`fa-solid ${d.icon}`} aria-hidden="true"></i>
                             <span>{d.label}</span>
-                            <span className="skills-tab-count">{count}</span>
+                            <span className="tools-tab-count">{count}</span>
                         </button>
                     );
                 })}
             </div>
 
-            <motion.div layout className="skills-grid">
+            {/* Cartes outils : même style que les cartes du Parcours (numéro pâle, méta en bleu, titre Oswald) */}
+            <motion.div layout className="tools-grid">
                 <AnimatePresence mode="popLayout">
                     {visible.map((s, index) => (
                         <motion.article
                             key={s.id}
                             id={s.id}
                             layout
-                            className="skill-card"
+                            className="tool"
                             style={{ '--sk': s.color }}
-                            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.9 }}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.94 }}
                             viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.4, delay: index * 0.06 }}
+                            transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
                         >
-                            <div className="skill-visual">
-                                <div className="skill-logo">
+                            <span className="tool-num" aria-hidden="true">
+                                {String(SKILLS.indexOf(s) + 1).padStart(2, '0')}
+                            </span>
+
+                            <div className="tool-head">
+                                <div className="tool-logo">
                                     <img src={IMG + s.logo} alt="" loading="lazy" decoding="async" />
                                 </div>
+                                <span className="tool-cat">{s.category}</span>
                             </div>
 
-                            <div className="skill-body">
-                                <span className="skill-category">{s.category}</span>
-                                <h3 className="skill-name">{s.name}</h3>
-                                <ul className="skill-tags">
-                                    {s.tags.map((t) => (
-                                        <li key={t.label}>
-                                            <i className={t.icon.includes('fa-brands') ? t.icon : `fa-solid ${t.icon}`}></i>
-                                            {t.label}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                            <h3 className="tool-name">
+                                <i className="fa-solid fa-arrow-right tool-arrow" aria-hidden="true"></i>
+                                {s.name}
+                            </h3>
+
+                            <ul className="tool-tags">
+                                {s.tags.map((t) => (
+                                    <li key={t.label}>
+                                        <i
+                                            className={t.icon.includes('fa-brands') ? t.icon : `fa-solid ${t.icon}`}
+                                            aria-hidden="true"
+                                        ></i>
+                                        {t.label}
+                                    </li>
+                                ))}
+                            </ul>
                         </motion.article>
                     ))}
                 </AnimatePresence>

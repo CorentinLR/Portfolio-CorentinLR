@@ -296,149 +296,275 @@
     }
 }
 
-/* ---------- EXPÉRIENCES : CARTES VISUELLES ---------- */
-.xp-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+/* ---------- EXPÉRIENCES : LISTE ÉDITORIALE (style « Mes réalisations » + années du Parcours) ---------- */
+.jobs {
+    list-style: none;
     max-width: 1100px;
-    margin: 50px auto 0;
+    margin: 60px auto 0;
+    padding: 0;
+    border-top: 1.5px solid var(--text-main);
 }
 
-.xp-card {
-    --xp-color: var(--accent);
-    --xp-soft: rgba(59, 130, 246, 0.1);
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.xp-card.xp-job {
-    --xp-color: #0ea5a4;
-    --xp-soft: rgba(14, 165, 164, 0.1);
-}
-
-.xp-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 45px rgba(20, 48, 104, 0.12);
-}
-
-.xp-visual {
-    height: 110px;
+.job {
+    position: relative;
     display: grid;
-    place-items: center;
-    font-size: 2.8rem;
-    color: #fff;
-    background:
-        radial-gradient(circle at 20% 120%, rgba(255, 255, 255, 0.25) 0 30%, transparent 31%),
-        radial-gradient(circle at 90% -20%, rgba(255, 255, 255, 0.18) 0 25%, transparent 26%),
-        linear-gradient(135deg, var(--xp-color), var(--text-main));
-}
-
-.xp-visual i {
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.xp-card:hover .xp-visual i {
-    transform: scale(1.12) rotate(-6deg);
-}
-
-.xp-body {
-    padding: 20px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.xp-meta {
-    display: flex;
+    grid-template-columns: 34px 60px minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+    gap: 24px;
+    padding: 30px 8px;
+    border-bottom: 1.5px solid var(--text-main);
+    overflow: hidden;
 }
 
-.xp-year {
+/* Remplissage bleu qui monte au survol, comme les projets */
+.job::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+}
+
+.job:hover::before {
+    transform: scaleY(1);
+}
+
+.job > * {
+    position: relative;
+}
+
+/* Grande année très pâle en fond, comme dans le Parcours */
+.job-year {
+    position: absolute;
+    top: 50%;
+    right: 430px; /* juste à gauche des compétences */
+    transform: translateY(-50%);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: clamp(4rem, 8vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -2px;
     color: var(--text-main);
+    opacity: 0.045;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.xp-type {
-    font-size: 0.7rem;
+.job:hover .job-year {
+    opacity: 0.08;
+    transform: translate(-14px, -50%);
+}
+
+.job-num {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 3px 10px;
-    border-radius: 50px;
-    color: var(--xp-color);
-    background: var(--xp-soft);
-}
-
-.xp-company {
-    font-size: 1.45rem;
-    margin: 0;
-    line-height: 1.1;
-}
-
-.xp-note {
-    font-size: 0.78rem;
     color: var(--text-muted);
-    margin: 2px 0 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
-.xp-role {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0 0 18px;
-    line-height: 1.35;
+.job:hover .job-num {
+    color: var(--accent);
 }
 
-.xp-skills {
-    list-style: none;
-    padding: 0;
-    margin: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    border-top: 1px dashed var(--border-light);
-    padding-top: 16px;
-}
-
-.xp-skills li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    text-align: center;
-}
-
-.xp-skill-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+.job-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
     display: grid;
     place-items: center;
-    background: var(--xp-soft);
-    color: var(--xp-color);
-    font-size: 1rem;
+    font-size: 1.35rem;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
-.xp-skill-label {
-    font-size: 0.72rem;
-    font-weight: 600;
+.job-stage .job-icon {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 22px rgba(59, 130, 246, 0.3);
+}
+
+.job:hover .job-icon {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.job-main {
+    min-width: 0;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     color: var(--text-muted);
-    line-height: 1.2;
+}
+
+.job-type {
+    padding: 3px 10px;
+    border-radius: 50px;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.job-stage .job-type {
+    color: #fff;
+    background: var(--accent);
+}
+
+.job-company {
+    display: flex;
+    align-items: center;
+    margin: 0 0 6px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+}
+
+.job-arrow {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 0.6em;
+    color: var(--text-main);
+    transform: rotate(-45deg);
+    transition: width 0.3s ease, opacity 0.3s ease, transform 0.3s ease, margin 0.3s ease;
+}
+
+.job:hover .job-arrow {
+    width: 0.9em;
+    margin-right: 0.3em;
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.job-role {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 400px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.job-skills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 50px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.job-skills i {
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+.job:hover .job-skills li {
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.job:hover .job-skills li:nth-child(2) {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+    .job {
+        grid-template-columns: 34px 56px minmax(0, 1fr);
+    }
+
+    .job-skills {
+        grid-column: 3;
+        justify-content: flex-start;
+        max-width: none;
+    }
+
+    .job-year {
+        right: 4%;
+    }
+}
+
+@media (max-width: 768px) {
+    .jobs {
+        margin-top: 30px;
+    }
+
+    .job {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 14px 16px;
+        padding: 22px 4px;
+    }
+
+    .job-num {
+        display: none;
+    }
+
+    .job-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.1rem;
+        align-self: start;
+    }
+
+    .job-skills {
+        grid-column: 1 / -1;
+        gap: 6px;
+    }
+
+    .job-skills li {
+        padding: 6px 11px;
+        font-size: 0.74rem;
+    }
+
+    .job-company {
+        font-size: 1.6rem;
+    }
+
+    .job-role {
+        font-size: 0.88rem;
+    }
+
+    /* Comme dans le Parcours : pas de grande année sur mobile */
+    .job-year {
+        display: none;
+    }
+
+    /* Pas d'état « survolé » qui reste collé après un toucher */
+    .job:hover::before {
+        transform: scaleY(0);
+    }
 }
 
 /* ---------- FORMULAIRE DE CONTACT ---------- */
@@ -679,62 +805,12 @@
 }
 
 /* ---------- TABLETTE ---------- */
-@media (max-width: 992px) {
-    .xp-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
 
 /* ---------- MOBILE ---------- */
 @media (max-width: 768px) {
     /* Roadmap verticale : la ligne passe à gauche, les icônes la suivent */
 
-    .xp-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        margin-top: 30px;
-    }
-
     /* Carte horizontale compacte : icône à gauche */
-    .xp-card {
-        flex-direction: row;
-    }
-
-    .xp-visual {
-        width: 84px;
-        height: auto;
-        flex-shrink: 0;
-        font-size: 1.9rem;
-    }
-
-    .xp-body {
-        padding: 16px 16px 16px;
-        min-width: 0;
-    }
-
-    .xp-company {
-        font-size: 1.25rem;
-    }
-
-    .xp-role {
-        margin-bottom: 14px;
-    }
-
-    .xp-skills {
-        padding-top: 12px;
-        gap: 4px;
-    }
-
-    .xp-skill-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-    }
-
-    .xp-skill-label {
-        font-size: 0.68rem;
-    }
 
     .cform-row {
         grid-template-columns: 1fr;
@@ -771,264 +847,289 @@
     box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
 }
 
-/* ---------- COMPÉTENCES : ONGLETS + CARTES COLORÉES ---------- */
-.skills-tabs {
+/* ---------- COMPÉTENCES : PILULE DE FILTRES + CARTES OUTILS (style des cartes du Parcours) ---------- */
+.tools-tabs {
     display: flex;
-    justify-content: center;
-    gap: 6px;
+    gap: 2px;
     width: fit-content;
     max-width: 100%;
-    margin: 40px auto 0;
-    padding: 6px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    border-radius: 50px;
-    box-shadow: 0 8px 24px rgba(20, 48, 104, 0.06);
+    margin: 34px auto 0;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.1), 0 1px 2px rgba(20, 48, 104, 0.06);
     overflow-x: auto;
     scrollbar-width: none;
 }
 
-.skills-tab {
+.tools-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tools-tab {
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 8px 18px;
-    border: none;
-    border-radius: 50px;
-    background: transparent;
-    color: var(--text-muted);
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
     font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 700;
-    white-space: nowrap;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
     cursor: pointer;
-    transition: color 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.skills-tab > *:not(.skills-tab-bg) {
+.tools-tab > :not(.tools-tab-indicator) {
     position: relative;
     z-index: 1;
 }
 
-.skills-tab:hover {
+.tools-tab:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.tools-tab.is-active {
     color: var(--accent);
 }
 
-.skills-tab.active {
-    color: #fff;
+.tools-tab.is-active:hover {
+    background: none;
 }
 
-.skills-tab-bg {
+.tools-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.tools-tab-indicator {
     position: absolute;
     inset: 0;
-    border-radius: 50px;
-    background: var(--accent);
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
-    z-index: 0;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 
-.skills-tab-count {
-    font-size: 0.7rem;
+.tools-tab-count {
     min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 20px;
-    display: inline-grid;
-    place-items: center;
-    background: #eef4ff;
-    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(20, 48, 104, 0.07);
 }
 
-.skills-tab.active .skills-tab-count {
-    background: rgba(255, 255, 255, 0.25);
+.tools-tab.is-active .tools-tab-count {
     color: #fff;
+    background: var(--accent);
 }
 
-.skills-grid {
+.tools-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
     max-width: 1100px;
-    margin: 36px auto 0;
+    margin: 44px auto 0;
 }
 
-.skill-card {
-    --sk: var(--accent);
+.tool {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 24px 22px;
+    text-align: left;
     background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
-    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(20, 48, 104, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.tool:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.14);
+}
+
+/* Grand numéro pâle dans le coin, comme les années du Parcours */
+.tool-num {
+    position: absolute;
+    top: 6px;
+    right: 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 4.6rem;
+    line-height: 1;
+    color: var(--text-main);
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.tool:hover .tool-num {
+    color: var(--sk);
+    opacity: 0.16;
+}
+
+.tool-head {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.05);
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    align-items: center;
+    gap: 14px;
 }
 
-.skill-card:hover {
-    border-color: color-mix(in srgb, var(--sk) 40%, transparent);
-    box-shadow: 0 18px 45px color-mix(in srgb, var(--sk) 22%, transparent);
-}
-
-.skill-visual {
-    position: relative;
-    height: 130px;
+/* Logo de l'outil sur une tuile teintée de sa couleur */
+.tool-logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 16px;
     display: grid;
     place-items: center;
-    background:
-        radial-gradient(circle at 15% 110%, rgba(255, 255, 255, 0.28) 0 28%, transparent 29%),
-        radial-gradient(circle at 92% -10%, rgba(255, 255, 255, 0.2) 0 24%, transparent 25%),
-        linear-gradient(135deg, var(--sk), color-mix(in srgb, var(--sk) 55%, var(--text-main)));
+    background: color-mix(in srgb, var(--sk) 12%, #fff);
+    border: 1px solid color-mix(in srgb, var(--sk) 25%, #fff);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
-.skill-logo {
-    width: 84px;
-    height: 84px;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.95);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.skill-logo img {
-    width: 62px;
-    height: 62px;
+.tool-logo img {
+    width: 38px;
+    height: 38px;
     object-fit: contain;
 }
 
-.skill-card:hover .skill-logo {
-    transform: translateY(-4px) rotate(-5deg) scale(1.06);
+.tool:hover .tool-logo {
+    transform: rotate(-6deg) scale(1.06);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--sk) 30%, transparent);
 }
 
-.skill-body {
-    padding: 18px 20px 20px;
+.tool-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.tool-name {
     display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.skill-category {
-    font-size: 0.7rem;
+    align-items: center;
+    margin: 20px 0 14px;
+    font-family: var(--font-heading);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--sk);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    line-height: 1.05;
+    color: var(--text-main);
+    transition: color 0.3s ease;
 }
 
-.skill-name {
-    font-size: 1.4rem;
-    margin: 2px 0 14px;
-    line-height: 1.15;
+.tool:hover .tool-name {
+    color: var(--accent);
 }
 
-.skill-tags {
-    list-style: none;
-    padding: 0;
-    margin: auto 0 0;
+.tool-arrow {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 0.6em;
+    transform: rotate(-45deg);
+    transition: width 0.3s ease, opacity 0.3s ease, transform 0.3s ease, margin 0.3s ease;
+}
+
+.tool:hover .tool-arrow {
+    width: 0.9em;
+    margin-right: 0.3em;
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.tool-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.skill-tags li {
+.tool-tags li {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 5px 11px;
+    border-radius: 50px;
+    border: 1px solid var(--border-light);
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-main);
-    padding: 5px 10px;
-    border-radius: 50px;
-    background: color-mix(in srgb, var(--sk) 9%, white);
-    border: 1px solid color-mix(in srgb, var(--sk) 18%, white);
+    transition: border-color 0.3s ease;
 }
 
-.skill-tags li i {
-    color: var(--sk);
+.tool-tags i {
     font-size: 0.75rem;
+    color: var(--sk);
+}
+
+.tool:hover .tool-tags li {
+    border-color: color-mix(in srgb, var(--sk) 40%, #fff);
 }
 
 @media (max-width: 992px) {
-    .skills-grid {
-        grid-template-columns: 1fr 1fr;
+    .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 768px) {
-    .skills-tabs {
-        margin-top: 26px;
-        justify-content: flex-start;
+    .tools-tabs {
+        margin-top: 24px;
     }
 
-    .skills-tab {
-        padding: 8px 14px;
-        font-size: 0.82rem;
-        gap: 6px;
+    .tools-tab {
+        gap: 5px;
+        padding: 8px 8px;
+        font-size: 0.8rem;
     }
 
-    .skills-grid {
+    .tools-tab-count {
+        min-width: 18px;
+        padding: 1px 5px;
+    }
+
+    /* Les 4 filtres tiennent sur la largeur d'un téléphone */
+    .tools-tab > .fa-solid {
+        display: none;
+    }
+
+    .tools-grid {
         grid-template-columns: 1fr;
         gap: 14px;
-        margin-top: 22px;
+        margin-top: 26px;
     }
 
-    /* Carte horizontale compacte : logo coloré à gauche */
-    .skill-card {
-        flex-direction: row;
+    .tool {
+        padding: 20px;
     }
 
-    .skill-visual {
-        width: 96px;
-        height: auto;
-        flex-shrink: 0;
+    .tool-num {
+        font-size: 3.8rem;
     }
 
-    .skill-logo {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
+    .tool-name {
+        margin: 16px 0 12px;
+        font-size: 1.5rem;
     }
 
-    .skill-logo img {
-        width: 42px;
-        height: 42px;
-    }
-
-    .skill-body {
-        padding: 14px 14px 14px;
-        min-width: 0;
-    }
-
-    .skill-name {
-        font-size: 1.2rem;
-        margin-bottom: 10px;
-    }
-
-    .skill-tags li {
-        font-size: 0.7rem;
-        padding: 4px 8px;
-    }
-}
-
-@media (max-width: 480px) {
-    /* Les 4 onglets tiennent sur la largeur d'un téléphone */
-    .skills-tabs {
-        justify-content: center;
-        gap: 2px;
-        padding: 4px;
-    }
-
-    .skills-tab {
-        padding: 8px 11px;
-        font-size: 0.78rem;
-    }
-
-    .skills-tab-count {
-        display: none;
+    /* Pas d'état « survolé » qui reste collé après un toucher */
+    .tool:hover {
+        transform: none;
     }
 }
 

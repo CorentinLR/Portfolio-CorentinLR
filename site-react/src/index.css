@@ -544,7 +544,6 @@ a {
 
 /* ... existing styles ... */
 
-
 .highlight-text,
 .bio-text-content b,
 #contenu_mini_bio b {
@@ -1905,7 +1904,6 @@ a {
     box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
 }
 
-
 /* Quand la section a été atteinte / déjà passée : point plein en bleu */
 .scroll-rail-item.passed .scroll-rail-dot {
     background: var(--accent);
@@ -2005,7 +2003,6 @@ a {
     pointer-events: none;
     transform: translateY(-50%) translateX(10px);
 }
-
 
 .scroll-progress-active-tag i {
     color: var(--accent);

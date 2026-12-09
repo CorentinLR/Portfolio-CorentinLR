@@ -1,47 +1,48 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+// Liste éditoriale (même esprit que « Mes réalisations ») avec la grande année pâle du Parcours
 const EXPERIENCES = [
     {
-        year: "2026",
-        type: "Stage",
-        variant: "stage",
-        icon: "fa-bullhorn",
-        company: "Aerosolution",
-        companyNote: "Startup",
-        role: "Chargé de communication & marketing",
+        year: '2026',
+        type: 'Stage',
+        variant: 'stage',
+        icon: 'fa-bullhorn',
+        company: 'Aerosolution',
+        companyNote: 'Startup',
+        role: 'Chargé de communication & marketing',
         skills: [
-            { icon: "fa-pen-ruler", label: "Création graphique" },
-            { icon: "fa-chart-line", label: "Stratégie digitale" },
-            { icon: "fa-handshake", label: "Marketing B2B" },
+            { icon: 'fa-pen-ruler', label: 'Création graphique' },
+            { icon: 'fa-chart-line', label: 'Stratégie digitale' },
+            { icon: 'fa-handshake', label: 'Marketing B2B' },
         ],
     },
     {
-        year: "2026",
-        type: "Saisonnier",
-        variant: "job",
-        icon: "fa-boxes-stacked",
-        company: "Mediaposte",
-        companyNote: "Centre de tri",
-        role: "Agent de production",
+        year: '2026',
+        type: 'Saisonnier',
+        variant: 'job',
+        icon: 'fa-boxes-stacked',
+        company: 'Mediaposte',
+        companyNote: 'Centre de tri',
+        role: 'Agent de production',
         skills: [
-            { icon: "fa-list-check", label: "Organisation" },
-            { icon: "fa-bullseye", label: "Rigueur" },
-            { icon: "fa-people-group", label: "Équipe" },
+            { icon: 'fa-list-check', label: 'Organisation' },
+            { icon: 'fa-bullseye', label: 'Rigueur' },
+            { icon: 'fa-people-group', label: 'Équipe' },
         ],
     },
     {
-        year: "2024",
-        type: "Saisonnier",
-        variant: "job",
-        icon: "fa-truck-fast",
-        company: "Courrier & logistique",
-        companyNote: "Livraison",
-        role: "Tri et livraison de colis",
+        year: '2024',
+        type: 'Saisonnier',
+        variant: 'job',
+        icon: 'fa-truck-fast',
+        company: 'Courrier & logistique',
+        companyNote: 'Livraison',
+        role: 'Tri et livraison de colis',
         skills: [
-            { icon: "fa-person-walking-arrow-right", label: "Autonomie" },
-            { icon: "fa-face-smile", label: "Sens du service" },
-            { icon: "fa-stopwatch", label: "Efficacité" },
+            { icon: 'fa-person-walking-arrow-right', label: 'Autonomie' },
+            { icon: 'fa-face-smile', label: 'Sens du service' },
+            { icon: 'fa-stopwatch', label: 'Efficacité' },
         ],
     },
 ];
@@ -61,42 +62,49 @@ function Experience() {
                 </p>
             </div>
 
-            <div className="xp-grid">
+            <ol className="jobs">
                 {EXPERIENCES.map((exp, index) => (
-                    <motion.article
+                    <motion.li
                         key={exp.company}
-                        className={`xp-card xp-${exp.variant}`}
-                        initial={{ opacity: 0, y: 25 }}
+                        className={`job job-${exp.variant}`}
+                        initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.5, delay: index * 0.15 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <div className="xp-visual" aria-hidden="true">
+                        <span className="job-year" aria-hidden="true">{exp.year}</span>
+
+                        <span className="job-num">{String(index + 1).padStart(2, '0')}</span>
+
+                        <span className="job-icon" aria-hidden="true">
                             <i className={`fa-solid ${exp.icon}`}></i>
-                        </div>
+                        </span>
 
-                        <div className="xp-body">
-                            <div className="xp-meta">
-                                <span className="xp-year">{exp.year}</span>
-                                <span className="xp-type">{exp.type}</span>
+                        <div className="job-main">
+                            <div className="job-meta">
+                                <span className="job-type">{exp.type}</span>
+                                <span>{exp.year}</span>
+                                <span>·</span>
+                                <span>{exp.companyNote}</span>
                             </div>
-
-                            <h3 className="xp-company">{exp.company}</h3>
-                            <p className="xp-note">{exp.companyNote}</p>
-                            <p className="xp-role">{exp.role}</p>
-
-                            <ul className="xp-skills">
-                                {exp.skills.map((s) => (
-                                    <li key={s.label}>
-                                        <span className="xp-skill-icon"><i className={`fa-solid ${s.icon}`}></i></span>
-                                        <span className="xp-skill-label">{s.label}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            <h3 className="job-company">
+                                <i className="fa-solid fa-arrow-right job-arrow" aria-hidden="true"></i>
+                                {exp.company}
+                            </h3>
+                            <p className="job-role">{exp.role}</p>
                         </div>
-                    </motion.article>
+
+                        <ul className="job-skills" aria-label="Compétences développées">
+                            {exp.skills.map((s) => (
+                                <li key={s.label}>
+                                    <i className={`fa-solid ${s.icon}`} aria-hidden="true"></i>
+                                    <span>{s.label}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </motion.li>
                 ))}
-            </div>
+            </ol>
         </div>
     );
 }
