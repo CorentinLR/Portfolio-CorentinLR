@@ -55,167 +55,12 @@ a {
 /* ========================
    2. HERO SCROLLYTELLING
    ======================== */
-#hero-scrolly {
-    position: relative;
-    width: 100%;
-    background-color: #000;
-    height: 100vh;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
-    scrollbar-width: none;
-    transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-}
-
-#hero-scrolly.hero-hidden {
-    height: 0 !important;
-    min-height: 0 !important;
-    opacity: 0 !important;
-    overflow: hidden !important;
-    pointer-events: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.hero-reappear-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 20px;
-    padding: 6px 18px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--accent);
-    background: rgba(59, 130, 246, 0.08);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    border-radius: 20px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.hero-reappear-pill:hover {
-    background: var(--accent);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
-}
-
-#hero-scrolly::-webkit-scrollbar {
-    display: none;
-}
 
 /* Images (Fixes) */
-#hero-backgrounds {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out, transform 1.2s ease-out;
-    transform: scale(1.05);
-}
-
-.hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.6);
-}
-
-.hero-bg.active {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 1;
-}
 
 /* Textes (Scroll) */
-#hero-texts {
-    position: relative;
-    z-index: 10;
-    margin-top: -100vh;
-}
-
-.text-section {
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding-left: 10%;
-    transition: opacity 0.5s ease;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-}
-
-.text-content {
-    max-width: 800px;
-    color: white;
-    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
-}
 
 /* Liens Hero */
-.hero-link-title {
-    text-decoration: none !important;
-    color: white !important;
-    display: inline-block;
-    transition: all 0.3s ease;
-}
-
-.hero-link-title:hover {
-    color: var(--accent) !important;
-    transform: scale(1.02);
-    text-shadow: none !important;
-}
-
-.link-word {
-    text-decoration: none !important;
-    color: white !important;
-    position: relative;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    padding: 2px 0;
-    font-weight: 300;
-    border-bottom: 1px solid transparent;
-}
-
-.link-word:hover {
-    color: var(--accent) !important;
-    font-weight: 700;
-    border-bottom: 2px solid var(--accent);
-    text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-}
-
-.separator {
-    color: white;
-    margin: 0 10px;
-}
-
-.titre_caroussel {
-    font-size: 5rem;
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 20px;
-    color: var(--accent);
-}
-
-.titre_caroussel:hover {
-    color: var(--accent);
-}
-
-.contenu_caroussel {
-    font-size: 1.5rem;
-    letter-spacing: 5px;
-    font-weight: 300;
-}
 
 /* Bouton Scroll Fixe (Remonter en haut / Descendre) */
 .btn-scroll-down,
@@ -326,7 +171,6 @@ a {
     align-items: center;
     padding: 0;
     transition: transform 0.5s ease;
-    animation: float 6s ease-in-out infinite;
     cursor: pointer;
     user-select: none;
 }
@@ -517,44 +361,7 @@ a {
     transform: translateX(-50%) translateY(6px);
 }
 
-.bio-text-content,
-.bio-text-content * {
-    cursor: default;
-}
-
-.bio-paragraph {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #4a5568;
-    margin-bottom: 1.2rem;
-    border-left: 3px solid transparent;
-    padding-left: 0;
-    transition: all 0.3s ease;
-    cursor: default;
-}
-
-.bio-paragraph:hover {
-    border-left-color: var(--accent);
-    padding-left: 15px;
-    color: var(--text-main);
-    background: linear-gradient(90deg, rgba(59, 130, 246, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-    border-radius: 0 10px 10px 0;
-    cursor: default;
-}
-
 /* ... existing styles ... */
-
-.highlight-text,
-.bio-text-content b,
-#contenu_mini_bio b {
-    background: linear-gradient(120deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
-    background-repeat: no-repeat;
-    background-size: 100% 40%;
-    background-position: 0 88%;
-    padding: 0 5px;
-    font-weight: 700;
-    color: var(--text-main);
-}
 
 .wave {
     display: inline-block;
@@ -778,18 +585,6 @@ a {
     background: transparent;
 }
 
-.bio-card-frame {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(59, 130, 246, 0.16);
-    border-radius: 28px;
-    padding: 40px;
-    box-shadow: 0 20px 45px rgba(20, 48, 104, 0.05);
-    max-width: 1250px;
-    margin: 0 auto;
-}
-
 #photo_mini_bio {
     border-radius: 20px;
     box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
@@ -801,52 +596,7 @@ a {
     transform: scale(1.02);
 }
 
-#contenu_mini_bio {
-    cursor: default;
-}
-
-#contenu_mini_bio * {
-    cursor: default;
-}
-
-#contenu_mini_bio a,
-#contenu_mini_bio button {
-    cursor: pointer;
-}
-
-#contenu_mini_bio h2 b {
-    color: var(--accent) !important;
-    font-size: 3rem;
-    font-family: var(--font-heading);
-}
-
-#contenu_mini_bio p {
-    color: var(--text-muted);
-    font-size: 1.2rem;
-}
-
-#contenu_mini_bio b {
-    color: var(--text-main);
-    font-weight: 700;
-}
-
-.liens_bio {
-    color: var(--text-main) !important;
-    border-bottom: 1px solid rgba(20, 48, 104, 0.3);
-    text-decoration: none;
-    transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.liens_bio:hover {
-    color: var(--accent) !important;
-    border-bottom: 1px solid var(--accent);
-    background: transparent;
-    padding: 0;
-    transform: none;
-}
-
 /* Titres Sections Globaux */
-#titre_mini_bio,
 #titre_parcours,
 #titre_savoir_faire,
 #titre_projets,
@@ -862,7 +612,6 @@ a {
     -webkit-text-fill-color: transparent;
 }
 
-#titre_mini_bio::after,
 #titre_parcours::after,
 #titre_savoir_faire::after,
 #titre_projets::after,
@@ -918,7 +667,6 @@ a {
 }
 
 .section-header .section-main-title,
-.section-header #titre_mini_bio,
 .section-header #titre_projets,
 .section-header #titre_savoir_faire,
 .section-header #titre_parcours,
@@ -929,7 +677,6 @@ a {
 }
 
 .section-header .section-main-title::after,
-.section-header #titre_mini_bio::after,
 .section-header #titre_projets::after,
 .section-header #titre_savoir_faire::after,
 .section-header #titre_parcours::after,
@@ -1285,50 +1032,6 @@ a {
 }
 
 /* Bouton Découvrir flottant dans le Hero */
-.hero-skip-pill {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 15;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 18px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50px;
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-size: 0.82rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    animation: heroSkipBounce 2.5s infinite;
-}
-
-.hero-skip-pill:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-    transform: translateX(-50%) scale(1.05);
-}
-
-@keyframes heroSkipBounce {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateX(-50%) translateY(0);
-    }
-    40% {
-        transform: translateX(-50%) translateY(-6px);
-    }
-    60% {
-        transform: translateX(-50%) translateY(-3px);
-    }
-}
 
 .hint-mobile {
     display: none;
@@ -1904,10 +1607,6 @@ a {
         gap: 20px;
     }
 
-    .titre_caroussel {
-        font-size: 3.5rem;
-    }
-
     .bio-photo {
         width: 280px;
         height: 280px;
@@ -2067,38 +1766,6 @@ a {
     /* --- Écran d'intro --- */
 
     /* --- Hero Scrollytelling --- */
-    #hero-texts .text-section {
-        padding-left: 16px;
-        padding-right: 16px;
-        justify-content: center;
-        text-align: center;
-    }
-
-    .titre_caroussel {
-        font-size: clamp(1.8rem, 6.5vw, 2.3rem);
-        line-height: 1.15;
-        margin-bottom: 10px;
-    }
-
-    .contenu_caroussel {
-        font-size: 0.85rem;
-        letter-spacing: 1px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .link-word {
-        font-size: 0.82rem;
-        padding: 2px 4px;
-    }
-
-    .separator {
-        margin: 0 2px;
-        opacity: 0.5;
-    }
 
     /* --- En-têtes de sections unifiés & typographie --- */
     .section-header {
@@ -2115,7 +1782,6 @@ a {
     }
 
     .section-header .section-main-title,
-    .section-header #titre_mini_bio,
     .section-header #titre_projets,
     .section-header #titre_savoir_faire,
     .section-header #titre_parcours,
@@ -2132,7 +1798,6 @@ a {
     }
 
     .section-header .section-main-title::after,
-    .section-header #titre_mini_bio::after,
     .section-header #titre_projets::after,
     .section-header #titre_savoir_faire::after,
     .section-header #titre_parcours::after,
@@ -2153,12 +1818,6 @@ a {
     /* --- Section Mini-Bio --- */
     #mini_bio {
         padding: 30px 0 15px;
-    }
-
-    .bio-card-frame {
-        padding: 22px 14px;
-        border-radius: 20px;
-        margin: 0 4px;
     }
 
     .bio-photo-wrapper {
@@ -2196,24 +1855,6 @@ a {
 
     .bio-emoji-item .emoji-tooltip {
         display: none !important;
-    }
-
-    .bio-text-content h2 {
-        font-size: 1.45rem;
-        margin-bottom: 14px;
-        text-align: center;
-    }
-
-    .bio-paragraph {
-        font-size: 0.92rem;
-        line-height: 1.6;
-        margin-bottom: 0.9rem;
-    }
-
-    .hero-reappear-pill {
-        font-size: 0.76rem;
-        padding: 5px 14px;
-        margin-bottom: 14px;
     }
 
     /* --- Section Réalisations (Projets) --- */
@@ -2402,12 +2043,8 @@ a {
 
 /* TRÈS PETITS ÉCRANS (< 420px comme iPhone SE) */
 @media (max-width: 420px) {
-    .titre_caroussel {
-        font-size: 1.65rem;
-    }
 
     .section-header .section-main-title,
-    .section-header #titre_mini_bio,
     .section-header #titre_projets,
     .section-header #titre_savoir_faire,
     .section-header #titre_parcours,
@@ -2437,39 +2074,6 @@ a {
         opacity: 0;
         pointer-events: none;
         transform: translateY(-8px);
-    }
-
-    #hero-scrolly,
-    #hero-backgrounds,
-    #hero-texts .text-section {
-        height: 100vh;
-        height: 100svh;
-    }
-
-    #hero-texts {
-        margin-top: -100vh;
-        margin-top: -100svh;
-    }
-
-    #hero-texts .text-section {
-        position: relative;
-        display: block;
-    }
-
-    #hero-texts .titre_caroussel {
-        position: absolute;
-        top: calc(50% - 0.575em);
-        left: 16px;
-        right: 16px;
-        margin: 0;
-    }
-
-    #hero-texts .contenu_caroussel {
-        position: absolute;
-        top: calc(50% + 1em);
-        left: 16px;
-        right: 16px;
-        margin: 0;
     }
 
     .mobile-menu-toggle {
@@ -2618,15 +2222,6 @@ a {
         line-height: 1.65;
     }
 
-    #contenu_mini_bio p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-    }
-
-    .link-word {
-        font-size: 0.9rem;
-    }
-
     .project-role-tag {
         font-size: 0.72rem;
     }
@@ -2659,17 +2254,12 @@ a {
 
 @media (max-width: 420px) {
     .section-header .section-main-title,
-    .section-header #titre_mini_bio,
     .section-header #titre_projets,
     .section-header #titre_savoir_faire,
     .section-header #titre_parcours,
     .section-header #titre_experiences,
     .section-header #contact_h1 {
         font-size: clamp(1.75rem, 8vw, 2.15rem) !important;
-    }
-
-    .titre_caroussel {
-        font-size: clamp(1.85rem, 8vw, 2.4rem);
     }
 }
 
@@ -2691,26 +2281,12 @@ a {
 
     /* Zones tactiles d'au moins 44px de haut (recommandation Apple/Google) */
     .project-filter-btn,
-    .all-projects-filter-btn,
-    .hero-reappear-pill {
+    .all-projects-filter-btn {
         min-height: 44px;
-    }
-
-    .hero-skip-pill {
-        min-height: 44px;
-        padding: 10px 22px;
-        /* Reste au-dessus de la barre système de l'iPhone */
-        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     .btn-scroll-up {
         bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* Liens du hero (PROJETS - COURT MÉTRAGE...) plus faciles à toucher */
-    .contenu_caroussel .link-word {
-        display: inline-block;
-        padding: 10px 4px;
     }
 
     /* Les ancres ne passent plus sous le logo / bouton menu fixes */
@@ -2719,30 +2295,10 @@ a {
     }
 }
 
-/* Écrans tactiles : pas d'effet « survol » qui reste bloqué après un toucher */
-@media (max-width: 768px) and (hover: none) {
-    .link-word:hover {
-        font-weight: 300;
-        border-bottom-color: transparent;
-        text-shadow: none;
-    }
-
-    .link-word:active {
-        color: var(--accent) !important;
-    }
-}
-
 /* ===================================================
-   MINI-BIO MOBILE : bouton centré + émojis collés autour de la photo
+   MINI-BIO MOBILE : émojis collés autour de la photo
    =================================================== */
 @media (max-width: 768px) {
-    /* Bouton « Revoir l'introduction » centré en haut de la section */
-    #mini_bio .hero-reappear-pill {
-        display: flex;
-        width: fit-content;
-        margin: 0 auto 14px;
-    }
-
     /* Rayon du cercle d'émojis = rayon de la photo (190px / 2) + marge */
     .bio-photo-wrapper {
         --emoji-ring: 117px;
@@ -2774,16 +2330,3 @@ a {
    HERO MOBILE : le titre ne saute plus en haut au survol
    (le transform sur le lien changeait le repère du titre en position absolue)
    =================================================== */
-@media (max-width: 768px) {
-    #hero-texts .hero-link-title:hover {
-        transform: none;
-    }
-
-    #hero-texts .titre_caroussel {
-        transition: transform 0.3s ease;
-    }
-
-    #hero-texts .hero-link-title:hover .titre_caroussel {
-        transform: scale(1.02);
-    }
-}

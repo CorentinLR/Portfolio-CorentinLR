@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 // Émoji Pyramide stylisé (car non présent officiellement dans le standard Unicode)
 const PyramidIcon = () => (
@@ -89,62 +90,92 @@ const RANDOM_EMOJIS = [
 
 function MiniBio() {
     const [isHovered, setIsHovered] = useState(false);
-    const leaveTimerRef = useRef(null);
+    const wrapperRef = useRef(null);
+    const photoRef = useRef(null);
+    const activeRef = useRef(false);
 
-    const handleMouseEnter = () => {
-        if (leaveTimerRef.current) {
-            clearTimeout(leaveTimerRef.current);
-            leaveTimerRef.current = null;
-        }
-        setIsHovered(true);
-    };
+    useEffect(() => {
+        activeRef.current = isHovered;
+    }, [isHovered]);
 
-    const handleMouseLeave = () => {
-        if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
-        // Fermeture immédiate dès que la souris quitte le cadre / contour
-        leaveTimerRef.current = setTimeout(() => {
-            setIsHovered(false);
-        }, 120);
-    };
+    // Survol à la souris calculé avec la position réelle du curseur, et seulement quand il bouge
+    // (ou quand la page défile). Les émojis et la photo flottent en continu : avec les événements
+    // d'entrée/sortie, un émoji qui passait sous un curseur immobile refermait tout.
+    useEffect(() => {
+        let last = null;
+        let raf = 0;
+
+        const evaluate = () => {
+            raf = 0;
+            const photo = photoRef.current;
+            const wrapper = wrapperRef.current;
+            if (!last || !photo || !wrapper) return;
+
+            const r = photo.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const radius = r.width / 2;
+            const dist = Math.hypot(last.x - cx, last.y - cy);
+
+            if (!activeRef.current) {
+                // S'ouvre quand la souris arrive sur la photo
+                if (dist <= radius) setIsHovered(true);
+                return;
+            }
+
+            // Reste ouvert tant que la souris est dans le nuage d'émojis autour de la photo
+            let outer = radius + 60;
+            wrapper.querySelectorAll('.bio-emoji-item').forEach((el) => {
+                const b = el.getBoundingClientRect();
+                const d = Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy) + b.width / 2 + 16;
+                if (d > outer) outer = d;
+            });
+            if (dist > outer) setIsHovered(false);
+        };
+
+        const schedule = () => {
+            if (!raf) raf = requestAnimationFrame(evaluate);
+        };
+        const onMove = (e) => {
+            if (e.pointerType !== 'mouse') return;
+            last = { x: e.clientX, y: e.clientY };
+            schedule();
+        };
+        // La souris quitte la fenêtre : on referme
+        const onLeaveWindow = () => {
+            last = null;
+            if (activeRef.current) setIsHovered(false);
+        };
+
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('scroll', schedule, { passive: true });
+        document.documentElement.addEventListener('mouseleave', onLeaveWindow);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('scroll', schedule);
+            document.documentElement.removeEventListener('mouseleave', onLeaveWindow);
+        };
+    }, []);
 
     return (
         <div className="container-fluid p-md-5 p-3 text-dark" id="mini_bio">
-            <button
-                type="button"
-                className="hero-reappear-pill"
-                onClick={() => window.dispatchEvent(new CustomEvent('showHero'))}
-                title="Revoir l'introduction"
-            >
-                <i className="fa-solid fa-rotate-left"></i>
-                <span>Revoir l'introduction</span>
-            </button>
-            <div className="section-header">
-                <div className="section-tag">
-                    <span className="section-tag-num">01</span>
-                    <span className="section-tag-sep">//</span>
-                    <span className="section-tag-name">PROFIL CRÉATIF</span>
-                </div>
-                <h1 className="section-main-title" id="titre_mini_bio">MINI-BIO</h1>
-                <p className="section-description">
-                    Passionné par l'image, le design et les technologies interactives, découvrez mon univers et mon approche du multimédia.
-                </p>
-            </div>
-
-            <div className="bio-card-frame">
-                <div className="row">
-                <div className="col-md-5 d-flex justify-content-center align-items-center mb-4 mb-md-0">
+            <div className="bio">
+                <div className="bio-photo-col">
                     <div
                         className={`bio-photo-wrapper ${isHovered ? 'active' : ''}`}
-                        onPointerEnter={(e) => e.pointerType === 'mouse' && handleMouseEnter()}
-                        onPointerLeave={(e) => e.pointerType === 'mouse' && handleMouseLeave()}
-                        onClick={() => {
-                            if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+                        ref={wrapperRef}
+                        // Souris : gérée par la position du curseur (voir plus haut), un clic ne change rien.
+                        // Doigt / stylet : un toucher ouvre ou ferme.
+                        onPointerUp={(e) => {
+                            if (e.pointerType === 'mouse') return;
                             setIsHovered(prev => !prev);
                         }}
                         title="Survolez pour voir mes compétences !"
                     >
                         <img
                             src={import.meta.env.BASE_URL + "image/mini-bio-corentin.webp"}
+                            ref={photoRef}
                             className="img-fluid bio-photo"
                             alt="Corentin Le Roux"
                             id="photo_mini_bio"
@@ -168,8 +199,6 @@ function MiniBio() {
                                     <div
                                         key={item.id}
                                         className={`bio-emoji-item emoji-${item.id}`}
-                                        onPointerEnter={(e) => e.pointerType === 'mouse' && handleMouseEnter()}
-                                        onPointerLeave={(e) => e.pointerType === 'mouse' && handleMouseLeave()}
                                         style={{
                                             '--tx': `${tx}px`,
                                             '--ty': `${ty}px`,
@@ -197,33 +226,37 @@ function MiniBio() {
                         </div>
                     </div>
                 </div>
-                <div className="col-md-7 d-flex align-items-center" id="contenu_mini_bio">
-                    <div className="bio-text-content">
-                        <h2 className="mb-4">Salut ! <span className="wave">👋</span></h2>
+                <motion.div
+                    className="bio-side"
+                    initial={{ opacity: 0, x: 40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                    <h2 className="bio-hello">
+                        Salut ! <span className="wave" aria-hidden="true">👋</span>
+                    </h2>
 
-                        <p className="bio-paragraph">
-                            Moi c'est <b className="highlight-text">Corentin</b>, j’ai 21 ans, je suis un étudiant de <span className="highlight-text">BUT MMI</span> et comme le dit mon nom je suis roux ! Marrant non ?
+                    <div className="bio-copy">
+                        <p>
+                            Moi c'est <b>Corentin</b>, j’ai 21 ans, je suis un étudiant de <b>BUT MMI</b> et comme le dit mon nom je suis roux ! Marrant non ?
                         </p>
-
-                        <p className="bio-paragraph">
-                            Bon restons sérieux. La formation MMI n’a pas été mon premier choix. En effet, c’est à la suite d'une année en <b className="highlight-text">Réseaux et Télécoms</b> que je suis arrivé ici, en MMI.
+                        <p>
+                            Bon restons sérieux. La formation MMI n’a pas été mon premier choix. En effet, c’est à la suite d'une année en <b>Réseaux et Télécoms</b> que je suis arrivé ici, en MMI.
                         </p>
-
-                        <p className="bio-paragraph">
-                            Et vous savez quoi ? J’adore cette formation ! Les compétences enseignées telles que <span className="highlight-text">le graphisme</span> et <span className="highlight-text">la 3D</span> me rapprochent de plus en plus de mon objectif de devenir <b className="highlight-text">graphiste</b>.
+                        <p>
+                            Et vous savez quoi ? J’adore cette formation ! Les compétences enseignées telles que <b>le graphisme</b> et <b>la 3D</b> me rapprochent de plus en plus de mon objectif de devenir <b>graphiste</b>.
                         </p>
-
-                        <p className="bio-paragraph">
+                        <p>
                             Sinon, j’adore écouter de la musique, faire du sport, et bien sûr regarder des films et des séries. Très gros rêveur, j’adorerai traverser l’Egypte pour découvrir son histoire et ces paysages… sans oublier les chameaux ! 🐪
                         </p>
-
-                        <p className="bio-paragraph fst-italic mt-4">
-                            Bon laissons les chameaux en Egypte et venez lire la suite de mon portfolio !<br />
-                            <b className="highlight-text">Bonne lecture.</b>
-                        </p>
                     </div>
-                </div>
-            </div>
+
+                    <p className="bio-outro">
+                        Bon laissons les chameaux en Egypte et venez lire la suite de mon portfolio !
+                        <strong>Bonne lecture.</strong>
+                    </p>
+                </motion.div>
             </div>
         </div>
     );

@@ -104,7 +104,7 @@ function Contact() {
             {/* Bandeau défilant, comme celui des réalisations */}
             <Marquee
                 className="contact-marquee"
-                words={['Stage 2026', 'Alternance', 'Projets créatifs', 'LinkedIn', 'Instagram']}
+                words={['Stage', 'Alternance', 'Projets créatifs', 'LinkedIn', 'Instagram']}
             />
 
             <div className="reach">

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
 import IntroLoader from './components/IntroLoader';
-import Hero from './components/Hero';
 import MiniBio from './components/MiniBio';
 import Parcours from './components/Parcours';
 import SavoirFaire from './components/SavoirFaire';
@@ -13,27 +12,7 @@ function Home() {
     const [introVisible, setIntroVisible] = useState(() => {
         return sessionStorage.getItem('introSeen') !== 'true';
     });
-    const [isHeroVisible, setIsHeroVisible] = useState(true);
     const [isBtnVisible, setIsBtnVisible] = useState(false);
-
-    // Global custom events to show/hide hero (only triggered via button or explicit action)
-    useEffect(() => {
-        const handleShowHero = () => {
-            setIsHeroVisible(true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            const hero = document.getElementById('hero-scrolly');
-            if (hero) hero.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-        const handleHideHero = () => setIsHeroVisible(false);
-
-        window.addEventListener('showHero', handleShowHero);
-        window.addEventListener('hideHero', handleHideHero);
-
-        return () => {
-            window.removeEventListener('showHero', handleShowHero);
-            window.removeEventListener('hideHero', handleHideHero);
-        };
-    }, []);
 
     // Handle Scroll to Top Click: scrolls back to Mini-Bio section
     const handleScrollToTop = () => {
@@ -48,7 +27,7 @@ function Home() {
     // Scroll listener for "Scroll to Top" button visibility
     useEffect(() => {
         const handleScroll = () => {
-            if (introVisible || isHeroVisible) {
+            if (introVisible) {
                 setIsBtnVisible(false);
                 return;
             }
@@ -70,14 +49,13 @@ function Home() {
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
-    }, [introVisible, isHeroVisible]);
+    }, [introVisible]);
 
     // Fin de l'écran de chargement : on entre sur le site
     const handleIntroDone = () => {
         setIntroVisible(false);
         sessionStorage.setItem('introSeen', 'true');
         document.body.style.overflow = 'auto';
-        setIsHeroVisible(true);
     };
 
     useEffect(() => {
@@ -91,8 +69,7 @@ function Home() {
         <>
             {introVisible && <IntroLoader onDone={handleIntroDone} />}
 
-            <Navigation isHeroVisible={isHeroVisible} />
-            <Hero isHeroVisible={isHeroVisible} onHideHero={() => setIsHeroVisible(false)} />
+            <Navigation />
             <MiniBio />
 
             {/* Reordered to match index_test.html order: Projets, SavoirFaire, Parcours, Experience, Contact */}

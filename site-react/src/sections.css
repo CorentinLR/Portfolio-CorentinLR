@@ -2082,68 +2082,8 @@ textarea.cform-input {
 }
 
 /* « Revoir l'introduction » à côté du logo (ordinateur) */
-.topbar-replay {
-    position: fixed;
-    top: 30px;
-    left: 112px;
-    z-index: 1045;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    background: rgba(240, 246, 255, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: var(--accent);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.25s ease, color 0.25s ease;
-}
-
-.topbar-replay.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-.topbar-replay:hover {
-    background: var(--accent);
-    color: #fff;
-}
-
-@media (min-width: 769px) {
-    /* L'ancien bouton dans la mini-bio est remplacé par celui à côté du logo */
-    #mini_bio .hero-reappear-pill {
-        display: none;
-    }
-}
 
 /* Écrans moyens : juste l'icône, pour ne pas toucher la pilule des liens */
-@media (max-width: 1240px) {
-    .topbar-replay {
-        width: 36px;
-        padding: 0;
-        justify-content: center;
-    }
-
-    .topbar-replay span {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .topbar-replay {
-        display: none;
-    }
-}
 
 .topbar-cta-icon svg {
     display: block;
@@ -2412,4 +2352,96 @@ textarea.cform-input {
         animation: none;
     }
 
+}
+
+/* ---------- MINI-BIO : PHOTO + FICHE D'IDENTITÉ (style Projets / Parcours) ---------- */
+.bio {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 70px auto 0; /* laisse de la place sous la barre du menu */
+    text-align: left;
+}
+
+.bio-photo-col {
+    display: flex;
+    justify-content: center;
+}
+
+.bio-side {
+    min-width: 0;
+}
+
+.bio-hello {
+    margin: 0 0 22px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+    line-height: 1;
+    color: var(--accent);
+}
+
+.bio-copy p {
+    margin: 0 0 14px;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+/* Mots importants : en bleu, soulignés d'un trait léger */
+.bio-copy b {
+    font-weight: 700;
+    color: var(--text-main);
+    background: linear-gradient(transparent 62%, rgba(59, 130, 246, 0.2) 62%);
+    padding: 0 2px;
+}
+
+/* Conclusion : citation avec la barre bleue, comme les cartes du Parcours */
+.bio-outro {
+    margin: 26px 0 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--accent);
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.bio-outro strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-heading);
+    font-style: normal;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+@media (max-width: 992px) {
+    .bio {
+        grid-template-columns: 1fr;
+        gap: 70px;
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bio {
+        margin-top: 10px;
+        gap: 40px;
+    }
+
+    .bio-hello {
+        text-align: center;
+        font-size: 2.4rem;
+    }
+
+    .bio-copy p {
+        font-size: 0.93rem;
+        line-height: 1.65;
+    }
 }

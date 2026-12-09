@@ -77,6 +77,7 @@ function Projets() {
     const [siteLoaded, setSiteLoaded] = useState(false); // l'aperçu du site n'est chargé qu'au premier survol
     const listRef = useRef(null);
     const floatRef = useRef(null);
+    const [placed, setPlaced] = useState(false); // l'aperçu a déjà reçu une position de souris
 
     useEffect(() => {
         const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -136,9 +137,30 @@ function Projets() {
             }
         };
 
+        // Dernière position connue de la souris (toute la page)
+        let last = null;
+        const track = (e) => {
+            if (e.pointerType === 'mouse') last = { x: e.clientX, y: e.clientY };
+        };
+
         const move = (e) => {
+            if (e.pointerType !== 'mouse') return;
+            // On ne réagit qu'à un VRAI mouvement de souris : faire défiler la page (molette, pavé
+            // tactile) sous une souris immobile ne doit pas ouvrir l'aperçu.
+            const moved = last
+                ? e.clientX !== last.x || e.clientY !== last.y
+                : e.movementX !== 0 || e.movementY !== 0;
+            if (!moved) return;
+
+            const row = e.target.closest('.works-row');
+            const index = row ? [...list.querySelectorAll('.works-row')].indexOf(row) : -1;
+            if (index < 0) return;
+            setActive(index);
+            if (PROJECTS[index].preview.type === 'site') setSiteLoaded(true);
+
             target.x = e.clientX;
             target.y = e.clientY;
+            setPlaced(true);
             if (!float.classList.contains('is-visible')) {
                 // Première apparition : on part directement de la souris
                 pos.x = target.x;
@@ -150,13 +172,19 @@ function Projets() {
             }
         };
         const leave = () => setActive(-1);
+        // Pendant un défilement, l'aperçu se cache ; il revient dès que la souris bouge
+        const onScroll = () => setActive(-1);
 
         list.addEventListener('pointermove', move);
         list.addEventListener('pointerleave', leave);
+        window.addEventListener('pointermove', track, { passive: true });
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => {
             cancelAnimationFrame(raf);
             list.removeEventListener('pointermove', move);
             list.removeEventListener('pointerleave', leave);
+            window.removeEventListener('pointermove', track);
+            window.removeEventListener('scroll', onScroll);
         };
     }, [enabled]);
 
@@ -197,7 +225,6 @@ function Projets() {
                                     <a
                                         id={p.id}
                                         className={`works-row ${i === active ? 'is-active' : ''}`}
-                                        onMouseEnter={() => activate(i)}
                                         onFocus={() => activate(i)}
                                         onBlur={() => setActive(-1)}
                                         onClick={(e) => p.modalId && e.preventDefault()}
@@ -249,7 +276,7 @@ function Projets() {
             {enabled && createPortal(
                 <div
                     ref={floatRef}
-                    className={`works-float ${current ? 'is-visible' : ''}`}
+                    className={`works-float ${current && placed ? 'is-visible' : ''}`}
                     style={{ width: size.w, height: size.h }}
                     aria-hidden="true"
                 >
