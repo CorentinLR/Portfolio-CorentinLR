@@ -48,23 +48,36 @@ export const PROJECT_PAGES = [
         kicker: 'Communication',
         cover: 'image/AWF_Background-modified.webp',
         meta: [
-            { label: 'Contexte', value: "Festival MMI de l'IUT de Lannion" },
-            { label: 'Rôle', value: 'Audit et stratégie marketing' },
+            { label: 'Contexte', value: "SAÉ 1.02, festival MMI de l'IUT de Lannion" },
+            { label: 'Équipe', value: 'En trio' },
+            { label: 'Rôle', value: 'Plan de communication, phase de conversion et teaser' },
         ],
         hero: { type: 'image', src: 'image/AWF_Background-modified.webp', alt: "Visuel A l'West Fest 2ème édition" },
-        intro: "Un dossier d'audit de communication et de stratégie marketing pour le festival MMI de l'IUT de Lannion.",
+        intro: "Comment rendre le festival MMI incontournable pour les étudiants ? Notre réponse : une recommandation de communication complète, du premier teaser au communiqué de presse.",
         steps: [
             {
-                title: "Analyser l'existant",
-                text: 'Audit de la communication actuelle du festival pour repérer ce qui fonctionne et ce qui peut progresser.',
+                title: 'Fixer les objectifs',
+                text: "Quatre objectifs, dans l'ordre : se faire connaître, informer (date, lieu, catégories), transmettre les valeurs de convivialité du festival, puis pousser les étudiants à déposer leurs projets. Pour chacun, un canal adapté : Instagram pour tout le monde, Discord pour les étudiants, LinkedIn pour les entreprises et les sponsors, des mails et le journal local.",
+                media: { type: 'image', src: 'image/annexes/awf_objectifs.webp', alt: "Plan de communication : objectifs et moyens", tall: true },
             },
             {
-                title: 'Recommander',
-                text: 'Propositions concrètes pour les réseaux sociaux et l’e-mailing, réunies dans un dossier complet.',
+                title: 'Planifier les actions',
+                text: "Un calendrier en six phases, de janvier à la rentrée suivante : teasers mi-janvier, réunion d'information et mails en février, puis de la semaine 8 à la semaine 19 un quiz, le hashtag #AlWestFest2025 et un mème par semaine sur chaque catégorie du festival. Fin mai, l'ouverture des inscriptions ; le 19 juin, le jour J ; après, les retours des participants et le film de la cérémonie.",
+                media: { type: 'image', src: 'image/annexes/awf_planning.webp', alt: "Planning des actions de communication", tall: true },
+            },
+            {
+                title: 'Écrire la charte éditoriale',
+                text: "Un ton encourageant, bienveillant et drôle, avec le tutoiement et quelques anglicismes. Des couleurs chaudes, une mascotte (le chat Branly) et des règles pour chaque réseau : rythme de publication, 10 à 15 hashtags en anglais, des emojis avec modération.",
+                media: { type: 'image', src: 'image/annexes/awf_charte.webp', alt: "Charte éditoriale A l'West Fest", tall: true },
+            },
+            {
+                title: 'Prototyper la conversion',
+                text: "Je me suis chargé de la phase de conversion : le mail et le post Instagram qui annoncent l'ouverture des inscriptions, avec la date limite, les lots à gagner, le lien et un QR code pour s'inscrire en un geste.",
+                media: { type: 'image', src: 'image/annexes/awf_conversion.webp', alt: "Mail et post de la phase de conversion", tall: true },
             },
             {
                 title: 'Un teaser vidéo',
-                text: 'Réalisation d’un teaser pour annoncer le festival.',
+                text: "Réalisé ensemble pour la phase de prélancement : une bande-annonce façon film, qui donne envie sans trop en dire. Le dossier se termine par un communiqué de presse et l'organisation du jour J : signalétique à l'entrée, plan du site et étudiants en tenue pour accueillir le public.",
                 media: { type: 'youtube', src: '0emCXXQGf1o', alt: "Teaser A l'West Fest" },
             },
         ],
@@ -150,21 +163,30 @@ export const PROJECT_PAGES = [
         title: 'Article Sport 2050',
         kicker: 'Écriture',
         cover: "image/Capture d'écran 2026-03-19 1835498-modified.webp",
-        meta: [{ label: 'Rôle', value: 'Recherche, rédaction et mise en page' }],
+        meta: [
+            { label: 'Sujet', value: "Le sport à l'IUT de Lannion en 2050" },
+            { label: 'Rôle', value: 'Recherche, rédaction et mise en page' },
+        ],
         hero: { type: 'image', src: "image/Capture d'écran 2026-03-19 1835498-modified.webp", alt: 'Article Sport 2050' },
-        intro: "Un article de prospective qui imagine l'avenir d'ici 2050.",
+        intro: "Imaginer le sport de 2050 à l'IUT : un triathlon hybride qui mêle course à pied, vélo en réalité virtuelle et prompting.",
         steps: [
             {
-                title: 'Chercher',
-                text: "Recherches pour appuyer l'article sur des tendances réelles.",
+                title: 'Inventer un sport',
+                text: "Le triathlon hybride ajoute une dimension mentale et technologique à l'effort physique, à l'image de l'IUT : polyvalence, innovation et un soupçon de folie. Dans l'article, 450 étudiants s'affrontent devant plus de 2 000 spectateurs.",
             },
             {
-                title: 'Écrire',
-                text: "Rédaction de l'article avec une écriture journalistique.",
+                title: 'Rester crédible',
+                text: "Chaque épreuve part d'une technologie qui existe déjà, poussée plus loin : des textiles connectés qui affichent le rythme cardiaque sur écran géant, un parcours de 12 km dans une Lannion reconstituée en réalité virtuelle, et une épreuve où il faut résoudre un défi avec ChatGPT, Sora et Copilot en un minimum de prompts.",
+                media: { type: 'image', src: 'image/annexes/sport2050_epreuves.webp', alt: "Page de l'article sur l'e-cycling et le prompting", tall: true },
+            },
+            {
+                title: 'Écrire comme un journaliste',
+                text: "Un chapô qui résume l'événement, un intertitre par épreuve, un encadré « Lire aussi » et des athlètes inventés aux noms en jeux de mots. Le ton reste sérieux en surface, mais décalé.",
             },
             {
                 title: 'Mettre en page',
-                text: "Mise en page documentaire de l'article.",
+                text: "Un visuel d'en-tête futuriste et une mise en page aérée, comme un article web. La conclusion invite à suivre la course en direct, avec un clin d'œil aux animateurs d'A l'West Fest.",
+                media: { type: 'image', src: 'image/annexes/sport2050_page.webp', alt: "Première page de l'article Sport 2050", tall: true },
             },
         ],
         links: [{ label: "Lire l'article", url: 'image/pdf/article_sport_2050.pdf', icon: 'fa-solid fa-file-pdf' }],
@@ -216,23 +238,28 @@ export const PROJECT_PAGES = [
         steps: [
             {
                 title: 'Connaître l’organisation',
-                text: 'Fiche d’identité de l’entreprise (statut, effectifs, chiffre d’affaires, clientèle, labels comme « Entreprise du Patrimoine Vivant »), puis son histoire : du moulin à papier de 1492 au rachat par le groupe italien F.I.L.A en 2020.',
+                text: 'Fiche d’identité de l’entreprise, à partir de Societe.com, Pappers et Kompass (statut, effectifs, chiffre d’affaires, clientèle, labels comme « Entreprise du Patrimoine Vivant »), puis son histoire : du moulin à papier de 1492 au rachat par le groupe italien F.I.L.A en 2020.',
+                media: { type: 'image', src: 'image/annexes/arches_organisation.webp', alt: "Tableau de l’organisation Arches Papers", tall: true },
             },
             {
                 title: 'SWOT et PESTEL',
-                text: 'Forces, faiblesses, opportunités et menaces, puis les influences extérieures : coût des matières premières, passage au numérique, nouvelles lois sur le recyclage du papier.',
+                text: 'Forces, faiblesses, opportunités et menaces, puis les influences extérieures : coût des matières premières, passage au numérique, nouvelles lois sur le recyclage du papier. Sans oublier la controverse : le prix du papier a augmenté de 79 % entre 2022 et 2024.',
+                media: { type: 'image', src: 'image/annexes/arches_pestel.webp', alt: "Analyse PESTEL d’Arches Papers", tall: true },
             },
             {
                 title: 'Face à la concurrence',
                 text: 'Comparaison avec Fabriano, St Cuthberts Mill et Hahnemühle : taille, ancienneté, chiffre d’affaires, marchés et canaux de communication.',
+                media: { type: 'image', src: 'image/annexes/arches_concurrence.webp', alt: "Tableau de la concurrence", tall: true },
             },
             {
                 title: 'Chiffres et trafic',
                 text: 'Audit économique (chiffre d’affaires 2023 en baisse de 14 %, résultat net négatif) et audit du trafic du site : environ 40 000 visites par mois, dont plus de 60 % sur mobile.',
+                media: { type: 'image', src: 'image/annexes/arches_economique.webp', alt: "Audit économique d’Arches Papers", tall: true },
             },
             {
                 title: 'Ergonomie et sémiotique du site',
-                text: 'Analyse du site selon les 8 critères d’ergonomie (guidage, charge, cohérence, compréhension…), puis de ses signes : ton, typographies, couleurs, animations et architecture de l’information.',
+                text: 'Analyse du site selon les 8 critères d’ergonomie (guidage, charge, cohérence, compréhension…), puis de ses signes : ton, typographies, couleurs, animations et architecture de l’information. Points faibles relevés : des titres visibles seulement au survol, une barre de recherche qui cache la moitié de l’écran et des éléments qui se chevauchent sur mobile.',
+                media: { type: 'image', src: 'image/annexes/arches_ergonomie.webp', alt: "Audit ergonomique en 8 critères", tall: true },
             },
         ],
         links: [
@@ -247,22 +274,31 @@ export const PROJECT_PAGES = [
         cover: 'image/affiche_ODD15-modified.webp',
         meta: [
             { label: 'Contexte', value: 'SAÉ 1.06, Objectif de Développement Durable 15' },
-            { label: 'Méthode', value: 'Gestion de projet agile (Scrum)' },
+            { label: 'Rôle', value: 'Chef de projet' },
+            { label: 'Équipe', value: '4 étudiants, sur 10 semaines' },
         ],
         hero: { type: 'image', src: 'image/affiche_ODD15.webp', alt: 'Affiche Be Green', tall: true },
-        intro: 'Créer des espaces verts au sein de l’IUT pour y planter des fleurs et des arbres menacés qui peuvent vivre dans le Trégor.',
+        intro: 'Comment embellir l’IUT tout en sauvegardant la biodiversité ? Be Green propose de créer des espaces verts sur le campus pour y planter des fleurs et des arbres menacés du Trégor.',
         steps: [
             {
                 title: 'Faire l’état des lieux',
-                text: 'Le campus compte peu d’espèces végétales. Les pelouses et les espaces inutilisés peuvent accueillir des plantations, et offrir une place aux abeilles et aux insectes.',
+                text: 'Environ 1 100 étudiants et tout le personnel sont concernés. Les chiffres posent l’enjeu : 9,1 % des sols français sont artificialisés et la France est le 6e pays qui abrite le plus d’espèces menacées. Nous avons étudié ce que font déjà d’autres campus et villes : l’université de Nîmes, les « îlots de biodiversité » du campus de Poitiers (une idée que nous avons reprise) et la charte de l’arbre de Landerneau.',
+                media: { type: 'image', src: 'image/annexes/begreen_etat-des-lieux.webp', alt: "Fiche état des lieux du projet Be Green" },
             },
             {
                 title: 'Trouver l’idée',
-                text: 'Relancer la biodiversité, redonner des couleurs à l’IUT et aider les étudiants stressés à aller mieux, grâce aux plantes et à l’activité de s’en occuper.',
+                text: 'Une fiche idée en trois questions. Quoi ? Des espaces verts collaboratifs, plantés d’espèces menacées et locales, avec l’aide de professionnels. Pourquoi ? Relancer la biodiversité, accueillir abeilles et insectes, et aider les étudiants stressés grâce aux plantes et au jardinage. Pour qui ? L’IUT de Lannion d’abord, puis tous les établissements trop peu végétalisés.',
+                media: { type: 'image', src: 'image/annexes/begreen_fiche-idee.webp', alt: "Fiche idée : quoi, pourquoi, pour qui", tall: true },
             },
             {
-                title: 'Cadrer le projet',
-                text: 'Rédaction du cahier des charges et organisation du travail en mode agile (Scrum).',
+                title: 'Rédiger le cahier des charges',
+                text: 'Objectifs, livrables (présentation en anglais, affiche, carte mentale de l’ODD 15, liste des plantes menacées du Trégor, calendrier) et moyens : outils de jardinage, graines, réseaux sociaux, étudiants volontaires et professionnels des espaces verts.',
+                media: { type: 'image', src: 'image/annexes/begreen_cahier-des-charges.webp', alt: "Cahier des charges : livrables et moyens alloués", tall: true },
+            },
+            {
+                title: 'Piloter l’équipe',
+                text: 'En tant que chef de projet, j’ai réparti les tâches et les rôles, fixé les jalons et géré les imprévus. Le projet suit cinq phases sur 10 semaines (démarrage, planification, exécution, suivi, clôture), avec au moins une réunion par semaine et des comptes rendus réguliers.',
+                media: { type: 'image', src: 'image/annexes/begreen_calendrier.webp', alt: "Calendrier du projet en cinq phases", tall: true },
             },
             {
                 title: 'Communiquer',
@@ -320,24 +356,41 @@ export const PROJECT_PAGES = [
         cover: "image/Capture d'écran 2026-03-19 185630-modified.webp",
         meta: [
             { label: 'Date', value: 'Septembre 2025' },
-            { label: 'Équipe', value: 'En binôme' },
-            { label: 'Méthodes', value: 'Personas, parcours utilisateur, prototypage' },
+            { label: 'Cours', value: 'Design d’expérience (R3.03), en binôme' },
+            { label: 'Méthodes', value: 'Benchmark, persona, parcours utilisateur, SCAMPER, wireframes, test SUS' },
         ],
         hero: { type: 'image', src: "image/Capture d'écran 2026-03-19 185630-modified.webp", alt: 'Application de pêche à pied' },
-        intro: 'Concevoir une application qui accompagne les pêcheurs à pied, avant, pendant et après leur sortie.',
+        intro: 'Coquill’App : une application qui guide les pêcheurs occasionnels et les touristes avant et pendant leur sortie de pêche à pied.',
         steps: [
             {
-                title: 'Comprendre les utilisateurs',
-                text: 'Création de personas pour représenter les différents profils de pêcheurs à pied.',
+                title: 'Étudier l’existant',
+                text: 'Analyse de quatre applications de pêche (FishFriender, FishAngler, Fishbrain, Fishsurfing) : carnets de prises, cartes de spots, réseaux sociaux. Puis une recherche documentaire classée par thème (sécurité, équipement, technique, espèces, marées), chaque source notée selon son utilité.',
+                media: { type: 'image', src: 'image/annexes/peche_benchmark.webp', alt: "Benchmark des applications de pêche" },
+            },
+            {
+                title: 'Comprendre l’utilisateur',
+                text: 'Un persona, Gilbert : 67 ans, retraité, il a découvert la pêche à pied en vacances en Bretagne. Il veut reconnaître les espèces et savoir où pêcher, mais il est peu à l’aise avec le numérique et se méfie des informations non vérifiées.',
+                media: { type: 'image', src: 'image/annexes/peche_persona.webp', alt: "Persona de Gilbert Desbordes" },
             },
             {
                 title: 'Cartographier le parcours',
-                text: 'Un parcours utilisateur (UJM) en trois temps : avant (s’informer sur les espèces, les lieux, la marée et la réglementation), pendant (trouver, trier, surveiller la marée) et après (nettoyer, cuisiner, partager). Pour chaque moment : ce que la personne pense, fait, craint et ressent.',
+                text: 'Un parcours utilisateur en trois temps : avant (espèces, lieux, marée, réglementation), pendant (trier ses prises, surveiller la marée) et après (nettoyer ses coquillages). Pour chaque moment : ce que la personne pense, fait, craint et ressent. Les grandes peurs ressortent : ne pas être dans les règles, être surpris par la marée, tomber malade.',
+                media: { type: 'image', src: 'image/annexes/peche_parcours.webp', alt: "User Journey Map de la pêche à pied" },
+            },
+            {
+                title: 'Définir les fonctionnalités',
+                text: 'Huit écrans hiérarchisés : accueil, carte des spots avec filtres, fiche spot, espèces, marées avec alertes, carnet de pêche et statistiques, profil. La méthode SCAMPER transforme chaque peur en fonction : météo et marée réunies au même endroit, carte des zones autorisées, conseils de conservation pour éviter les risques sanitaires.',
+                media: { type: 'image', src: 'image/annexes/peche_scamper.webp', alt: "Fonctionnalités issues de la méthode SCAMPER" },
             },
             {
                 title: 'Prototyper',
-                text: 'Prototype haute fidélité de l’application, construit à partir des besoins et des peurs repérés dans le parcours.',
-                media: { type: 'image', src: "image/Capture d'écran 2026-03-19 185630-modified.webp", alt: 'Écrans de l’application' },
+                text: 'Wireframes de tous les écrans sur Figma, avec un menu en bas commun à toute l’application.',
+                media: { type: 'image', src: 'image/annexes/peche_wireframes.webp', alt: 'Wireframes des écrans de l’application' },
+            },
+            {
+                title: 'Tester',
+                text: 'Test d’utilisabilité (System Usability Scale) auprès de 6 participants : 74/100 en moyenne, au-dessus de la moyenne de 68, dès le stade des wireframes. Les pistes d’amélioration : ajouter des libellés aux icônes, simplifier le passage entre calendrier et sécurité, mettre en avant la météo et les spots.',
+                media: { type: 'image', src: 'image/annexes/peche_test-sus.webp', alt: "Résultats du test System Usability Scale" },
             },
         ],
         links: [
