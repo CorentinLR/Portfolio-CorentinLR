@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import Navigation from './Navigation';
 import Contact from './Contact';
@@ -7,6 +6,7 @@ import Contact from './Contact';
 const allProjects = [
     {
         id: 1,
+        slug: 'pokedex',
         title: "Site Web Pokemon",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
@@ -17,6 +17,7 @@ const allProjects = [
     },
     {
         id: 3,
+        slug: 'affiche-de-film',
         title: "Affiche de Film",
         category: "GRAPHISME",
         type: "graphisme",
@@ -27,6 +28,7 @@ const allProjects = [
     },
     {
         id: 4,
+        slug: 'affiche-alwest-fest',
         title: "Affiche Festival",
         category: "GRAPHISME",
         type: "graphisme",
@@ -37,6 +39,7 @@ const allProjects = [
     },
     {
         id: 5,
+        slug: 'logo-streetwear',
         title: "Logo Streetwear",
         category: "GRAPHISME",
         type: "graphisme",
@@ -47,6 +50,7 @@ const allProjects = [
     },
     {
         id: 6,
+        slug: 'audit-alwest-fest',
         title: "Audit A l'West Fest",
         category: "COMMUNICATION",
         type: "communication",
@@ -58,6 +62,7 @@ const allProjects = [
     },
     {
         id: 7,
+        slug: 'audit-arches-papers',
         title: "Audit Arches Papers",
         category: "COMMUNICATION",
         type: "communication",
@@ -69,6 +74,7 @@ const allProjects = [
     },
     {
         id: 9,
+        slug: 'be-green',
         title: "Be Green",
         category: "GESTION DE PROJET",
         type: "gestion",
@@ -86,6 +92,7 @@ const allProjects = [
     },
     {
         id: 10,
+        slug: 'mini-projet-bulma',
         title: "Mini-Projet Bulma",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
@@ -96,6 +103,7 @@ const allProjects = [
     },
     {
         id: 11,
+        slug: 'mini-projet-js',
         title: "Mini-Projet JS",
         category: "DÉVELOPPEMENT WEB",
         type: "dev",
@@ -106,6 +114,7 @@ const allProjects = [
     },
     {
         id: 12,
+        slug: 'la-derniere-presence',
         title: "La Dernière Présence",
         category: "AUDIOVISUEL",
         type: "av",
@@ -116,6 +125,7 @@ const allProjects = [
     },
     {
         id: 13,
+        slug: 'article-sport-2050',
         title: "Article Sport 2050",
         category: "ÉCRITURE",
         type: "ecriture",
@@ -127,6 +137,7 @@ const allProjects = [
     },
     {
         id: 14,
+        slug: 'diorama-3d',
         title: "Blender (Diorama 3D)",
         category: "CRÉATION 3D",
         type: "3d",
@@ -138,6 +149,7 @@ const allProjects = [
     },
     {
         id: 15,
+        slug: 'interviews',
         title: "Interviews",
         category: "AUDIOVISUEL",
         type: "av",
@@ -148,6 +160,7 @@ const allProjects = [
     },
     {
         id: 17,
+        slug: 'peche-a-pied',
         title: "Application de pêche à pied",
         category: "UX/UI",
         type: "uxui",
@@ -159,6 +172,7 @@ const allProjects = [
     },
     {
         id: 18,
+        slug: 'poster-datalogie',
         title: "Poster Datalogie",
         category: "GRAPHISME",
         type: "graphisme",
@@ -172,7 +186,6 @@ const allProjects = [
 
 function AllProjects() {
     const [filter, setFilter] = useState('all');
-    const [selectedProject, setSelectedProject] = useState(null);
 
     const filteredProjects = filter === 'all'
         ? allProjects
@@ -190,8 +203,6 @@ function AllProjects() {
                             <span>Retour au portfolio</span>
                         </Link>
                     </div>
-                    <h1 id="titre_projets" className="all-projects-title">TOUTES MES RÉALISATIONS</h1>
-                    <p className="text-muted all-projects-subtitle">Une collection complète de mes travaux</p>
                 </div>
 
                 {/* Filters */}
@@ -264,13 +275,11 @@ function AllProjects() {
                 {/* Grid */}
                 <div className="project-grid">
                     {filteredProjects.map(project => (
-                        <div
+                        <Link
                             key={project.id}
+                            to={`/projets/${project.slug}`}
                             className="project-card"
-                            data-bs-toggle="modal"
-                            data-bs-target="#projectModal"
-                            onClick={() => setSelectedProject(project)}
-                            style={{ cursor: 'pointer', overflow: 'hidden' }}
+                            style={{ cursor: 'pointer', overflow: 'hidden', display: 'block' }}
                         >
                             <img
                                 src={project.image}
@@ -294,92 +303,10 @@ function AllProjects() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>
-
-            {createPortal(
-                <div className="modal fade" id="projectModal" tabIndex="-1" aria-hidden="true">
-                    <div className="modal-dialog modal-dialog-centered modal-lg">
-                        <div className="modal-content">
-
-                            <div className="modal-header">
-                                <h4 className="modal-title">{selectedProject?.title}</h4>
-                                <button type="button" className="btn-close-custom" data-bs-dismiss="modal">
-                                    <i className="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-
-                            <div className="modal-body">
-                                <h5>Le Concept</h5>
-                                <p>{selectedProject?.description}</p>
-
-                                <h5>Technologies utilisées</h5>
-                                <div className="d-flex flex-wrap mb-4">
-                                    {selectedProject?.tags.map((tag, i) => (
-                                        <span key={i} className="tech-tag">{tag}</span>
-                                    ))}
-                                </div>
-
-                                <div className="text-center d-flex flex-wrap justify-content-center gap-2">
-                                    {selectedProject?.type === 'dev' && (
-                                        <a href={selectedProject?.link || selectedProject?.image} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Voir le site <i className="fa-solid fa-arrow-up-right-from-square ms-2"></i>
-                                        </a>
-                                    )}
-                                    {selectedProject?.type === 'av' && (
-                                        <a href={selectedProject?.link || selectedProject?.image} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Regarder la vidéo <i className="fa-solid fa-play ms-2"></i>
-                                        </a>
-                                    )}
-                                    {selectedProject?.type === 'graphisme' && (
-                                        <>
-                                            <a href={selectedProject?.link || selectedProject?.image} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                {selectedProject?.primaryLabel || 'Voir en grand'} <i className={`fa-solid ${selectedProject?.primaryLabel?.toLowerCase().includes('poster') || selectedProject?.primaryLabel?.toLowerCase().includes('affiche') ? 'fa-eye' : 'fa-eye'} ms-2`}></i>
-                                            </a>
-                                            {selectedProject?.secondaryLink && (
-                                                <a href={selectedProject?.secondaryLink} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                    {selectedProject?.secondaryLabel || 'Voir le document'} <i className="fa-solid fa-file-pdf ms-2"></i>
-                                                </a>
-                                            )}
-                                            {selectedProject?.extraLinks?.map((extra, idx) => (
-                                                <a key={idx} href={extra.url} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                    {extra.label} <i className={`fa-solid ${extra.icon} ms-2`}></i>
-                                                </a>
-                                            ))}
-                                        </>
-                                    )}
-                                    {(selectedProject?.type === 'communication' || selectedProject?.type === 'gestion' || selectedProject?.type === 'uxui' || selectedProject?.type === '3d' || selectedProject?.type === 'ecriture') && (
-                                        <>
-                                            <a href={selectedProject?.link || selectedProject?.image} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                {selectedProject?.primaryLabel || 'Ouvrir le document'} <i className={`fa-solid ${selectedProject?.primaryLabel?.toLowerCase().includes('animation') ? 'fa-play' : 'fa-file-pdf'} ms-2`}></i>
-                                            </a>
-                                            {selectedProject?.secondaryLink && (
-                                                <a href={selectedProject?.secondaryLink} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                    Voir le diaporama <i className="fa-solid fa-file-powerpoint ms-2"></i>
-                                                </a>
-                                            )}
-                                            {selectedProject?.teaserLink && (
-                                                <a href={selectedProject?.teaserLink} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                    Regarder le teaser <i className="fa-solid fa-play ms-2"></i>
-                                                </a>
-                                            )}
-                                            {selectedProject?.extraLinks?.map((extra, idx) => (
-                                                <a key={idx} href={extra.url} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                                    {extra.label} <i className={`fa-solid ${extra.icon} ms-2`}></i>
-                                                </a>
-                                            ))}
-                                        </>
-                                    )}
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>,
-                document.body
-            )}
 
             <Contact />
         </>

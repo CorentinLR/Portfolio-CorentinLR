@@ -2081,3 +2081,295 @@ textarea.cform-input {
         stroke-width: 5;
     }
 }
+
+/* ==========================================================================
+   PAGE PROJET (une page par projet mis en avant)
+   ========================================================================== */
+.pp {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 130px 24px 40px;
+}
+
+.pp-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.pp-back:hover {
+    color: var(--accent);
+    gap: 14px;
+}
+
+.pp-kicker {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.pp-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+}
+
+.pp-dot {
+    color: var(--accent);
+}
+
+.pp-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px 40px;
+    margin: 48px 0 0;
+}
+
+.pp-meta-item {
+    padding-left: 16px;
+    border-left: 2px solid rgba(59, 130, 246, 0.35);
+}
+
+.pp-meta-item dt {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.pp-meta-item dd {
+    margin: 2px 0 0;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.pp-hero {
+    margin-top: 56px;
+}
+
+.pp-media {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #dbe7fb;
+    box-shadow: 0 30px 70px -40px rgba(20, 48, 104, 0.55);
+}
+
+.pp-media img,
+.pp-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Un visuel carré ou en hauteur ne dépasse pas l'écran */
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+.pp-media img.is-boosted {
+    filter: brightness(1.45) saturate(1.1);
+}
+
+/* Affiche en hauteur : on ne la laisse pas occuper tout l'écran */
+.pp-media.is-tall {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.pp-media-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+}
+
+.pp-media-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pp-intro {
+    max-width: 900px;
+    margin: 110px 0 40px;
+}
+
+.pp-intro p {
+    margin: 0;
+    color: var(--text-main);
+    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.pp-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pp-step {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 70px 0;
+    border-top: 1px solid rgba(20, 48, 104, 0.1);
+}
+
+.pp-step.has-media {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 70px;
+}
+
+.pp-step-text {
+    max-width: 620px;
+}
+
+.pp-step-num {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+.pp-step-title {
+    margin: 0 0 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    line-height: 1;
+    color: var(--text-main);
+}
+
+.pp-step-text p,
+.pp-takeaway p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.pp-takeaway {
+    padding: 70px 0;
+    border-top: 1px solid rgba(20, 48, 104, 0.1);
+}
+
+.pp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 0 80px;
+}
+
+.pp-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--text-main);
+    color: #fff !important; /* un style global des liens l'écrasait */
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.pp-link:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Projet suivant : grande carte cliquable */
+.pp-next {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px);
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 26px;
+    background: #fff;
+    color: var(--text-main);
+    text-decoration: none;
+    box-shadow: 0 30px 70px -50px rgba(20, 48, 104, 0.6);
+    transition: transform 0.35s ease;
+}
+
+.pp-next:hover {
+    color: var(--text-main);
+    transform: translateY(-4px);
+}
+
+.pp-next-label {
+    display: block;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.pp-next-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    line-height: 1;
+}
+
+.pp-next-img {
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 16 / 10;
+}
+
+.pp-next-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.pp-next:hover .pp-next-img img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .pp {
+        padding: 100px 18px 30px;
+    }
+
+    .pp-hero {
+        margin-top: 36px;
+    }
+
+    .pp-media {
+        border-radius: 16px;
+    }
+
+    .pp-intro {
+        margin: 60px 0 20px;
+    }
+
+    .pp-step,
+    .pp-step.has-media {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0;
+    }
+
+    .pp-next {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px;
+    }
+}

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Marquee from './Marquee';
@@ -14,57 +13,58 @@ const BASE = import.meta.env.BASE_URL;
  */
 const PROJECTS = [
     {
-        id: 'card_film',
-        modalId: '#modalFilm',
-        img: 'image/la_derniere_presence-modified.webp',
+        id: 'card_interviews',
+        page: 'interviews',
+        img: 'image/interviews-modified.webp',
+        boost: true,
+        ratio: '16 / 9',
+        size: 'lg',
+        title: 'Interviews',
+        category: 'Audiovisuel',
+        roles: ['Prise de son', 'Éclairage', 'Montage'],
+    },
+    {
+        id: 'card_awf_audit',
+        page: 'audit-alwest-fest',
+        img: 'image/AWF_Background-modified.webp',
         boost: true,
         ratio: '4 / 3',
-        size: 'lg',
-        title: 'La Dernière Présence',
-        category: 'Audiovisuel',
-        roles: ['Réalisation', 'Tournage', 'Montage'],
-    },
-    {
-        id: 'card_begreen',
-        modalId: '#modalBeGreen',
-        img: 'image/affiche_ODD15.webp',
-        ratio: '4 / 5',
         size: 'md',
-        title: 'Be Green',
-        category: 'Gestion de projet',
-        roles: ['Direction artistique', 'Agile'],
+        title: "Audit A l'West Fest",
+        category: 'Communication',
+        roles: ['Audit', 'Stratégie marketing'],
     },
     {
-        id: 'card_arches',
-        modalId: '#modalArches',
-        img: 'image/Arches-modified.webp',
+        id: 'card_diorama',
+        page: 'diorama-3d',
+        img: 'image/diorama_3D-modified.webp',
         boost: true,
         ratio: '1 / 1',
         size: 'md',
-        title: 'Arches Papers',
-        category: 'Communication',
-        roles: ['Audit', 'Stratégie de marque'],
+        title: 'Blender (Diorama 3D)',
+        category: 'Création 3D',
+        roles: ['Modélisation', 'Rendu'],
     },
     {
         id: 'card_festival',
-        href: 'image/Affiche_SAE103.webp',
+        page: 'affiche-alwest-fest',
         img: 'image/Affiche_SAE103.webp',
         ratio: '4 / 5',
         size: 'lg',
-        title: "A l'West Fest",
+        title: "Affiche A l'West Fest",
         category: 'Graphisme',
         roles: ['Affiche', 'Typographie'],
     },
     {
-        id: 'card_pokemon',
-        href: 'projects/pokemon/index.html',
-        img: 'image/site_pokemon_accueil-modified.webp',
+        id: 'card_sport2050',
+        page: 'article-sport-2050',
+        img: "image/Capture d'écran 2026-03-19 1835498-modified.webp",
         boost: true,
-        ratio: '4 / 3',
+        ratio: '16 / 9',
         size: 'lg',
-        title: 'Pokédex',
-        category: 'Développement web',
-        roles: ['JavaScript', 'API'],
+        title: 'Article Sport 2050',
+        category: 'Écriture',
+        roles: ['Rédaction', 'Prospective'],
     },
 ];
 
@@ -170,9 +170,6 @@ function Work({ project, index, speed }) {
     const y = useTransform(scrollYProgress, [0, 1], [70 * speed, -70 * speed]);
 
     const p = project;
-    const linkProps = p.modalId
-        ? { href: `#${p.id}`, 'data-bs-toggle': 'modal', 'data-bs-target': p.modalId, onClick: (e) => e.preventDefault() }
-        : { href: BASE + p.href, target: '_blank', rel: 'noopener noreferrer' };
 
     return (
         <motion.article
@@ -182,7 +179,7 @@ function Work({ project, index, speed }) {
             initial="hidden"
             animate={shown ? 'shown' : 'hidden'}
         >
-            <a id={p.id} className="work-link" {...linkProps}>
+            <Link id={p.id} className="work-link" to={`/projets/${p.page}`}>
                 <figure ref={figRef} className="work-figure" style={{ aspectRatio: p.ratio }} data-line-anchor>
                     <img
                         ref={imgRef}
@@ -197,7 +194,7 @@ function Work({ project, index, speed }) {
                         <path className="work-curtain-cover" d={shapes.cover} />
                     </svg>
                     <span className="work-open" aria-hidden="true">
-                        <i className={`fa-solid ${p.modalId ? 'fa-plus' : 'fa-arrow-up-right-from-square'}`}></i>
+                        <i className="fa-solid fa-arrow-right"></i>
                     </span>
                 </figure>
 
@@ -241,7 +238,7 @@ function Work({ project, index, speed }) {
                         <span key={r}> · {r}</span>
                     ))}
                 </motion.p>
-            </a>
+            </Link>
         </motion.article>
     );
 }
@@ -278,137 +275,6 @@ function Projets() {
                 </div>
             </div>
 
-            {createPortal(
-                <>
-                    {/* Modal Arches */}
-                    <div className="modal fade" id="modalArches">
-                        <div className="modal-dialog modal-dialog-centered modal-lg">
-                            <div className="modal-content">
-
-                                <div className="modal-header">
-                                    <h4 className="modal-title">Audit Arches Papers</h4>
-                                    <button type="button" className="btn-close-custom" data-bs-dismiss="modal">
-                                        <i className="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-
-                                <div className="modal-body">
-                                    <h5>Le Concept</h5>
-                                    <p>
-                                        Analyse stratégique de l'image de marque de l'entreprise Arches Papers.
-                                        Étude de la communication existante et propositions d'amélioration pour les supports print et digitaux.
-                                    </p>
-
-                                    <h5>Compétences & Outils</h5>
-                                    <div className="d-flex flex-wrap">
-                                        <span className="tech-tag">Audit Stratégique</span>
-                                        <span className="tech-tag">Communication</span>
-                                        <span className="tech-tag">Marketing</span>
-                                        <span className="tech-tag">Analyse</span>
-                                    </div>
-
-                                    <div className="text-center d-flex flex-wrap justify-content-center gap-2">
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Doc_ArchesPapers.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Ouvrir le document <i className="fa-solid fa-file-pdf ms-2"></i>
-                                        </a>
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Diapo_ArchesPapers.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Voir le diaporama <i className="fa-solid fa-file-powerpoint ms-2"></i>
-                                        </a>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Modal Film */}
-                    <div className="modal fade" id="modalFilm">
-                        <div className="modal-dialog modal-dialog-centered modal-lg">
-                            <div className="modal-content">
-
-                                <div className="modal-header">
-                                    <h4 className="modal-title">La Dernière Présence</h4>
-                                    <button type="button" className="btn-close-custom" data-bs-dismiss="modal">
-                                        <i className="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-
-                                <div className="modal-body">
-                                    <h5>Le Pitch</h5>
-                                    <p>
-                                        Court métrage étudiant réalisé de A à Z : scénarisation, tournage au Sony A7 III, montage et colorimétrie sous DaVinci Resolve. Narration visuelle atmosphérique sans dialogue.
-                                    </p>
-
-                                    <h5>Compétences</h5>
-                                    <div className="d-flex flex-wrap">
-                                        <span className="tech-tag">Scénarisation</span>
-                                        <span className="tech-tag">Réalisation</span>
-                                        <span className="tech-tag">DaVinci Resolve</span>
-                                        <span className="tech-tag">Montage & Vidéo</span>
-                                    </div>
-
-                                    <div className="text-center">
-                                        <a href="https://youtu.be/kK0-WsOrHQs" target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Regarder la vidéo <i className="fa-solid fa-play ms-2"></i>
-                                        </a>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Modal Be Green */}
-                    <div className="modal fade" id="modalBeGreen">
-                        <div className="modal-dialog modal-dialog-centered modal-lg">
-                            <div className="modal-content">
-
-                                <div className="modal-header">
-                                    <h4 className="modal-title">Be Green</h4>
-                                    <button type="button" className="btn-close-custom" data-bs-dismiss="modal">
-                                        <i className="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-
-                                <div className="modal-body">
-                                    <h5>Le Concept</h5>
-                                    <p>
-                                        Campagne de sensibilisation à l'éco-conception (ODD 15).
-                                        Projet mené en agence avec cahier des charges, gestion de projet agile (Scrum) et création de supports de communication durables.
-                                    </p>
-
-                                    <h5>Compétences & Outils</h5>
-                                    <div className="d-flex flex-wrap">
-                                        <span className="tech-tag">Eco-conception</span>
-                                        <span className="tech-tag">Gestion de Projet</span>
-                                        <span className="tech-tag">Agile (Scrum)</span>
-                                        <span className="tech-tag">Design Durable</span>
-                                    </div>
-
-                                    <div className="text-center d-flex flex-wrap justify-content-center gap-2">
-                                        <a href={import.meta.env.BASE_URL + "image/affiche_ODD15.webp"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Voir l'affiche <i className="fa-solid fa-image ms-2"></i>
-                                        </a>
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Cahier_des_charges.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Cahier des charges <i className="fa-solid fa-file-invoice ms-2"></i>
-                                        </a>
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Resume_projet.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Résumé du projet <i className="fa-solid fa-file-lines ms-2"></i>
-                                        </a>
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Fiche_etat-des-lieux.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Fiche état des lieux <i className="fa-solid fa-clipboard-list ms-2"></i>
-                                        </a>
-                                        <a href={import.meta.env.BASE_URL + "image/pdf/Fiche_idee.pdf"} target="_blank" rel="noopener noreferrer" className="btn-modal-action">
-                                            Fiche idée <i className="fa-solid fa-lightbulb ms-2"></i>
-                                        </a>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </>, document.body
-            )}
         </>
     );
 }

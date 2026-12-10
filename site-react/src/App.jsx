@@ -4,6 +4,7 @@ import Home from './Home';
 import ScrollToTop from './components/ScrollToTop';
 
 const AllProjects = lazy(() => import('./components/AllProjects'));
+const ProjectPage = lazy(() => import('./components/ProjectPage'));
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projets" element={<AllProjects />} />
+          <Route path="/projets/:slug" element={<ProjectPage />} />
         </Routes>
       </Suspense>
     </Router>
