@@ -2232,6 +2232,11 @@ textarea.cform-input {
     gap: 70px;
 }
 
+.pp-step.has-media.is-wide {
+    grid-template-columns: 1fr;
+    gap: 36px;
+}
+
 .pp-step-text {
     max-width: 620px;
 }
@@ -2289,6 +2294,69 @@ textarea.cform-input {
 .pp-link:hover {
     background: var(--accent);
     transform: translateY(-2px);
+}
+
+/* Curseur avant / après */
+.pp-compare {
+    position: relative;
+    cursor: ew-resize;
+    touch-action: pan-y; /* le défilement vertical reste possible sur mobile */
+    user-select: none;
+}
+
+.pp-compare img {
+    max-height: none;
+    pointer-events: none;
+}
+
+.pp-compare-before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.pp-compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    pointer-events: none;
+}
+
+.pp-compare-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--text-main);
+    font-size: 0.75rem;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Le vrai réglage est invisible mais reste utilisable au clavier */
+.pp-compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pp-compare:has(.pp-compare-range:focus-visible) .pp-compare-handle {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Projet suivant : grande carte cliquable */
@@ -2371,5 +2439,10 @@ textarea.cform-input {
         grid-template-columns: 1fr;
         gap: 20px;
         padding: 24px;
+    }
+
+    .pp-compare-handle {
+        width: 38px;
+        height: 38px;
     }
 }

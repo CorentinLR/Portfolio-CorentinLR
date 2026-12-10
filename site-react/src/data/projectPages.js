@@ -88,24 +88,32 @@ export const PROJECT_PAGES = [
         steps: [
             {
                 title: 'Choisir le virage',
-                text: "La scène se concentre sur le virage de l'Eau Rouge, reconnaissable à sa forme en « S » et à ses vibreurs colorés au sol.",
+                text: "La scène se concentre sur le virage de l'Eau Rouge, reconnaissable à sa forme en « S » et à ses vibreurs colorés au sol. Je suis parti de photos du vrai circuit.",
+                media: { type: 'image', src: 'image/spa_eau_rouge.jpeg', alt: "Photo de référence : le virage de l'Eau Rouge à Spa" },
             },
             {
                 title: 'Composer en plans',
-                text: "Trois plans donnent de la profondeur et de la verticalité. Au premier plan, quatre monoplaces aux livrées différentes se disputent la trajectoire, serrées pour montrer l'intensité de la course. Derrière, des gradins remplis d'une foule suggérée par des formes simples, et une forêt dense qui rappelle les Ardennes belges.",
+                text: "Trois plans donnent de la profondeur et de la verticalité. Au premier plan, quatre monoplaces aux livrées différentes se disputent la trajectoire, serrées pour montrer l'intensité de la course. Derrière, des gradins remplis d'une foule suggérée par des formes simples, et une forêt dense qui rappelle la Belgique.",
+                media: { type: 'image', src: 'image/diorama_couleurs.png', alt: 'Le diorama en couleurs dans Blender' },
             },
             {
                 title: 'Tout en Low Poly',
-                text: 'Voitures, décors, végétation : toute la scène respecte la contrainte du Low Poly. Peu de polygones, pour des silhouettes simples et lisibles.',
-                media: { type: 'image', src: 'image/diorama_3D-modified.webp', alt: 'Rendu du diorama du circuit de Spa' },
+                text: 'Voitures, décors, végétation : toute la scène respecte la contrainte du Low Poly. Peu de polygones, pour des silhouettes simples et lisibles. Faites glisser pour passer du modèle brut au rendu final.',
+                media: {
+                    type: 'compare',
+                    before: { src: 'image/diorama_sans_couleurs.png', alt: 'Le diorama en gris, sans couleurs ni lumières', label: 'Vue de travail' },
+                    after: { src: 'image/diorama_lumières.png', alt: 'Le diorama rendu avec couleurs et lumières', label: 'Rendu' },
+                },
             },
             {
                 title: 'Des effets pour la vitesse',
                 text: "Pour dynamiser ce style épuré, j'ai ajouté des touches de réalisme : les feux arrière des F1 s'allument, et des particules d'étincelles jaillissent sous les monoplaces pour donner la sensation de frottement et de vitesse.",
+                media: { type: 'image', src: 'image/diorama_zoom_lumières.png', alt: 'Gros plan sur les F1 : feux arrière allumés et étincelles' },
             },
             {
                 title: 'La lumière',
-                text: 'Une lumière directionnelle de type « Soleil » crée des ombres franches qui soulignent les facettes des objets. Le diorama se détache sur un fond bleu azur uni, un ciel calme qui contraste avec la fureur de la course.',
+                text: "Une lumière directionnelle de type « Soleil » crée des ombres franches qui soulignent les facettes des objets. Une image d'environnement (HDRI) complète l'éclairage. Le diorama se détache sur un fond bleu azur uni, un ciel calme qui contraste avec la fureur de la course.",
+                media: { type: 'image', src: 'image/diorama_materiau.png', alt: "Réglage de l'éclairage d'environnement dans les nodes de Blender" },
             },
         ],
         takeaway: "Ce projet m'a permis d'apprendre à maîtriser Blender et de développer ma créativité en 3D, à partir d'un thème entièrement libre.",

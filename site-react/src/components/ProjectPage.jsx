@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import Navigation from './Navigation';
@@ -14,7 +14,68 @@ const url = (u) => (/^https?:/.test(u) ? u : BASE + u);
  * puis les étapes numérotées (texte + visuel) et le projet suivant.
  */
 
+/*
+ * Curseur avant / après : les deux images sont superposées, celle de gauche est coupée
+ * à la position de la poignée. On la fait glisser à la souris, au doigt ou au clavier.
+ */
+function Compare({ before, after }) {
+    const ref = useRef(null);
+    const [pos, setPos] = useState(50);
+    const dragging = useRef(false);
+
+    const moveTo = (clientX) => {
+        const r = ref.current.getBoundingClientRect();
+        setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
+    };
+
+    return (
+        <div
+            ref={ref}
+            className="pp-media pp-compare"
+            onPointerDown={(e) => {
+                dragging.current = true;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                moveTo(e.clientX);
+            }}
+            onPointerMove={(e) => dragging.current && moveTo(e.clientX)}
+            onPointerUp={() => {
+                dragging.current = false;
+            }}
+            onPointerCancel={() => {
+                dragging.current = false;
+            }}
+        >
+            <img src={url(after.src)} alt={after.alt} decoding="async" draggable="false" />
+            <img
+                src={url(before.src)}
+                alt={before.alt}
+                decoding="async"
+                draggable="false"
+                className="pp-compare-before"
+                style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+            />
+            <div className="pp-compare-line" style={{ left: `${pos}%` }}>
+                <span className="pp-compare-handle" aria-hidden="true">
+                    <i className="fa-solid fa-chevron-left"></i>
+                    <i className="fa-solid fa-chevron-right"></i>
+                </span>
+            </div>
+            {/* Réglage accessible au clavier et aux lecteurs d'écran */}
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value={Math.round(pos)}
+                onChange={(e) => setPos(Number(e.target.value))}
+                className="pp-compare-range"
+                aria-label={`Comparer : ${before.label} / ${after.label}`}
+            />
+        </div>
+    );
+}
+
 function Media({ media, className = '' }) {
+    if (media.type === 'compare') return <Compare before={media.before} after={media.after} />;
     if (media.type === 'youtube') {
         return (
             <div className={`pp-media pp-media-video ${className}`}>
@@ -110,7 +171,11 @@ function ProjectPage() {
 
                 <ol className="pp-steps">
                     {project.steps.map((step, i) => (
-                        <li key={step.title} className={`pp-step ${step.media ? 'has-media' : ''}`}>
+                        <li
+                            key={step.title}
+                            // Le curseur avant / après prend toute la largeur, sous le texte
+                            className={`pp-step ${step.media ? 'has-media' : ''} ${step.media?.type === 'compare' ? 'is-wide' : ''}`}
+                        >
                             <Reveal className="pp-step-text">
                                 <span className="pp-step-num">{i + 1}</span>
                                 <h2 className="pp-step-title">{step.title}.</h2>
