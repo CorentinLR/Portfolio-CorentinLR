@@ -89,18 +89,6 @@ function Contact() {
 
     return (
         <div className="container-fluid contact-section" id="contact">
-            <div className="section-header">
-                <div className="section-tag">
-                    <span className="section-tag-num">06</span>
-                    <span className="section-tag-sep">//</span>
-                    <span className="section-tag-name">CONTACT & ÉCHANGE</span>
-                </div>
-                <h1 className="section-main-title" id="contact_h1">ME CONTACTER</h1>
-                <p className="section-description">
-                    Une opportunité de stage, d'alternance ou un projet créatif à concrétiser ? Écrivez-moi directement ici !
-                </p>
-            </div>
-
             {/* Bandeau défilant, comme celui des réalisations */}
             <Marquee
                 className="contact-marquee"

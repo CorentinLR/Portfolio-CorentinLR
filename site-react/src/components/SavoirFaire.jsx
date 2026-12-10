@@ -105,18 +105,6 @@ function SavoirFaire() {
 
     return (
         <div className="container-fluid" id="savoir_faire">
-            <div className="section-header">
-                <div className="section-tag">
-                    <span className="section-tag-num">03</span>
-                    <span className="section-tag-sep">//</span>
-                    <span className="section-tag-name">TECHNIQUE</span>
-                </div>
-                <h1 className="section-main-title" id="titre_savoir_faire">COMPÉTENCES</h1>
-                <p className="section-description">
-                    Mes outils du quotidien pour concevoir, monter et développer.
-                </p>
-            </div>
-
             {/* Filtres dans une pilule, comme la barre de navigation */}
             <div className="tools-tabs" role="tablist" aria-label="Filtrer les compétences par domaine">
                 {DOMAINS.map((d) => {

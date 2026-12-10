@@ -1,298 +1,266 @@
 /* ============================================================
-   PARCOURS (frise) · EXPÉRIENCES · CONTACT · COMPÉTENCES · RÉALISATIONS
+   PARCOURS (panneau « formation ») · EXPÉRIENCES · CONTACT · COMPÉTENCES · RÉALISATIONS
    ============================================================ */
 
-/* ---------- PARCOURS : FRISE CENTRALE ALTERNÉE ---------- */
-.journey {
-    --spine-x: 50%;
+/* ---------- PARCOURS : PANNEAU « FORMATION » ÉPINGLÉ (mot géant + cartes qui traversent) ---------- */
+/* Grande zone de défilement : le panneau reste collé en haut pendant qu'on la parcourt */
+.edu-scroll {
     position: relative;
-    max-width: 1100px;
-    margin: 60px auto 0;
-    padding: 20px 0;
+    height: 300vh;
+    margin-top: 0;
 }
 
-/* Ligne centrale : fine trace + remplissage qui suit le défilement */
-.journey-spine {
-    position: absolute;
+/* Pas de fond ni de bord : le panneau se fond dans le bleu ciel du site.
+   Il prend toute la largeur de l'écran pour que les cartes entrent et sortent par les bords. */
+.edu {
+    position: sticky;
     top: 0;
-    bottom: 0;
-    left: var(--spine-x);
-    width: 2px;
-    transform: translateX(-50%);
-    background: var(--border-light);
-    border-radius: 2px;
+    width: 100vw;
+    height: 100vh;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    background: transparent;
+    text-align: left;
 }
 
-.journey-spine-fill {
-    position: absolute;
-    inset: 0;
-    transform-origin: top;
-    border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent) 0%, var(--accent) 70%, rgba(59, 130, 246, 0) 100%);
-    box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
-}
-
-.journey-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 70px;
-}
-
-.journey-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 220px;
-}
-
-.journey-item.is-left {
-    justify-content: flex-start;
-}
-
-.journey-item.is-right {
-    justify-content: flex-end;
-}
-
-/* Point lumineux sur la ligne */
-.journey-dot {
+/* Le mot géant : lettres bleu nuit qui s'allument en bleu vif quand la vague passe */
+.edu-word {
     position: absolute;
     top: 50%;
-    left: var(--spine-x);
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--accent);
-    border: 3px solid var(--bg-body);
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 0 18px rgba(59, 130, 246, 0.7);
-    z-index: 2;
-}
-
-.journey-item.is-current .journey-dot {
-    animation: journeyPulse 2s ease-in-out infinite;
-}
-
-@keyframes journeyPulse {
-    0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 0 18px rgba(59, 130, 246, 0.7); }
-    50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.08), 0 0 26px rgba(59, 130, 246, 0.9); }
-}
-
-/* Grande année très discrète, du côté opposé à la carte */
-.journey-year {
-    position: absolute;
-    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
     transform: translateY(-50%);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(5rem, 13vw, 10.5rem);
+    font-size: clamp(6rem, 21vw, 19rem);
     line-height: 1;
-    letter-spacing: -2px;
-    color: var(--text-main);
-    opacity: 0.06;
+    letter-spacing: -0.02em;
     pointer-events: none;
     user-select: none;
 }
 
-.journey-item.is-left .journey-year {
-    left: calc(var(--spine-x) + 60px);
+.edu-letter-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.04em 0 0.08em;
 }
 
-.journey-item.is-right .journey-year {
-    right: calc(100% - var(--spine-x) + 60px);
-}
-
-/* Carte */
-.journey-card {
+.edu-letter {
     position: relative;
-    width: calc(50% - 60px);
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    padding: 24px 26px;
-    box-shadow: 0 14px 40px rgba(20, 48, 104, 0.07);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: inline-block;
+    color: rgba(20, 48, 104, 0.07);
+    will-change: transform;
 }
 
-.journey-item.is-left .journey-card {
-    text-align: right;
+.edu-letter-fill {
+    position: absolute;
+    inset: 0;
+    color: var(--accent);
 }
 
-.journey-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.14);
-}
-
-.journey-item.is-current .journey-card {
-    border-color: rgba(59, 130, 246, 0.45);
-    background:
-        radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.08), transparent 55%),
-        var(--bg-card);
-}
-
-.journey-meta {
+/* Les cartes, alignées sur une piste horizontale qui traverse le panneau */
+.edu-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-}
-
-.journey-item.is-left .journey-meta {
-    flex-direction: row-reverse;
-}
-
-.journey-icon {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 0.85rem;
-    color: var(--accent);
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-}
-
-.journey-title {
-    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-    line-height: 1.05;
-    margin: 0 0 6px;
-}
-
-.journey-role {
-    margin: 0 0 10px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--text-main);
-}
-
-.journey-desc {
+    gap: 7vw;
+    width: max-content;
     margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--text-muted);
+    padding: 0;
+    list-style: none;
+    will-change: transform;
 }
 
-.journey-progress {
+.edu-card {
+    width: min(440px, 78vw);
+    padding: 28px 30px 26px;
+    border-radius: 18px;
+    background: rgba(22, 46, 98, 0.95);
+    border: 1px solid rgba(147, 197, 253, 0.12);
+    box-shadow: 0 24px 50px rgba(5, 15, 40, 0.35);
+    color: #dbeafe;
+}
+
+/* Hauteurs en quinconce, comme les « Rule N° » */
+.edu-card-1 {
+    align-self: flex-start;
+    margin-top: 15vh;
+}
+
+.edu-card-2 {
+    align-self: flex-end;
+    margin-bottom: 7vh;
+}
+
+.edu-card-3 {
+    align-self: center;
+}
+
+.edu-kicker {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 16px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #bfdbfe;
 }
 
-.journey-live {
+.edu-kicker-dot {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(96, 165, 250, 0.55);
+    background: radial-gradient(circle, #60a5fa 0 2.5px, transparent 3px);
+}
+
+.edu-live {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #047857;
-    background: rgba(16, 185, 129, 0.1);
+    margin-left: auto;
     padding: 3px 10px;
     border-radius: 50px;
+    font-size: 0.66rem;
+    letter-spacing: 0.8px;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
-.journey-live-dot {
-    width: 7px;
-    height: 7px;
+.edu-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #10b981;
-    animation: journeyLive 1.8s ease-in-out infinite;
+    background: #22c55e;
+    animation: eduLive 2s ease-out infinite;
 }
 
-@keyframes journeyLive {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-    50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+@keyframes eduLive {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
 }
 
-.journey-progress-bar {
+.edu-title {
+    margin: 14px 0 4px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2.3rem, 3.4vw, 3.3rem);
+    line-height: 1;
+    color: #fff;
+}
+
+.edu-role {
+    margin: 0 0 22px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #60a5fa;
+}
+
+.edu-desc {
+    margin: 0 0 14px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+.edu-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(219, 234, 254, 0.65);
+}
+
+.edu-meta i {
+    color: #60a5fa;
+}
+
+.edu-meta-sep {
+    margin: 0 4px;
+}
+
+.edu-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.edu-progress-bar {
     flex: 1;
-    height: 8px;
-    background: #e8effa;
-    border-radius: 8px;
+    height: 6px;
     overflow: hidden;
+    border-radius: 6px;
+    background: rgba(147, 197, 253, 0.15);
 }
 
-.journey-progress-bar span {
+.edu-progress-bar span {
     display: block;
     height: 100%;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #60a5fa, var(--accent));
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), #93c5fd);
 }
 
-.journey-progress-label {
-    font-size: 0.75rem;
+.edu-progress-label {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
     font-weight: 700;
-    color: var(--text-main);
-    white-space: nowrap;
+    letter-spacing: 0.5px;
+    color: #fff;
 }
 
-/* Mobile : la ligne passe à gauche, toutes les cartes à droite, pas de grandes années */
 @media (max-width: 768px) {
-    .journey {
-        --spine-x: 14px;
-        margin-top: 30px;
-        padding: 6px 0;
+    .edu-scroll {
+        height: 280vh;
     }
 
-    .journey-list {
-        gap: 22px;
+    .edu {
+        height: 100svh;
     }
 
-    .journey-item,
-    .journey-item.is-left,
-    .journey-item.is-right {
-        justify-content: flex-end;
-        min-height: 0;
+    .edu-word {
+        font-size: 19vw;
     }
 
-    .journey-year {
-        display: none;
+    .edu-track {
+        gap: 10vw;
     }
 
-    .journey-dot {
-        top: 28px;
-        width: 14px;
-        height: 14px;
+    .edu-card {
+        padding: 22px 20px 20px;
+        border-radius: 16px;
     }
 
-    .journey-card,
-    .journey-item.is-left .journey-card {
-        width: calc(100% - 38px);
-        text-align: left;
-        padding: 18px 18px;
+    .edu-card-1 {
+        margin-top: 12vh;
     }
 
-    .journey-item.is-left .journey-meta {
-        flex-direction: row;
+    .edu-card-2 {
+        margin-bottom: 6vh;
     }
 
-    .journey-meta {
-        font-size: 0.66rem;
+    .edu-title {
+        font-size: 2.2rem;
     }
 
-    .journey-icon {
-        width: 30px;
-        height: 30px;
-    }
-
-    .journey-desc {
-        font-size: 0.88rem;
+    .edu-desc {
+        font-size: 0.92rem;
     }
 }
 
@@ -335,7 +303,7 @@
     position: relative;
 }
 
-/* Grande année très pâle en fond, comme dans le Parcours */
+/* Grande année très pâle en fond */
 .job-year {
     position: absolute;
     top: 50%;
@@ -2443,5 +2411,38 @@ textarea.cform-input {
     .bio-copy p {
         font-size: 0.93rem;
         line-height: 1.65;
+    }
+}
+
+/* ---------- LIGNE QUI SERPENTE LE LONG DU PORTFOLIO ---------- */
+.home-flow {
+    position: relative;
+}
+
+/* z-index négatif sans contexte d'empilement : la ligne passe sous tout le contenu */
+.scroll-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden; /* rien ne dépasse du bas de la page */
+    pointer-events: none;
+}
+
+.scroll-line-path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.35;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .scroll-line-path {
+        stroke-width: 5;
     }
 }

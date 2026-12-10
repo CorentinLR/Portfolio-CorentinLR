@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Navigation from './components/Navigation';
 import IntroLoader from './components/IntroLoader';
 import MiniBio from './components/MiniBio';
@@ -7,12 +7,14 @@ import SavoirFaire from './components/SavoirFaire';
 import Projets from './components/Projets';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
+import ScrollLine from './components/ScrollLine';
 
 function Home() {
     const [introVisible, setIntroVisible] = useState(() => {
         return sessionStorage.getItem('introSeen') !== 'true';
     });
     const [isBtnVisible, setIsBtnVisible] = useState(false);
+    const flowRef = useRef(null);
 
     // Handle Scroll to Top Click: scrolls back to Mini-Bio section
     const handleScrollToTop = () => {
@@ -70,6 +72,10 @@ function Home() {
             {introVisible && <IntroLoader onDone={handleIntroDone} />}
 
             <Navigation />
+
+            {/* Toutes les sections, avec la ligne qui serpente derrière */}
+            <div className="home-flow" ref={flowRef}>
+            <ScrollLine containerRef={flowRef} />
             <MiniBio />
 
             {/* Reordered to match index_test.html order: Projets, SavoirFaire, Parcours, Experience, Contact */}
@@ -81,6 +87,7 @@ function Home() {
             <Parcours />
             <Experience />
             <Contact />
+            </div>
 
             {/* Bouton pour remonter à la section Mini-Bio */}
             <button

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 
 // Progression du BUT MMI (septembre 2024 → juin 2027), calculée à partir de la date du jour
 const MMI_START = new Date(2024, 8, 1);
@@ -10,57 +10,101 @@ const mmiProgress = Math.min(
 );
 const mmiYear = Math.min(3, Math.max(1, Math.ceil(mmiProgress / (100 / 3))));
 
-// Du plus récent au plus ancien, comme une frise qu'on remonte
+// Dans l'ordre chronologique : N°1 = la plus ancienne
 const STEPS = [
     {
-        year: '2027',
-        dates: 'Sept. 2024 → Juin 2027',
-        place: 'Lannion',
-        icon: 'fa-photo-film',
-        title: 'BUT MMI',
-        role: "Métiers du Multimédia et de l'Internet",
-        desc: 'Audiovisuel, design graphique et développement web au même endroit.',
-        current: true,
-    },
-    {
-        year: '2024',
-        dates: 'Sept. 2023 → Juin 2024',
-        place: 'Lannion',
-        icon: 'fa-network-wired',
-        title: 'BUT R&T',
-        role: 'Réseaux & Télécoms — 1re année validée',
-        desc: 'Bases solides en réseaux et systèmes avant ma réorientation vers le multimédia.',
-    },
-    {
-        year: '2023',
         dates: 'Juin 2023',
         place: 'Saint-Brieuc',
-        icon: 'fa-microchip',
         title: 'Bac STI2D',
         role: 'Option SIN — Lycée Chaptal',
         desc: 'Ma première vraie découverte de la programmation et du numérique.',
     },
+    {
+        dates: 'Sept. 2023 → Juin 2024',
+        place: 'Lannion',
+        title: 'BUT R&T',
+        role: 'Réseaux & Télécoms — 1re année validée',
+        desc: 'Des bases solides en réseaux et systèmes avant ma réorientation vers le multimédia.',
+    },
+    {
+        dates: 'Sept. 2024 → Juin 2027',
+        place: 'Lannion',
+        title: 'BUT MMI',
+        role: "Métiers du Multimédia et de l'Internet",
+        desc: 'Audiovisuel, design graphique et développement web réunis dans une même formation.',
+        current: true,
+    },
 ];
 
+const WORD = 'formation';
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+// Une lettre du mot géant : elle monte du bas pendant que le bloc arrive à l'écran,
+// puis s'allume en bleu quand la vague passe
+function Letter({ char, index, progress, enter }) {
+    const n = WORD.length;
+
+    const y = useTransform(enter, (e) => {
+        const inT = clamp01((e - index * 0.04) / 0.6);
+        const ease = 1 - Math.pow(1 - inT, 3);
+        return `${(1 - ease) * 110}%`;
+    });
+
+    // La vague de couleur traverse le mot de droite à gauche
+    const glow = useTransform(progress, (p) => {
+        const t = clamp01((p - 0.02) / 0.9);
+        const center = n + 1.5 - t * (n + 4);
+        return clamp01(1 - Math.abs(center - index) / 2.4);
+    });
+
+    return (
+        <span className="edu-letter-mask">
+            <motion.span className="edu-letter" style={{ y }}>
+                {char}
+                <motion.span className="edu-letter-fill" style={{ opacity: glow }} aria-hidden="true">
+                    {char}
+                </motion.span>
+            </motion.span>
+        </span>
+    );
+}
+
 function Parcours() {
-    const timelineRef = useRef(null);
+    const scrollRef = useRef(null);
+    const panelRef = useRef(null);
+    const trackRef = useRef(null);
 
-    // La ligne centrale se remplit au fil du défilement : vide quand le haut de la frise
-    // arrive aux 3/4 de l'écran, pleine quand son bas atteint 60 % de l'écran.
-    // Mesuré à chaque défilement (le hero qui se replie décale toute la page).
     const progress = useMotionValue(0);
-    const fill = useSpring(progress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+    const enter = useMotionValue(0);
+    const trackX = useMotionValue(0);
 
+    // Le panneau reste épinglé pendant qu'on fait défiler la grande zone qui le contient :
+    // la progression (0 → 1) pilote le mot et le passage des cartes.
     useEffect(() => {
         let raf = 0;
         const measure = () => {
             raf = 0;
-            const el = timelineRef.current;
-            if (!el) return;
-            const { top, height } = el.getBoundingClientRect();
+            const wrap = scrollRef.current;
+            const panel = panelRef.current;
+            const track = trackRef.current;
+            if (!wrap || !panel || !track) return;
+
+            const { top, height } = wrap.getBoundingClientRect();
+            const distance = height - window.innerHeight;
+            const p = distance > 0 ? clamp01(-top / distance) : 0;
+            progress.set(p);
+
+            // Les lettres montent pendant que le bloc arrive à l'écran (pas de panneau vide au début)
             const vh = window.innerHeight;
-            const p = (vh * 0.75 - top) / (height + vh * 0.15);
-            progress.set(Math.min(1, Math.max(0, p)));
+            enter.set(clamp01((vh * 0.85 - top) / (vh * 0.7)));
+
+            // Les cartes défilent de droite à gauche : la première est déjà à l'écran quand le bloc
+            // se fige, la dernière y est encore quand il repart (pas de panneau vide à la fin)
+            const panelW = panel.clientWidth;
+            const trackW = track.scrollWidth;
+            const startX = panelW * 0.55;
+            const endX = panelW * 0.45 - trackW;
+            trackX.set(startX + p * (endX - startX));
         };
         const onScroll = () => {
             if (!raf) raf = requestAnimationFrame(measure);
@@ -73,77 +117,57 @@ function Parcours() {
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
         };
-    }, [progress]);
+    }, [progress, enter, trackX]);
 
     return (
         <div className="container-fluid mt-3" id="parcours">
-            <div className="section-header">
-                <div className="section-tag">
-                    <span className="section-tag-num">04</span>
-                    <span className="section-tag-sep">//</span>
-                    <span className="section-tag-name">PARCOURS ACADÉMIQUE</span>
-                </div>
-                <h1 className="section-main-title" id="titre_parcours">PARCOURS</h1>
-                <p className="section-description">
-                    De la technique au créatif, chaque étape m'a rapproché de l'image.
-                </p>
-            </div>
+            <div className="edu-scroll" ref={scrollRef}>
+                <div className="edu" ref={panelRef}>
+                    {/* Le mot géant, derrière les cartes */}
+                    <div className="edu-word" aria-hidden="true">
+                        {WORD.split('').map((char, i) => (
+                            <Letter key={i} char={char} index={i} progress={progress} enter={enter} />
+                        ))}
+                    </div>
 
-            <div className="journey" ref={timelineRef}>
-                <div className="journey-spine" aria-hidden="true">
-                    <motion.div className="journey-spine-fill" style={{ scaleY: fill }} />
-                </div>
+                    {/* Les cartes qui traversent l'écran */}
+                    <motion.ol className="edu-track" ref={trackRef} style={{ x: trackX }}>
+                        {STEPS.map((step, index) => (
+                            <li
+                                key={step.title}
+                                className={`edu-card edu-card-${index + 1} ${step.current ? 'is-current' : ''}`}
+                            >
+                                <div className="edu-kicker">
+                                    <span className="edu-kicker-dot" aria-hidden="true"></span>
+                                    Formation N°{index + 1}
+                                    {step.current && <span className="edu-live">En cours</span>}
+                                </div>
 
-                <ol className="journey-list">
-                    {STEPS.map((step, index) => {
-                        const side = index % 2 === 0 ? 'left' : 'right';
-                        return (
-                            <li key={step.title} className={`journey-item is-${side} ${step.current ? 'is-current' : ''}`}>
-                                <span className="journey-year" aria-hidden="true">{step.year}</span>
-                                <span className="journey-dot" aria-hidden="true"></span>
+                                <h3 className="edu-title">{step.title}</h3>
+                                <p className="edu-role">{step.role}</p>
 
-                                <motion.article
-                                    className="journey-card"
-                                    initial={{ opacity: 0, x: side === 'left' ? -40 : 40 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true, amount: 0.4 }}
-                                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                                >
-                                    <div className="journey-meta">
-                                        <span>
-                                            {step.dates} · {step.place}
-                                        </span>
-                                        <span className="journey-icon">
-                                            <i className={`fa-solid ${step.icon}`}></i>
-                                        </span>
-                                    </div>
+                                <p className="edu-desc">{step.desc}</p>
 
-                                    <h3 className="journey-title">{step.title}</h3>
-                                    <p className="journey-role">{step.role}</p>
-                                    <p className="journey-desc">{step.desc}</p>
+                                <p className="edu-meta">
+                                    <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                                    {step.dates}
+                                    <span className="edu-meta-sep">·</span>
+                                    <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    {step.place}
+                                </p>
 
-                                    {step.current && (
-                                        <div className="journey-progress" aria-label={`Année ${mmiYear} sur 3`}>
-                                            <span className="journey-live">
-                                                <span className="journey-live-dot"></span>
-                                                En cours
-                                            </span>
-                                            <div className="journey-progress-bar">
-                                                <motion.span
-                                                    initial={{ width: 0 }}
-                                                    whileInView={{ width: `${mmiProgress}%` }}
-                                                    viewport={{ once: true }}
-                                                    transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
-                                                />
-                                            </div>
-                                            <span className="journey-progress-label">Année {mmiYear}/3</span>
+                                {step.current && (
+                                    <div className="edu-progress" aria-label={`Année ${mmiYear} sur 3`}>
+                                        <div className="edu-progress-bar">
+                                            <span style={{ width: `${mmiProgress}%` }} />
                                         </div>
-                                    )}
-                                </motion.article>
+                                        <span className="edu-progress-label">Année {mmiYear}/3</span>
+                                    </div>
+                                )}
                             </li>
-                        );
-                    })}
-                </ol>
+                        ))}
+                    </motion.ol>
+                </div>
             </div>
         </div>
     );

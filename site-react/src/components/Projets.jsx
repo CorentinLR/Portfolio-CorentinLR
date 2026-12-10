@@ -199,18 +199,6 @@ function Projets() {
     return (
         <>
             <div className="container-fluid" id="projets_experiences">
-                <div className="section-header">
-                    <div className="section-tag">
-                        <span className="section-tag-num">02</span>
-                        <span className="section-tag-sep">//</span>
-                        <span className="section-tag-name">TRAVAUX SÉLECTIONNÉS</span>
-                    </div>
-                    <h1 className="section-main-title" id="titre_projets">MES RÉALISATIONS</h1>
-                    <p className="section-description">
-                        Une sélection de projets entre image, print et digital.
-                    </p>
-                </div>
-
                 {/* Bandeau défilant des disciplines */}
                 <Marquee words={MARQUEE} />
 

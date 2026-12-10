@@ -50,18 +50,6 @@ const EXPERIENCES = [
 function Experience() {
     return (
         <div className="container_experience" id="experiences">
-            <div className="section-header">
-                <div className="section-tag">
-                    <span className="section-tag-num">05</span>
-                    <span className="section-tag-sep">//</span>
-                    <span className="section-tag-name">MONDE DU TRAVAIL</span>
-                </div>
-                <h1 className="section-main-title" id="titre_experiences">EXPÉRIENCES PROFESSIONNELLES</h1>
-                <p className="section-description">
-                    Des missions concrètes qui ont forgé mon autonomie et ma rigueur.
-                </p>
-            </div>
-
             <ol className="jobs">
                 {EXPERIENCES.map((exp, index) => (
                     <motion.li
