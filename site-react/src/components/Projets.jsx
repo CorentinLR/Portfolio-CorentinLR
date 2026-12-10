@@ -1,23 +1,25 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Marquee from './Marquee';
 
 const BASE = import.meta.env.BASE_URL;
 
 /*
- * Sélection affichée sur l'accueil. Les ids card_film / card_arches sont visés par les liens du hero.
- * preview : ce qui s'affiche en grand sous la souris
- *   - { type: 'image', src, ratio }  → affiche, visuel… (ratio = largeur / hauteur)
- *   - { type: 'site', src }          → page d'accueil du site, affichée en direct
+ * Sélection affichée sur l'accueil, en deux colonnes décalées : chaque visuel est révélé par un
+ * cercle qui s'ouvre quand il arrive à l'écran, puis son titre monte lettre par lettre en dessous.
+ * ratio : format du cadre (largeur / hauteur) · size : largeur dans sa colonne
  * boost : éclaircit les visuels qui n'existent qu'en version assombrie
  */
 const PROJECTS = [
     {
         id: 'card_film',
         modalId: '#modalFilm',
-        thumb: 'image/la_derniere_presence-modified.webp',
-        preview: { type: 'image', src: 'image/la_derniere_presence-modified.webp', ratio: 862 / 484, boost: true },
+        img: 'image/la_derniere_presence-modified.webp',
+        boost: true,
+        ratio: '4 / 3',
+        size: 'lg',
         title: 'La Dernière Présence',
         category: 'Audiovisuel',
         roles: ['Réalisation', 'Tournage', 'Montage'],
@@ -25,8 +27,9 @@ const PROJECTS = [
     {
         id: 'card_begreen',
         modalId: '#modalBeGreen',
-        thumb: 'image/affiche_ODD15-modified.webp',
-        preview: { type: 'image', src: 'image/affiche_ODD15.webp', ratio: 1838 / 2600 },
+        img: 'image/affiche_ODD15.webp',
+        ratio: '4 / 5',
+        size: 'md',
         title: 'Be Green',
         category: 'Gestion de projet',
         roles: ['Direction artistique', 'Agile'],
@@ -34,8 +37,10 @@ const PROJECTS = [
     {
         id: 'card_arches',
         modalId: '#modalArches',
-        thumb: 'image/Arches-modified.webp',
-        preview: { type: 'image', src: 'image/Arches-modified.webp', ratio: 1, boost: true },
+        img: 'image/Arches-modified.webp',
+        boost: true,
+        ratio: '1 / 1',
+        size: 'md',
         title: 'Arches Papers',
         category: 'Communication',
         roles: ['Audit', 'Stratégie de marque'],
@@ -43,8 +48,9 @@ const PROJECTS = [
     {
         id: 'card_festival',
         href: 'image/Affiche_SAE103.webp',
-        thumb: 'image/Affiche_SAE103_mod_thumb.webp',
-        preview: { type: 'image', src: 'image/Affiche_SAE103.webp', ratio: 1838 / 2600 },
+        img: 'image/Affiche_SAE103.webp',
+        ratio: '4 / 5',
+        size: 'lg',
         title: "A l'West Fest",
         category: 'Graphisme',
         roles: ['Affiche', 'Typographie'],
@@ -52,8 +58,10 @@ const PROJECTS = [
     {
         id: 'card_pokemon',
         href: 'projects/pokemon/index.html',
-        thumb: 'image/site_pokemon_accueil-modified.webp',
-        preview: { type: 'site', src: 'projects/pokemon/index.html' },
+        img: 'image/site_pokemon_accueil-modified.webp',
+        boost: true,
+        ratio: '4 / 3',
+        size: 'lg',
         title: 'Pokédex',
         category: 'Développement web',
         roles: ['JavaScript', 'API'],
@@ -62,139 +70,186 @@ const PROJECTS = [
 
 const MARQUEE = ['Audiovisuel', 'Graphisme', 'Communication', 'Web', 'Direction artistique', 'Montage'];
 
-// Taille de l'aperçu flottant : les affiches sont hautes, les visuels paysage sont larges
-const previewSize = ({ type, ratio }) => {
-    if (type === 'site') return { w: 480, h: 300 };
-    if (ratio < 1) return { w: 300, h: Math.round(300 / ratio) };
-    if (ratio === 1) return { w: 340, h: 340 };
-    return { w: 460, h: Math.round(460 / ratio) };
-};
+const EASE = [0.22, 1, 0.36, 1];
+const DURATION = 800; // durée de la révélation d'une image (ms)
 
-function Projets() {
-    const [active, setActive] = useState(-1);
-    const [enabled, setEnabled] = useState(false); // souris disponible
-    const [warm, setWarm] = useState(false); // visuels HD chargés quand la liste approche de l'écran
-    const [siteLoaded, setSiteLoaded] = useState(false); // l'aperçu du site n'est chargé qu'au premier survol
-    const listRef = useRef(null);
-    const floatRef = useRef(null);
-    const [placed, setPlaced] = useState(false); // l'aperçu a déjà reçu une position de souris
+// Petit générateur pseudo-aléatoire : chaque image garde la même forme de coulée
+function rng(seed) {
+    let a = seed;
+    return () => {
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
 
+
+/*
+ * Rideau qui recouvre l'image puis glisse vers le bas pour la révéler (comme une coulée).
+ * Coordonnées en % de la hauteur de l'image : le rideau fait 140 % de haut.
+ *   - en haut, une bande bleue (couleur de la ligne) au bord en gouttes irrégulières ;
+ *   - dessous, la couleur du fond de page, qui cache l'image.
+ * La forme est fixe : seul un déplacement est animé (géré par la carte graphique, très fluide).
+ */
+function curtainPaths(seed) {
+    const rand = rng(seed);
+    const n = 9;
+    const edge = (base, amp) => Array.from({ length: n }, (_, i) => [(i / (n - 1)) * 100, base + rand() * amp]);
+    const smooth = (pts) => {
+        let d = '';
+        for (let i = 1; i < pts.length; i++) {
+            const [x0, y0] = pts[i - 1];
+            const [x1, y1] = pts[i];
+            const mx = (x1 - x0) / 2;
+            d += ` C${(x0 + mx).toFixed(2)} ${y0.toFixed(2)} ${(x1 - mx).toFixed(2)} ${y1.toFixed(2)} ${x1} ${y1.toFixed(2)}`;
+        }
+        return d;
+    };
+    // Haut du rideau = bas de l'image déjà révélée : les gouttes sont les creux de ce bord
+    const pt = edge(4, 8); // bord de la bande bleue
+    const ct = edge(16, 12); // bord du fond qui cache l'image
+    const reverse = (pts) => [...pts].reverse();
+    const paint = `M0 ${pt[0][1].toFixed(2)}${smooth(pt)} L100 ${ct[n - 1][1].toFixed(2)}${smooth(reverse(ct))} Z`;
+    const cover = `M0 ${ct[0][1].toFixed(2)}${smooth(ct)} L100 140 L0 140 Z`;
+    return { paint, cover };
+}
+
+function Work({ project, index, speed }) {
+    const ref = useRef(null);
+    const figRef = useRef(null);
+    const curtainRef = useRef(null);
+    const imgRef = useRef(null);
+    const reduce = useReducedMotion();
+    // Le titre apparaît quand l'image est presque entièrement révélée
+    const [shown, setShown] = useState(false);
+
+    const shapes = useMemo(() => curtainPaths(index * 977 + 13), [index]);
+
+    // Quand la pointe de la ligne (aux 2/3 de l'écran) atteint le haut de l'image, le rideau
+    // glisse une seule fois jusqu'au bout, puis l'image reste affichée.
+    // IntersectionObserver : pas de calcul à chaque défilement ; animations natives (Web Animations),
+    // jouées par la carte graphique même si la page est occupée.
     useEffect(() => {
-        const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const update = () => setEnabled(mq.matches);
-        update();
-        mq.addEventListener('change', update);
-        return () => mq.removeEventListener('change', update);
-    }, []);
-
-    // Précharge les visuels HD quand la liste arrive près de l'écran (pas au chargement de la page)
-    useEffect(() => {
-        const list = listRef.current;
-        if (!enabled || !list || warm) return;
+        const fig = figRef.current;
+        const curtain = curtainRef.current;
+        const img = imgRef.current;
+        if (!fig || !curtain) return undefined;
+        let timer = 0;
+        const reveal = () => {
+            fig.classList.add('is-revealed');
+            if (reduce) {
+                curtain.style.transform = 'translateY(92%)';
+                setShown(true);
+                return;
+            }
+            const opts = { duration: DURATION, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' };
+            curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(92%)' }], opts);
+            img?.animate([{ transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { ...opts, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            timer = window.setTimeout(() => setShown(true), DURATION * 0.5);
+        };
         const io = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    setWarm(true);
+                // Déclenché quand le haut de l'image passe la ligne des 2/3 de l'écran (ou est déjà au-dessus)
+                if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
                     io.disconnect();
+                    reveal();
                 }
             },
-            { rootMargin: '400px 0px' }
+            { rootMargin: '0px 0px -34% 0px' }
         );
-        io.observe(list);
-        return () => io.disconnect();
-    }, [enabled, warm]);
-
-    // L'aperçu suit la souris avec un peu d'inertie et s'incline selon la vitesse
-    useEffect(() => {
-        const list = listRef.current;
-        const float = floatRef.current;
-        if (!enabled || !list || !float) return;
-
-        const target = { x: 0, y: 0 };
-        const pos = { x: 0, y: 0 };
-        let raf = 0;
-        let running = false;
-
-        const tick = () => {
-            const dx = target.x - pos.x;
-            pos.x += dx * 0.16;
-            pos.y += (target.y - pos.y) * 0.16;
-            const tilt = Math.max(-12, Math.min(12, dx * 0.08));
-
-            // L'aperçu se place À CÔTÉ de la souris (jamais dessous) pour qu'on la voie toujours :
-            // à droite par défaut, à gauche si on est trop près du bord droit de l'écran.
-            const w = float.offsetWidth;
-            const h = float.offsetHeight;
-            const gap = 28;
-            let x = pos.x + gap;
-            if (x + w > window.innerWidth - 12) x = pos.x - gap - w;
-            const y = Math.max(12, Math.min(window.innerHeight - h - 12, pos.y - h / 2));
-            float.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
-            if (Math.abs(dx) > 0.3 || Math.abs(target.y - pos.y) > 0.3) {
-                raf = requestAnimationFrame(tick);
-            } else {
-                running = false;
-            }
-        };
-
-        // Dernière position connue de la souris (toute la page)
-        let last = null;
-        const track = (e) => {
-            if (e.pointerType === 'mouse') last = { x: e.clientX, y: e.clientY };
-        };
-
-        const move = (e) => {
-            if (e.pointerType !== 'mouse') return;
-            // On ne réagit qu'à un VRAI mouvement de souris : faire défiler la page (molette, pavé
-            // tactile) sous une souris immobile ne doit pas ouvrir l'aperçu.
-            const moved = last
-                ? e.clientX !== last.x || e.clientY !== last.y
-                : e.movementX !== 0 || e.movementY !== 0;
-            if (!moved) return;
-
-            const row = e.target.closest('.works-row');
-            const index = row ? [...list.querySelectorAll('.works-row')].indexOf(row) : -1;
-            if (index < 0) return;
-            setActive(index);
-            if (PROJECTS[index].preview.type === 'site') setSiteLoaded(true);
-
-            target.x = e.clientX;
-            target.y = e.clientY;
-            setPlaced(true);
-            if (!float.classList.contains('is-visible')) {
-                // Première apparition : on part directement de la souris
-                pos.x = target.x;
-                pos.y = target.y;
-            }
-            if (!running) {
-                running = true;
-                raf = requestAnimationFrame(tick);
-            }
-        };
-        const leave = () => setActive(-1);
-        // Pendant un défilement, l'aperçu se cache ; il revient dès que la souris bouge
-        const onScroll = () => setActive(-1);
-
-        list.addEventListener('pointermove', move);
-        list.addEventListener('pointerleave', leave);
-        window.addEventListener('pointermove', track, { passive: true });
-        window.addEventListener('scroll', onScroll, { passive: true });
+        io.observe(fig);
         return () => {
-            cancelAnimationFrame(raf);
-            list.removeEventListener('pointermove', move);
-            list.removeEventListener('pointerleave', leave);
-            window.removeEventListener('pointermove', track);
-            window.removeEventListener('scroll', onScroll);
+            io.disconnect();
+            window.clearTimeout(timer);
         };
-    }, [enabled]);
+    }, [reduce]);
 
-    const activate = (i) => {
-        setActive(i);
-        if (PROJECTS[i].preview.type === 'site') setSiteLoaded(true);
-    };
+    // Parallaxe : chaque colonne glisse à sa propre vitesse pendant le défilement
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+    const y = useTransform(scrollYProgress, [0, 1], [70 * speed, -70 * speed]);
 
-    const current = active >= 0 ? PROJECTS[active] : null;
-    const size = current ? previewSize(current.preview) : { w: 300, h: 300 };
+    const p = project;
+    const linkProps = p.modalId
+        ? { href: `#${p.id}`, 'data-bs-toggle': 'modal', 'data-bs-target': p.modalId, onClick: (e) => e.preventDefault() }
+        : { href: BASE + p.href, target: '_blank', rel: 'noopener noreferrer' };
+
+    return (
+        <motion.article
+            ref={ref}
+            className={`work work-${p.size}`}
+            style={reduce ? { order: index } : { y, order: index }}
+            initial="hidden"
+            animate={shown ? 'shown' : 'hidden'}
+        >
+            <a id={p.id} className="work-link" {...linkProps}>
+                <figure ref={figRef} className="work-figure" style={{ aspectRatio: p.ratio }} data-line-anchor>
+                    <img
+                        ref={imgRef}
+                        src={BASE + p.img}
+                        alt=""
+                        decoding="async"
+                        className={p.boost ? 'is-boosted' : ''}
+                    />
+                    {/* Rideau : bande bleue + fond de page, qui glisse vers le bas */}
+                    <svg ref={curtainRef} className="work-curtain" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+                        <path className="work-curtain-paint" d={shapes.paint} />
+                        <path className="work-curtain-cover" d={shapes.cover} />
+                    </svg>
+                    <span className="work-open" aria-hidden="true">
+                        <i className={`fa-solid ${p.modalId ? 'fa-plus' : 'fa-arrow-up-right-from-square'}`}></i>
+                    </span>
+                </figure>
+
+                <h3 className="work-title" aria-label={p.title}>
+                    <span className="work-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <motion.span
+                        className="work-title-text"
+                        aria-hidden="true"
+                        variants={{ shown: { transition: { staggerChildren: 0.018, delayChildren: 0.1 } } }}
+                    >
+                        {/* Mot par mot, pour qu'un titre ne se coupe jamais au milieu d'un mot */}
+                        {p.title.split(' ').map((word, w) => (
+                            <span className="work-word" key={w}>
+                                {[...word].map((ch, i) => (
+                                    <span className="work-char-mask" key={i}>
+                                        <motion.span
+                                            className="work-char"
+                                            variants={{
+                                                hidden: { y: '110%' },
+                                                shown: { y: '0%', transition: { duration: 0.7, ease: EASE } },
+                                            }}
+                                        >
+                                            {ch}
+                                        </motion.span>
+                                    </span>
+                                ))}
+                            </span>
+                        ))}
+                    </motion.span>
+                </h3>
+
+                <motion.p
+                    className="work-meta"
+                    variants={{
+                        hidden: { opacity: 0, y: 10 },
+                        shown: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.35, ease: EASE } },
+                    }}
+                >
+                    <span className="work-cat">{p.category}</span>
+                    {p.roles.map((r) => (
+                        <span key={r}> · {r}</span>
+                    ))}
+                </motion.p>
+            </a>
+        </motion.article>
+    );
+}
+
+function Projets() {
+    // Deux colonnes décalées : projets impairs à gauche, pairs à droite
+    const left = PROJECTS.map((p, i) => [p, i]).filter(([, i]) => i % 2 === 0);
+    const right = PROJECTS.map((p, i) => [p, i]).filter(([, i]) => i % 2 === 1);
 
     return (
         <>
@@ -202,54 +257,17 @@ function Projets() {
                 {/* Bandeau défilant des disciplines */}
                 <Marquee words={MARQUEE} />
 
-                <div className="works">
-                    <ol className={`works-list ${enabled ? 'has-preview' : ''}`} ref={listRef}>
-                        {PROJECTS.map((p, i) => {
-                            const linkProps = p.modalId
-                                ? { href: `#${p.id}`, 'data-bs-toggle': 'modal', 'data-bs-target': p.modalId }
-                                : { href: BASE + p.href, target: '_blank', rel: 'noopener noreferrer' };
-                            return (
-                                <li key={p.id}>
-                                    <a
-                                        id={p.id}
-                                        className={`works-row ${i === active ? 'is-active' : ''}`}
-                                        onFocus={() => activate(i)}
-                                        onBlur={() => setActive(-1)}
-                                        onClick={(e) => p.modalId && e.preventDefault()}
-                                        {...linkProps}
-                                    >
-                                        <span className="works-num">{String(i + 1).padStart(2, '0')}</span>
-
-                                        <img
-                                            className="works-thumb"
-                                            src={BASE + p.thumb}
-                                            alt=""
-                                            loading="lazy"
-                                            decoding="async"
-                                        />
-
-                                        <span className="works-text">
-                                            <span className="works-title">
-                                                <i className="fa-solid fa-arrow-right works-arrow" aria-hidden="true"></i>
-                                                {p.title}
-                                            </span>
-                                            <span className="works-meta">
-                                                <span className="works-cat">{p.category}</span>
-                                                {p.roles.map((r) => (
-                                                    <span key={r}> · {r}</span>
-                                                ))}
-                                            </span>
-                                        </span>
-
-                                        <i
-                                            className={`fa-solid ${p.modalId ? 'fa-plus' : 'fa-arrow-up-right-from-square'} works-open`}
-                                            aria-hidden="true"
-                                        ></i>
-                                    </a>
-                                </li>
-                            );
-                        })}
-                    </ol>
+                <div className="works-grid">
+                    <div className="works-col works-col-left">
+                        {left.map(([p, i]) => (
+                            <Work key={p.id} project={p} index={i} speed={0.6} />
+                        ))}
+                    </div>
+                    <div className="works-col works-col-right">
+                        {right.map(([p, i]) => (
+                            <Work key={p.id} project={p} index={i} speed={1.3} />
+                        ))}
+                    </div>
                 </div>
 
                 <div className="see-more-container">
@@ -259,52 +277,6 @@ function Projets() {
                     </Link>
                 </div>
             </div>
-
-            {/* Aperçu flottant sous la souris (ordinateur uniquement) */}
-            {enabled && createPortal(
-                <div
-                    ref={floatRef}
-                    className={`works-float ${current && placed ? 'is-visible' : ''}`}
-                    style={{ width: size.w, height: size.h }}
-                    aria-hidden="true"
-                >
-                    {PROJECTS.map((p, i) => {
-                        const on = i === active;
-                        if (p.preview.type === 'site') {
-                            return (
-                                <div key={p.id} className={`works-float-item works-float-site ${on ? 'is-active' : ''}`}>
-                                    <div className="works-float-bar">
-                                        <span></span><span></span><span></span>
-                                        <em>{p.title}</em>
-                                    </div>
-                                    {siteLoaded && (
-                                        <iframe
-                                            src={BASE + p.preview.src}
-                                            title={`Aperçu du site ${p.title}`}
-                                            tabIndex={-1}
-                                        />
-                                    )}
-                                </div>
-                            );
-                        }
-                        if (!warm && !on) return null;
-                        return (
-                            <img
-                                key={p.id}
-                                src={BASE + p.preview.src}
-                                alt=""
-                                decoding="async"
-                                className={`works-float-item ${on ? 'is-active' : ''} ${p.preview.boost ? 'is-boosted' : ''}`}
-                            />
-                        );
-                    })}
-                    <span className="works-float-label">
-                        {current?.modalId ? 'Voir le projet' : 'Ouvrir'}
-                        <i className="fa-solid fa-arrow-right"></i>
-                    </span>
-                </div>,
-                document.body
-            )}
 
             {createPortal(
                 <>

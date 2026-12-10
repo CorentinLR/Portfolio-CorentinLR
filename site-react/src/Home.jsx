@@ -5,7 +5,6 @@ import MiniBio from './components/MiniBio';
 import Parcours from './components/Parcours';
 import SavoirFaire from './components/SavoirFaire';
 import Projets from './components/Projets';
-import Experience from './components/Experience';
 import Contact from './components/Contact';
 import ScrollLine from './components/ScrollLine';
 
@@ -78,14 +77,13 @@ function Home() {
             <ScrollLine containerRef={flowRef} />
             <MiniBio />
 
-            {/* Reordered to match index_test.html order: Projets, SavoirFaire, Parcours, Experience, Contact */}
+            {/* Ordre : Projets, Compétences, Parcours, Contact */}
             <div id="projets_experiences">
                 <Projets />
             </div>
 
             <SavoirFaire />
             <Parcours />
-            <Experience />
             <Contact />
             </div>
 

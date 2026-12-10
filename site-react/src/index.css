@@ -127,7 +127,6 @@ a {
 #projets_experiences,
 #savoir_faire,
 #parcours,
-.container_experience,
 #contact {
     background-color: transparent !important;
     backdrop-filter: none;
@@ -1822,12 +1821,6 @@ a {
 
     /* --- Section Parcours --- */
     #parcours {
-        padding: 20px 4px;
-    }
-
-    /* --- Section Expériences --- */
-    #experiences,
-    .container_experience {
         padding: 20px 4px;
     }
 

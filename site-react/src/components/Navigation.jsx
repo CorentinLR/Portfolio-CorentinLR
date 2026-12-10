@@ -7,7 +7,6 @@ const sections = [
     { id: 'projets_experiences', label: 'Réalisations', icon: 'fa-folder-open' },
     { id: 'savoir_faire', label: 'Compétences', icon: 'fa-sliders' },
     { id: 'parcours', label: 'Parcours', icon: 'fa-graduation-cap' },
-    { id: 'experiences', label: 'Expériences', icon: 'fa-briefcase' },
     { id: 'contact', label: 'Contact', icon: 'fa-paper-plane' },
 ];
 
@@ -17,7 +16,6 @@ const desktopLinks = [
     { id: 'projets_experiences', label: 'Réalisations' },
     { id: 'savoir_faire', label: 'Compétences' },
     { id: 'parcours', label: 'Parcours' },
-    { id: 'experiences', label: 'Expériences' },
 ];
 
 function Navigation() {
