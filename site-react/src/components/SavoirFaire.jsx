@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { allProjects } from './AllProjects';
+import { allProjects } from '../data/allProjects';
 
 const IMG = import.meta.env.BASE_URL + 'image/';
 const EASE = [0.22, 1, 0.36, 1];
