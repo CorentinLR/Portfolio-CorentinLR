@@ -934,6 +934,12 @@ textarea.cform-input {
     margin-bottom: 34px;
 }
 
+/* Variante avec un filet dessous (section Réalisations, sans liste juste après) */
+.sk-head.is-ruled {
+    padding-bottom: 34px;
+    border-bottom: 1px solid rgba(20, 48, 104, 0.16);
+}
+
 .sk-title {
     margin: 0;
     font-family: var(--font-heading);

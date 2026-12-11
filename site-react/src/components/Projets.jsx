@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import Marquee from './Marquee';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -67,8 +66,6 @@ const PROJECTS = [
         roles: ['Rédaction', 'Prospective'],
     },
 ];
-
-const MARQUEE = ['Audiovisuel', 'Graphisme', 'Communication', 'Web', 'Direction artistique', 'Montage'];
 
 const EASE = [0.22, 1, 0.36, 1];
 const DURATION = 800; // durée de la révélation d'une image (ms)
@@ -251,8 +248,27 @@ function Projets() {
     return (
         <>
             <div className="container-fluid" id="projets_experiences">
-                {/* Bandeau défilant des disciplines */}
-                <Marquee words={MARQUEE} />
+                {/* Même titre que la section Compétences */}
+                <header className="sk-head is-ruled">
+                    <motion.h2
+                        className="sk-title"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        Réalisations<span className="sk-dot">.</span>
+                    </motion.h2>
+                    <motion.p
+                        className="sk-intro"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        Une sélection de mes projets, de la communication au web, en passant par la vidéo et la 3D.
+                    </motion.p>
+                </header>
 
                 <div className="works-grid">
                     <div className="works-col works-col-left">
