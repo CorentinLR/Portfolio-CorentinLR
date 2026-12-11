@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navigation from './Navigation';
 import Contact from './Contact';
 
-const allProjects = [
+// Exporté : la section Compétences s'en sert pour montrer les projets de chaque domaine
+export const allProjects = [
     {
         id: 1,
         slug: 'pokedex',
@@ -185,7 +186,10 @@ const allProjects = [
 ];
 
 function AllProjects() {
-    const [filter, setFilter] = useState('all');
+    // Le filtre vit dans l'adresse (/projets?filtre=graphisme) : la section Compétences peut ouvrir la page déjà filtrée
+    const [params, setParams] = useSearchParams();
+    const filter = params.get('filtre') || 'all';
+    const setFilter = (f) => setParams(f === 'all' ? {} : { filtre: f }, { replace: true });
 
     const filteredProjects = filter === 'all'
         ? allProjects

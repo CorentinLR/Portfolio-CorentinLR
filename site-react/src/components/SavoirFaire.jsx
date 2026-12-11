@@ -1,187 +1,153 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { allProjects } from './AllProjects';
 
 const IMG = import.meta.env.BASE_URL + 'image/';
+const EASE = [0.22, 1, 0.36, 1];
 
-const DOMAINS = [
-    { id: 'all', label: 'Tout', icon: 'fa-border-all' },
-    { id: 'design', label: 'Design', icon: 'fa-pen-nib' },
-    { id: 'web', label: 'Web', icon: 'fa-code' },
-    { id: 'video', label: 'Audiovisuel', icon: 'fa-clapperboard' },
-];
-
-// L'id de chaque carte est conservé : les liens du hero (AFFINITY, DAVINCI, VSCODE) pointent dessus
-const SKILLS = [
+// Un domaine = ce que je sais faire + les outils + tous les projets du domaine (filtre de la page Projets)
+const EXPERTISES = [
     {
-        id: 'card_affinity_grid',
-        domain: 'design',
-        name: 'Affinity Designer',
-        category: 'Design vectoriel',
-        logo: 'affinity designer logo.webp',
-        color: '#1b72be',
-        tags: [
-            { icon: 'fa-shapes', label: 'Logos' },
-            { icon: 'fa-image', label: 'Affiches' },
-            { icon: 'fa-swatchbook', label: 'Charte' },
-        ],
+        title: 'Communication',
+        desc: 'Comprendre une cible, auditer une marque et construire la stratégie qui lui parle au bon endroit.',
+        skills: ['Audit', 'Stratégie', 'Réseaux sociaux', 'UX & personas'],
+        tools: [],
+        filter: 'communication',
     },
     {
-        id: 'card_photo_grid',
-        domain: 'design',
-        name: 'Affinity Photo',
-        category: 'Retouche & compositing',
-        logo: 'logo_affinity_photo.webp',
-        color: '#7e4dd2',
-        tags: [
-            { icon: 'fa-scissors', label: 'Détourage' },
-            { icon: 'fa-palette', label: 'Couleur' },
-            { icon: 'fa-wand-magic-sparkles', label: 'Retouche' },
+        title: 'Audiovisuel',
+        desc: 'Du scénario au montage final : tourner, éclairer, enregistrer le son et étalonner pour raconter une histoire.',
+        skills: ['Tournage', 'Montage', 'Étalonnage', 'Prise de son'],
+        tools: [
+            { name: 'DaVinci Resolve', logo: 'DaVinci_Resolve_Studio.webp' },
+            { name: 'Sony A7 III', logo: 'appareil_photo.webp' },
         ],
+        filter: 'av',
     },
     {
-        id: 'card_vscode_grid',
-        domain: 'web',
-        name: 'VS Code',
-        category: 'Développement web',
-        logo: 'visual_studio_code.webp',
-        color: '#0a7acc',
-        tags: [
-            { icon: 'fa-brands fa-html5', label: 'HTML / CSS' },
-            { icon: 'fa-brands fa-js', label: 'JavaScript' },
-            { icon: 'fa-brands fa-react', label: 'React' },
+        title: 'Graphisme',
+        desc: 'Logos, affiches et chartes graphiques : des images qui se reconnaissent et qui portent un message.',
+        skills: ['Identité visuelle', 'Affiches', 'Chartes graphiques', 'Retouche'],
+        tools: [
+            { name: 'Affinity Designer', logo: 'affinity designer logo.webp' },
+            { name: 'Affinity Photo', logo: 'logo_affinity_photo.webp' },
         ],
+        filter: 'graphisme',
     },
     {
-        id: 'card_davinci_grid',
-        domain: 'video',
-        name: 'DaVinci Resolve',
-        category: 'Montage & étalonnage',
-        logo: 'DaVinci_Resolve_Studio.webp',
-        color: '#e0632a',
-        tags: [
-            { icon: 'fa-scissors', label: 'Montage' },
-            { icon: 'fa-droplet', label: 'Étalonnage' },
-            { icon: 'fa-wave-square', label: 'Son' },
-        ],
+        title: 'Création 3D',
+        desc: 'Modéliser, texturer et éclairer des univers miniatures, jusqu’au rendu et à l’animation.',
+        skills: ['Modélisation', 'Textures', 'Éclairage', 'Rendu'],
+        tools: [{ name: 'Blender', icon: 'fa-cube' }],
+        filter: '3d',
     },
     {
-        id: 'card_camera_grid',
-        domain: 'video',
-        name: 'Photographie',
-        category: 'Prise de vue',
-        logo: 'appareil_photo.webp',
-        color: '#334e7a',
-        tags: [
-            { icon: 'fa-crop-simple', label: 'Cadrage' },
-            { icon: 'fa-sun', label: 'Lumière' },
-            { icon: 'fa-camera', label: 'Studio' },
-        ],
-    },
-    {
-        id: 'card_video_grid',
-        domain: 'video',
-        name: 'Tournage vidéo',
-        category: 'Captation & mise en scène',
-        logo: 'caméra-Photoroom.webp',
-        color: '#d63a5a',
-        tags: [
-            { icon: 'fa-film', label: 'Plans' },
-            { icon: 'fa-microphone', label: 'Prise de son' },
-            { icon: 'fa-book-open', label: 'Scénario' },
-        ],
+        title: 'Développement web',
+        desc: 'Des interfaces responsives et vivantes, du HTML jusqu’à React, branchées sur de vraies données.',
+        skills: ['HTML / CSS', 'JavaScript', 'React', 'API'],
+        tools: [{ name: 'VS Code', logo: 'visual_studio_code.webp' }],
+        filter: 'dev',
     },
 ];
 
 function SavoirFaire() {
-    const [domain, setDomain] = useState('all');
-
-    // Les liens du hero vers une carte précise réaffichent tous les outils
-    useEffect(() => {
-        const showAll = () => setDomain('all');
-        window.addEventListener('showAllSkills', showAll);
-        return () => window.removeEventListener('showAllSkills', showAll);
-    }, []);
-    const visible = SKILLS.filter((s) => domain === 'all' || s.domain === domain);
-
     return (
-        <div className="container-fluid" id="savoir_faire">
-            {/* Filtres dans une pilule, comme la barre de navigation */}
-            <div className="tools-tabs" role="tablist" aria-label="Filtrer les compétences par domaine">
-                {DOMAINS.map((d) => {
-                    const count = d.id === 'all' ? SKILLS.length : SKILLS.filter((s) => s.domain === d.id).length;
-                    const active = domain === d.id;
-                    return (
-                        <button
-                            key={d.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={active}
-                            className={`tools-tab ${active ? 'is-active' : ''}`}
-                            onClick={() => setDomain(d.id)}
-                        >
-                            {active && (
-                                <motion.span
-                                    layoutId="tools-tab-indicator"
-                                    className="tools-tab-indicator"
-                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                />
-                            )}
-                            <i className={`fa-solid ${d.icon}`} aria-hidden="true"></i>
-                            <span>{d.label}</span>
-                            <span className="tools-tab-count">{count}</span>
-                        </button>
-                    );
-                })}
-            </div>
+        <section className="container-fluid" id="savoir_faire" aria-labelledby="sk-title">
+            <header className="sk-head">
+                <motion.h2
+                    id="sk-title"
+                    className="sk-title"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 0.7, ease: EASE }}
+                >
+                    Compétences<span className="sk-dot">.</span>
+                </motion.h2>
+                <motion.p
+                    className="sk-intro"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
+                >
+                    De l’idée au rendu final : cinq domaines que je pratique, et les projets qui le prouvent.
+                </motion.p>
+            </header>
 
-            {/* Cartes outils : même style que les cartes du Parcours (numéro pâle, méta en bleu, titre Oswald) */}
-            <motion.div layout className="tools-grid">
-                <AnimatePresence mode="popLayout">
-                    {visible.map((s, index) => (
-                        <motion.article
-                            key={s.id}
-                            id={s.id}
-                            layout
-                            className="tool"
-                            style={{ '--sk': s.color }}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.94 }}
-                            viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                            <span className="tool-num" aria-hidden="true">
-                                {String(SKILLS.indexOf(s) + 1).padStart(2, '0')}
+            <ol className="sk-list">
+                {EXPERTISES.map((e, i) => {
+                    const projects = allProjects.filter((p) => p.type === e.filter);
+                    return (
+                    <motion.li
+                        key={e.title}
+                        className="sk-item"
+                        initial={{ opacity: 0, y: 28 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }}
+                    >
+                        <Link to={`/projets?filtre=${e.filter}`} className="sk-row">
+                            <span className="sk-num" aria-hidden="true">
+                                {String(i + 1).padStart(2, '0')}
                             </span>
 
-                            <div className="tool-head">
-                                <div className="tool-logo">
-                                    <img src={IMG + s.logo} alt="" loading="lazy" decoding="async" />
-                                </div>
-                                <span className="tool-cat">{s.category}</span>
+                            <h3 className="sk-name">{e.title}</h3>
+
+                            <div className="sk-body">
+                                <p className="sk-desc">{e.desc}</p>
+                                <ul className="sk-skills" aria-label="Savoir-faire">
+                                    {e.skills.map((s) => (
+                                        <li key={s}>{s}</li>
+                                    ))}
+                                </ul>
+                                {e.tools.length > 0 && (
+                                    <ul className="sk-tools" aria-label="Outils">
+                                        {e.tools.map((t) => (
+                                            <li key={t.name}>
+                                                {t.logo ? (
+                                                    <img src={IMG + t.logo} alt="" loading="lazy" decoding="async" />
+                                                ) : (
+                                                    <i className={`fa-solid ${t.icon}`} aria-hidden="true"></i>
+                                                )}
+                                                {t.name}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
 
-                            <h3 className="tool-name">
-                                <i className="fa-solid fa-arrow-right tool-arrow" aria-hidden="true"></i>
-                                {s.name}
-                            </h3>
-
-                            <ul className="tool-tags">
-                                {s.tags.map((t) => (
-                                    <li key={t.label}>
-                                        <i
-                                            className={t.icon.includes('fa-brands') ? t.icon : `fa-solid ${t.icon}`}
-                                            aria-hidden="true"
-                                        ></i>
-                                        {t.label}
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.article>
-                    ))}
-                </AnimatePresence>
-            </motion.div>
-        </div>
+                            <figure className="sk-proof">
+                                {/* Les vignettes des projets du domaine, en éventail */}
+                                <div className="sk-proof-stack" data-count={Math.min(projects.length, 3)}>
+                                    {projects.slice(0, 3).map((p) => (
+                                        <img
+                                            key={p.id}
+                                            src={p.image}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                            className={p.image.includes('-modified') ? 'is-boosted' : ''}
+                                        />
+                                    ))}
+                                </div>
+                                <figcaption>
+                                    <span className="sk-proof-label">
+                                        {projects.length} projet{projects.length > 1 ? 's' : ''}
+                                    </span>
+                                    <span className="sk-proof-name">
+                                        {projects.length > 1 ? 'Voir les projets' : 'Voir le projet'}
+                                        <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </span>
+                                </figcaption>
+                            </figure>
+                        </Link>
+                    </motion.li>
+                    );
+                })}
+            </ol>
+        </section>
     );
 }
 

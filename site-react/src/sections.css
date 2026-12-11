@@ -916,289 +916,362 @@ textarea.cform-input {
     box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
 }
 
-/* ---------- COMPÉTENCES : PILULE DE FILTRES + CARTES OUTILS (style des cartes du Parcours) ---------- */
-.tools-tabs {
+/* ---------- COMPÉTENCES : LISTE ÉDITORIALE NUMÉROTÉE (un domaine + le projet qui le prouve) ---------- */
+.sk-head,
+.sk-list {
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sk-head {
     display: flex;
-    gap: 2px;
-    width: fit-content;
-    max-width: 100%;
-    margin: 34px auto 0;
-    padding: 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 10px 30px rgba(20, 48, 104, 0.1), 0 1px 2px rgba(20, 48, 104, 0.06);
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 40px;
+    margin-top: 40px;
+    margin-bottom: 34px;
 }
 
-.tools-tabs::-webkit-scrollbar {
-    display: none;
+.sk-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    line-height: 0.9;
+    color: var(--text-main);
 }
 
-.tools-tab {
+.sk-dot {
+    color: var(--accent);
+}
+
+.sk-intro {
+    max-width: 380px;
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.sk-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid rgba(20, 48, 104, 0.16);
+}
+
+.sk-item {
+    border-bottom: 1px solid rgba(20, 48, 104, 0.16);
+}
+
+.sk-row {
     position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.05fr) minmax(0, 1fr) 210px;
+    grid-template-areas: 'num name body proof';
+    gap: 32px;
+    align-items: center;
+    padding: 34px 28px;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+}
+
+/* Fond bleu marine qui monte au survol (comme les cartes du Parcours) */
+.sk-row::before {
+    content: '';
+    position: absolute;
+    inset: 6px 0;
+    z-index: -1;
+    border-radius: 24px;
+    background: var(--text-main);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sk-row:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 24px;
+}
+
+.sk-num {
+    grid-area: num;
+    align-self: start;
+    padding-top: 0.7rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
+.sk-name {
+    grid-area: name;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1;
+    color: var(--text-main);
+    transition: color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sk-body {
+    grid-area: body;
+}
+
+.sk-desc {
+    margin: 0 0 14px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    transition: color 0.35s ease;
+}
+
+.sk-skills,
+.sk-tools {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sk-skills {
+    gap: 6px;
+}
+
+.sk-skills li {
+    padding: 4px 11px;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.65);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+}
+
+.sk-tools {
+    gap: 8px 16px;
+    margin-top: 12px;
+}
+
+.sk-tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.35s ease;
+}
+
+.sk-tools img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.sk-tools i {
+    width: 22px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* Le projet qui prouve la compétence */
+.sk-proof {
+    grid-area: proof;
+    margin: 0;
+}
+
+.sk-proof-stack {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin: 0 14px;
+}
+
+.sk-proof-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #fff;
+    box-shadow: 0 18px 40px -22px rgba(20, 48, 104, 0.6);
+    filter: grayscale(1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.sk-proof-stack img.is-boosted {
+    filter: grayscale(1) brightness(1.45);
+}
+
+/* La première vignette devant, les autres en éventail derrière */
+.sk-proof-stack img:nth-child(1) {
+    z-index: 3;
+    transform: scale(0.9);
+}
+
+.sk-proof-stack img:nth-child(2) {
+    z-index: 2;
+    transform: scale(0.84) translateX(-10%) rotate(-7deg);
+}
+
+.sk-proof-stack img:nth-child(3) {
+    z-index: 1;
+    transform: scale(0.84) translateX(10%) rotate(7deg);
+}
+
+.sk-proof figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.sk-proof-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.sk-proof-name {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    flex-shrink: 0;
-    padding: 9px 18px;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text-main);
-    cursor: pointer;
-    transition: color 0.25s ease, background-color 0.25s ease;
-}
-
-.tools-tab > :not(.tools-tab-indicator) {
-    position: relative;
-    z-index: 1;
-}
-
-.tools-tab:hover {
-    background: rgba(59, 130, 246, 0.08);
-}
-
-.tools-tab.is-active {
-    color: var(--accent);
-}
-
-.tools-tab.is-active:hover {
-    background: none;
-}
-
-.tools-tab:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.tools-tab-indicator {
-    position: absolute;
-    inset: 0;
-    border-radius: 999px;
-    background: rgba(59, 130, 246, 0.1);
-    box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-
-.tools-tab-count {
-    min-width: 20px;
-    padding: 1px 7px;
-    border-radius: 50px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    background: rgba(20, 48, 104, 0.07);
-}
-
-.tools-tab.is-active .tools-tab-count {
-    color: #fff;
-    background: var(--accent);
-}
-
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    max-width: 1100px;
-    margin: 44px auto 0;
-}
-
-.tool {
-    position: relative;
-    overflow: hidden;
-    padding: 24px 24px 22px;
-    text-align: left;
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    box-shadow: 0 14px 40px rgba(20, 48, 104, 0.07);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.tool:hover {
-    transform: translateY(-4px);
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.14);
-}
-
-/* Grand numéro pâle dans le coin, comme les années du Parcours */
-.tool-num {
-    position: absolute;
-    top: 6px;
-    right: 16px;
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 4.6rem;
-    line-height: 1;
-    color: var(--text-main);
-    opacity: 0.06;
-    pointer-events: none;
-    user-select: none;
-    transition: opacity 0.3s ease, color 0.3s ease;
-}
-
-.tool:hover .tool-num {
-    color: var(--sk);
-    opacity: 0.16;
-}
-
-.tool-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-/* Logo de l'outil sur une tuile teintée de sa couleur */
-.tool-logo {
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    background: color-mix(in srgb, var(--sk) 12%, #fff);
-    border: 1px solid color-mix(in srgb, var(--sk) 25%, #fff);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.tool-logo img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-}
-
-.tool:hover .tool-logo {
-    transform: rotate(-6deg) scale(1.06);
-    box-shadow: 0 10px 22px color-mix(in srgb, var(--sk) 30%, transparent);
-}
-
-.tool-cat {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 1rem;
     text-transform: uppercase;
-    color: var(--accent);
-}
-
-.tool-name {
-    display: flex;
-    align-items: center;
-    margin: 20px 0 14px;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-    line-height: 1.05;
     color: var(--text-main);
-    transition: color 0.3s ease;
+    transition: color 0.35s ease;
 }
 
-.tool:hover .tool-name {
-    color: var(--accent);
+.sk-proof-name i {
+    font-size: 0.8rem;
+    transition: transform 0.35s ease;
 }
 
-.tool-arrow {
-    width: 0;
-    overflow: hidden;
-    opacity: 0;
-    font-size: 0.6em;
-    transform: rotate(-45deg);
-    transition: width 0.3s ease, opacity 0.3s ease, transform 0.3s ease, margin 0.3s ease;
+/* Survol : seulement avec une vraie souris, pour ne pas rester « collé » au toucher */
+@media (hover: hover) and (min-width: 769px) {
+    .sk-row:hover::before,
+    .sk-row:focus-visible::before {
+        transform: scaleY(1);
+    }
+
+    .sk-row:hover .sk-name,
+    .sk-row:focus-visible .sk-name {
+        color: #fff;
+        transform: translateX(10px);
+    }
+
+    .sk-row:hover .sk-num {
+        color: #8db8ff;
+    }
+
+    .sk-row:hover .sk-desc,
+    .sk-row:hover .sk-tools li {
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .sk-row:hover .sk-skills li {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .sk-row:hover .sk-proof-stack img {
+        filter: none;
+        border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .sk-row:hover .sk-proof-stack img.is-boosted {
+        filter: brightness(1.45) saturate(1.1);
+    }
+
+    .sk-row:hover .sk-proof-stack img:nth-child(1) {
+        transform: scale(0.95) rotate(-2deg);
+    }
+
+    .sk-row:hover .sk-proof-stack img:nth-child(2) {
+        transform: scale(0.86) translateX(-24%) rotate(-12deg);
+    }
+
+    .sk-row:hover .sk-proof-stack img:nth-child(3) {
+        transform: scale(0.86) translateX(24%) rotate(12deg);
+    }
+
+    .sk-row:hover .sk-proof-name {
+        color: #fff;
+    }
+
+    .sk-row:hover .sk-proof-name i {
+        transform: translateX(5px);
+    }
 }
 
-.tool:hover .tool-arrow {
-    width: 0.9em;
-    margin-right: 0.3em;
-    opacity: 1;
-    transform: rotate(0deg);
-}
-
-.tool-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.tool-tags li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 50px;
-    border: 1px solid var(--border-light);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-main);
-    transition: border-color 0.3s ease;
-}
-
-.tool-tags i {
-    font-size: 0.75rem;
-    color: var(--sk);
-}
-
-.tool:hover .tool-tags li {
-    border-color: color-mix(in srgb, var(--sk) 40%, #fff);
-}
-
-@media (max-width: 992px) {
-    .tools-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 1100px) {
+    .sk-row {
+        grid-template-columns: 48px minmax(0, 1fr) 180px;
+        grid-template-areas:
+            'num name proof'
+            'num body proof';
+        gap: 14px 28px;
     }
 }
 
 @media (max-width: 768px) {
-    .tools-tabs {
+    .sk-head {
         margin-top: 24px;
+        margin-bottom: 22px;
     }
 
-    .tools-tab {
-        gap: 5px;
-        padding: 8px 8px;
-        font-size: 0.8rem;
+    .sk-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            'num name'
+            'body body'
+            'proof proof';
+        gap: 14px 12px;
+        padding: 28px 4px;
     }
 
-    .tools-tab-count {
-        min-width: 18px;
-        padding: 1px 5px;
+    .sk-num {
+        padding-top: 0.35rem;
     }
 
-    /* Les 4 filtres tiennent sur la largeur d'un téléphone */
-    .tools-tab > .fa-solid {
-        display: none;
-    }
-
-    .tools-grid {
-        grid-template-columns: 1fr;
+    /* Sur téléphone : vignette en couleur et légende à côté */
+    .sk-proof {
+        display: flex;
+        align-items: center;
         gap: 14px;
-        margin-top: 26px;
     }
 
-    .tool {
-        padding: 20px;
+    .sk-proof-stack {
+        flex: 0 0 110px;
+        margin: 0 10px;
     }
 
-    .tool-num {
-        font-size: 3.8rem;
+    .sk-proof-stack img {
+        border-radius: 10px;
+        border-width: 2px;
+        filter: none;
     }
 
-    .tool-name {
-        margin: 16px 0 12px;
-        font-size: 1.5rem;
+    .sk-proof-stack img.is-boosted {
+        filter: brightness(1.45) saturate(1.1);
     }
 
-    /* Pas d'état « survolé » qui reste collé après un toucher */
-    .tool:hover {
-        transform: none;
+    .sk-proof figcaption {
+        margin-top: 0;
     }
 }
 
