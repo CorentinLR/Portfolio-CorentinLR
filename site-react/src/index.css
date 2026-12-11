@@ -160,248 +160,6 @@ a {
     animation: float 4s ease-in-out infinite;
 }
 
-/* ============================================================
-   MINI-BIO : PHOTO DE PROFIL & ÉMOJIS SANS FOND / DISPERSION ALÉATOIRE
-   ============================================================ */
-.bio-photo-wrapper {
-    position: relative;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    transition: transform 0.5s ease;
-    cursor: pointer;
-    user-select: none;
-}
-
-/* Zone invisible de survol élargie couvrant tous les émojis même très écartés */
-.bio-photo-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    z-index: 1;
-    pointer-events: auto;
-    transition: inset 0.2s ease;
-}
-
-.bio-photo-wrapper.active::before {
-    inset: -60px;
-    /* Calé précisément sur le contour extérieur des émojis */
-}
-
-.bio-photo {
-    border-radius: 50% !important;
-    width: 350px;
-    height: 350px;
-    object-fit: cover;
-    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border: 5px solid #ffffff;
-    box-shadow: 0 15px 35px rgba(20, 48, 104, 0.15);
-    position: relative;
-    z-index: 2;
-}
-
-#photo_mini_bio {
-    border-radius: 50% !important;
-}
-
-.bio-photo-wrapper.active {
-    transform: translateY(-5px) scale(1.02);
-}
-
-.bio-photo-wrapper.active .bio-photo {
-    box-shadow: 0 20px 45px rgba(59, 130, 246, 0.3), 0 0 25px rgba(59, 130, 246, 0.15);
-    border-color: #dbeafe;
-}
-
-/* Conteneur d'émojis jaillissants */
-.bio-emojis-scatter {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-    z-index: 5;
-}
-
-/* Chaque émoji individuel : STRICTEMENT SANS FOND NI CONTOUR */
-.bio-emoji-item {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 60px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, -50%) scale(0) rotate(0deg);
-    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.35s ease,
-        visibility 0.35s ease;
-    pointer-events: none;
-    z-index: 6;
-    cursor: pointer;
-    user-select: none;
-}
-
-/* Jaillissement dynamique en nuage aléatoire au survol */
-.bio-photo-wrapper.active .bio-emoji-item {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot, 0deg));
-    pointer-events: auto;
-    transition-delay: var(--delay, 0s);
-}
-
-/* Le glyphe émoji pur (aucun rond, aucun bord) */
-.bio-emoji-item .emoji-glyph {
-    font-size: var(--size, 2.2rem);
-    line-height: 1;
-    display: inline-block;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
-    animation: emojiFloatAnim var(--anim-dur, 3.5s) ease-in-out infinite;
-    animation-delay: var(--anim-delay, 0s);
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-        filter 0.25s ease;
-}
-
-/* Réaction au survol direct d'un émoji */
-.bio-emoji-item:hover .emoji-glyph {
-    transform: scale(1.35) rotate(calc(var(--rot, 0deg) * -1.2));
-    filter: drop-shadow(0 8px 18px rgba(59, 130, 246, 0.5));
-}
-
-/* Petite étiquette tooltip au survol d'un émoji */
-.bio-emoji-item .emoji-tooltip {
-    position: absolute;
-    left: 50%;
-    top: calc(100% + 4px);
-    transform: translateX(-50%) translateY(-4px);
-    background: #143068;
-    color: #ffffff;
-    padding: 3px 9px;
-    border-radius: 10px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    box-shadow: 0 6px 18px rgba(20, 48, 104, 0.25);
-    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 10;
-}
-
-.bio-emoji-item .emoji-tooltip::before {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 4px;
-    border-style: solid;
-    border-color: transparent transparent #143068 transparent;
-}
-
-.bio-emoji-item:hover .emoji-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Flottement organique libre des émojis */
-@keyframes emojiFloatAnim {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-/* Petite pastille discrète "✨ Survolez-moi" */
-.bio-hover-hint {
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    color: var(--accent);
-    padding: 3px 14px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
-    opacity: 0.9;
-    transition: all 0.3s ease;
-    z-index: 3;
-    pointer-events: none;
-    white-space: nowrap;
-}
-
-.bio-photo-wrapper.active .bio-hover-hint {
-    opacity: 0;
-    transform: translateX(-50%) translateY(6px);
-}
-
-/* ... existing styles ... */
-
-.wave {
-    display: inline-block;
-    animation: wave-animation 2.5s infinite;
-    transform-origin: 70% 70%;
-}
-
-@keyframes wave-animation {
-    0% {
-        transform: rotate(0.0deg)
-    }
-
-    10% {
-        transform: rotate(14.0deg)
-    }
-
-    20% {
-        transform: rotate(-8.0deg)
-    }
-
-    30% {
-        transform: rotate(14.0deg)
-    }
-
-    40% {
-        transform: rotate(-4.0deg)
-    }
-
-    50% {
-        transform: rotate(10.0deg)
-    }
-
-    60% {
-        transform: rotate(0.0deg)
-    }
-
-    100% {
-        transform: rotate(0.0deg)
-    }
-}
-
 /* ========================
    4. MENU & LOGO
    ======================== */
@@ -584,19 +342,7 @@ a {
     background: transparent;
 }
 
-#photo_mini_bio {
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
-    transition: transform 0.3s ease;
-    object-fit: cover;
-}
-
-#photo_mini_bio:hover {
-    transform: scale(1.02);
-}
-
 /* Titres Sections Globaux */
-
 
 /* ============================================================
    SYSTÈME DE TITRES ÉDITORIAUX & SECTION HEADERS
@@ -940,10 +686,6 @@ a {
 }
 
 /* Bouton Découvrir flottant dans le Hero */
-
-.hint-mobile {
-    display: none;
-}
 
 /* Page Toutes les Réalisations (/projets) */
 .all-projects-container {
@@ -1506,11 +1248,6 @@ a {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
     }
-
-    .bio-photo {
-        width: 280px;
-        height: 280px;
-    }
 }
 
 /* SMARTPHONES & FORMATS TÉLÉPHONE (< 768px) */
@@ -1669,47 +1406,9 @@ a {
 
     /* --- En-têtes de sections unifiés & typographie --- */
 
-
     /* --- Section Mini-Bio --- */
     #mini_bio {
         padding: 30px 0 15px;
-    }
-
-    .bio-photo-wrapper {
-        margin-bottom: 24px;
-    }
-
-    .bio-photo {
-        width: 190px;
-        height: 190px;
-        border-width: 3px;
-    }
-
-    .bio-hover-hint {
-        bottom: -10px;
-        font-size: 0.72rem;
-        padding: 4px 12px;
-    }
-
-    .hint-desktop {
-        display: none !important;
-    }
-
-    .hint-mobile {
-        display: inline !important;
-    }
-
-    .bio-emoji-item {
-        width: 42px;
-        height: 42px;
-    }
-
-    .bio-emoji-item .emoji-glyph {
-        font-size: 1.45rem !important;
-    }
-
-    .bio-emoji-item .emoji-tooltip {
-        display: none !important;
     }
 
     /* --- Section Réalisations (Projets) --- */
@@ -1883,13 +1582,6 @@ a {
 }
 
 /* TRÈS PETITS ÉCRANS (< 420px comme iPhone SE) */
-@media (max-width: 420px) {
-
-    .bio-photo {
-        width: 165px;
-        height: 165px;
-    }
-}
 
 /* Mobile navigation and final small-screen refinements */
 .mobile-menu-toggle,
@@ -2108,37 +1800,6 @@ a {
     /* Les ancres ne passent plus sous le logo / bouton menu fixes */
     [id] {
         scroll-margin-top: 16px;
-    }
-}
-
-/* ===================================================
-   MINI-BIO MOBILE : émojis collés autour de la photo
-   =================================================== */
-@media (max-width: 768px) {
-    /* Rayon du cercle d'émojis = rayon de la photo (190px / 2) + marge */
-    .bio-photo-wrapper {
-        --emoji-ring: 117px;
-    }
-
-    .bio-photo-wrapper.active .bio-emoji-item {
-        transform:
-            translate(
-                calc(-50% + var(--cos) * (var(--emoji-ring) + var(--jitter))),
-                calc(-50% + var(--sin) * (var(--emoji-ring) + var(--jitter)))
-            )
-            scale(1) rotate(var(--rot, 0deg));
-    }
-
-    /* Zone de toucher adaptée au cercle plus serré */
-    .bio-photo-wrapper.active::before {
-        inset: -45px;
-    }
-}
-
-@media (max-width: 420px) {
-    /* Photo de 165px : rayon 82px + marge */
-    .bio-photo-wrapper {
-        --emoji-ring: 104px;
     }
 }
 
